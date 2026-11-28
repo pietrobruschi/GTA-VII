@@ -1,0 +1,48 @@
+# Implementation evidence — 28 November 2026
+
+G0/G1 playable-source milestone accepted on 28 November 2026. Starting commit f7b1749; local integration branch `codex/mission-01-vertical-slice`. Initial repository contained only master spec and nine-byte README; working tree was clean. All 25,447 bytes of the specification were read before implementation. No remote writes or publishing were performed.
+
+Environment: Linux x86_64 kernel 6.8.0-149-generic; Intel i7-1280P (20 logical CPUs); about 15GiB RAM. `/usr/local/bin/godot` reports `4.7.2.stable.official.ed1daf0bf`. Real graphical run used X11 display `:1`, OpenGL 4.6, Mesa 23.2.1 and Intel Mesa Graphics (ADL GT2). Driver discovery printed a failed nouveau probe before selecting the working Intel renderer; it did not prevent rendering. FFmpeg and Blender are installed; neither is needed for this primitive-art slice. Matching export templates are absent; standalone exports require 4.7.2.stable templates.
+
+Missing inputs: all four expected personal references, role mapping, personal quiz, professor role and M04 story. Original labeled placeholders are authorized and do not block this gate.
+
+Actual parallel subagents: A1 player, A2 world and A7 UI/cinematics launched after contract freeze. A1 then completed the separately assigned A4 vehicle/M01 responsibility; A8 created regression/capture/build tooling after a slot opened. Each task specified ownership, APIs, dependencies, evidence and acceptance. A0 reviewed source, integrated shared contracts, returned graphical defects to A2/A7, completed final QA and packaging. Agents shared the checkout with exclusive paths; only A0 manages Git.
+
+## Delivered behavior
+
+- Italian keyboard-operable menu, first-play instruction page, volume/camera sensitivity/window settings, pause/resume/checkpoint restart and Continue.
+- Red cat-hoodie anonymous graduate; third-person WASD/arrows walking and sprint, Q/C orbit/F recenter, optional right-drag camera, wall-aware spring arm, contextual E/Enter and fall reset.
+- Original Sant'Omobono valley blockout, anonymous waving parents and editable provisional subtitles; no personal reference content used.
+- Deterministic passing/stopping stage car, unharmed fictional driver exit, player entry, control handoff, village departure and bounded manually driven fictional connector. Default journey accumulates 50s only at new forward progress; actual distance and arrival position also required. R recovers position/heading without losing progress.
+- Skippable cinematics, visible Mission Passed banner, exactly-once completion, checkpoint save and separate walkable Piazza arrival scene. Lab preview and real M04 pending entry exist; companion state is serialized and M04 reserves a labeled proxy, not a finished follower.
+- Persistent AGENTS/API contracts, editable people/title/dialogue/three-question fixture data, deterministic geographic manifest, private-reference policy, export presets and source/pack/build helpers.
+
+## Verification evidence
+
+| Procedure | Actual result |
+| --- | --- |
+| `godot --headless --path game --editor --import` | Exit 0, no parser/resource errors on unrestricted local check. Sandbox initially blocked the editor IPC socket; approved local run resolved it. Writable isolated XDG state avoids sandbox user-dir errors. |
+| `GTA_LOCAL_STATE_DIR=/tmp/gta-finalcheck bash tools/qa/check.sh` | **116 assertions, 0 failures, exit 0**, 14.85s wall time, no runtime errors or exit warnings. Fixed 60 FPS advances simulation quickly; not a performance benchmark. |
+| Production default journey in headless suite | 50.017s of forward progress, 1033.2m. Actual key events/physics, no dev-fast switch. |
+| `GTA_LOCAL_STATE_DIR=/tmp/gta-capture bash tools/qa/capture.sh` | **126 assertions, 0 failures, exit 0**, 104.51s wall time, ten actual rendered PNGs and metrics JSON. Full default journey: 50.017s progress / 1026.2m. |
+| `godot --headless --path game --script res://world/world_contract_test.gd` | Five worlds loaded; marker floors, village route every 5m and connector floor/guardrails every 25m: **0 failures**, exit 0. |
+| Isolated agent checks | A1 10 controller checks; A4 13 transition/recovery edge checks, both exit 0. Integrated checks above are the reproducible handoff evidence. |
+| Geography/source tools | Manifest regeneration, Python compilation, shell syntax and source ZIP integrity pass. |
+| PCK export and independent launch | `--export-pack Linux` succeeds without templates. Pack launches from `/tmp` using `godot --main-pack ...`, with no source-project path or reference files. |
+| Desktop export helper | **Exit 2 as expected:** matching Linux/Windows templates absent. No Windows executable or Windows runtime test is claimed. PowerShell is unavailable on this Linux host. |
+
+Smoke coverage includes both keyboard layouts, actual movement/sprint/camera collision, interaction with E and Enter, disabled control, falls, correct checkpoint reload and malformed payload rejection without partial mutation, safe cinematic hold/skip/cancel, UI focus and visible bounds, car entry, pause/restart during a cinematic, driving/steering/brake/reverse, reverse anti-farming, guardrail collision, R recovery, repeat-safe completion, Continue, independent world loads and honest future-mission/companion reservation state. Portrait/quiz gameplay and actual companion following are not implemented or claimed tested.
+
+## Visual acceptance and performance limits
+
+A0 inspected all ten real screenshots. The first render exposed overexposed lighting and off-screen HUD offsets, which headless physics had missed. These were fixed with lower linear lighting, explicit anchor-relative offsets and dark navigation/driving backings. Seven screen-bounds/direction regressions were added. An interrupted intermediate graphical attempt was superseded by the complete corrected 126/0 run.
+
+At 1280×720 the final 120-presented-frame samples were: menu 60.0 FPS, instructions 60.0, settings 60.0, village 59.9, pause 60.1, road 60.0 and Piazza 60.0. These are short stable-view samples near display sync, not sustained-driving benchmarks or claims for other hardware/1080p. Final measurements are in `artifacts/screenshots/metrics.json`; actual logs in `artifacts/logs/{smoke,graphical,export_pack}.log`.
+
+Screenshots: `01_menu`, `02_instructions`, `03_settings`, `04_village`, `05_greeting`, `06_car_entry`, `07_pause`, `08_road`, `09_mission_passed`, `10_piazza` under `artifacts/screenshots/`. All are real game viewport captures, not mockups.
+
+## Artifacts and remaining work
+
+Run `godot --path game`; full Linux/Windows commands are in README. `python3 tools/build/source_bundle.py` writes `artifacts/GrandThesisAuto-source.zip` with the runnable source, docs and tools, excluding raw references/caches/exports. `bash tools/build/pack.sh` writes `exports/pack/GrandThesisAuto.pck` plus launch and attribution notes. Both are ignored by Git. Standalone executable packaging, actual Windows validation and Web export remain pending.
+
+All current art and geographic layouts are original synthetic blockouts; the optional cached OSM query helper is not a completed geographic importer, and no OSM extraction or exact-façade accuracy is claimed. No blocking gameplay defect remains known at this gate. Personal references/consent/mapping, personal questions, professor role and Mission 4 brief are outstanding. Missions 2–4, real companion mechanics, final artwork, release-quality offline executable testing and the trailer are future work. Detailed next assignments are in AGENT_TASKS; await visual feedback before detailed final assets.

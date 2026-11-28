@@ -1,0 +1,10 @@
+.godot/
+exports/
+builds/
+artifacts/
+__pycache__/
+*.pyc
+.DS_Store
+references/private/*
+!references/private/.gitkeep
+*.tmp

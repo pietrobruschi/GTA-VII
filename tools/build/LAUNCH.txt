@@ -1,0 +1,20 @@
+GRAND THESIS AUTO — GRADUATION EDITION
+First playable prototype. Characters, dialogue and geography are provisional.
+
+Windows: start GrandThesisAuto.exe beside its .pck data file.
+Linux: start ./GrandThesisAuto.x86_64 beside its .pck data file.
+PCK-only alternative: godot --main-pack GrandThesisAuto.pck (Godot 4.7.2).
+No network, account or repository checkout is required by the running game.
+
+WASD / arrows: move or drive. Shift: sprint. E / Enter: interact.
+Q / C: orbit camera. F: recenter camera. Esc: pause/menu.
+R: recover car. Hold Space 0.7s: skip cinematic.
+Menus: arrows and Enter/Space. Mouse is optional.
+
+Play -> controls -> greet parents -> approach car -> drive to Milan.
+Mission 1 ends in a playable Piazza Leonardo placeholder.
+Missions 2–4 and personal references are pending, not completed content.
+
+Engine: Godot 4.7.2 stable, https://godotengine.org/license/ (MIT).
+Art and sound: original procedural geometry/UI and synthesized meow.
+No personal photos or videos are included.

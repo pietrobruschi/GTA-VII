@@ -1,0 +1,8 @@
+{
+  "status": "PLACEHOLDERS_ONLY",
+  "protagonist": {"role_id": "graduate", "name": null, "reference": null, "approved_for_distribution": false},
+  "parents": [{"role_id": "parent_a", "reference": null}, {"role_id": "parent_b", "reference": null}],
+  "friends": [{"id": "friend_01", "label": "Amico provvisorio 1", "portrait": null}, {"id": "friend_02", "label": "Amico provvisorio 2", "portrait": null}, {"id": "friend_03", "label": "Amico provvisorio 3", "portrait": null}],
+  "fictional_decoys": ["decoy_01", "decoy_02", "decoy_03"],
+  "professor": {"role": null, "reference": null, "appearance_approved": false}
+}

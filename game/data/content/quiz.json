@@ -1,0 +1,8 @@
+{
+  "status": "PLACEHOLDER_NOT_PERSONAL_CONTENT",
+  "questions": [
+    {"id": "placeholder_01", "prompt": "[SEGNAPOSTO] Quale simbolo compare sulla felpa del prototipo?", "options": [{"id": "cat", "text": "Un gatto"}, {"id": "moon", "text": "Una luna"}, {"id": "tree", "text": "Un albero"}], "correct_id": "cat"},
+    {"id": "placeholder_02", "prompt": "[SEGNAPOSTO] Quale tasto permette di interagire?", "options": [{"id": "e", "text": "E o Invio"}, {"id": "tab", "text": "Tab"}, {"id": "f9", "text": "F9"}], "correct_id": "e"},
+    {"id": "placeholder_03", "prompt": "[SEGNAPOSTO] Qual è la meta della partenza?", "options": [{"id": "milano", "text": "Milano"}, {"id": "mars", "text": "Marte"}, {"id": "ocean", "text": "L'oceano"}], "correct_id": "milano"}
+  ]
+}

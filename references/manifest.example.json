@@ -1,0 +1,10 @@
+{
+  "private_directory": "references/private/",
+  "policy": "No transfer, automated identity matching, or distribution without permission.",
+  "expected": [
+    {"filename": "photo_2026-11-28_15-24-25.jpg", "purpose": "group", "available": false, "role_mapping": {}},
+    {"filename": "photo_2026-11-28_15-24-15.jpg", "purpose": "parents group", "available": false, "role_mapping": {}},
+    {"filename": "image001.jpg", "purpose": "professor reference; role pending", "available": false},
+    {"filename": "video_2026-11-28_15-24-07.mp4", "purpose": "robot design reference", "available": false}
+  ]
+}

@@ -1,0 +1,302 @@
+class_name WorldBlockout
+extends Node3D
+## Original deterministic geometry. Coordinates anchor the fiction, not surveyed facades.
+
+@export_enum("village", "piazza", "road", "lab", "graduation") var world_kind: String = "village"
+var _materials: Dictionary = {}
+var _markers: Node3D
+
+func _ready() -> void:
+	_markers = Node3D.new()
+	_markers.name = "Markers"
+	add_child(_markers)
+	_lighting(world_kind == "lab")
+	match world_kind:
+		"village": _village()
+		"piazza": _piazza()
+		"road": _road()
+		"lab": _lab()
+		"graduation": _graduation()
+
+func _material(color: Color) -> StandardMaterial3D:
+	var key: String = color.to_html()
+	if not _materials.has(key):
+		var material := StandardMaterial3D.new()
+		material.albedo_color = color
+		material.roughness = 0.88
+		_materials[key] = material
+	return _materials[key]
+
+func _box(label: String, at: Vector3, size: Vector3, color: Color, solid: bool = false) -> MeshInstance3D:
+	var body: Node3D = self
+	if solid:
+		var static_body := StaticBody3D.new()
+		static_body.name = label + "Collision"
+		static_body.collision_layer = 1
+		static_body.collision_mask = 0
+		static_body.position = at
+		add_child(static_body)
+		var collision := CollisionShape3D.new()
+		var shape := BoxShape3D.new()
+		shape.size = size
+		collision.shape = shape
+		static_body.add_child(collision)
+		body = static_body
+	var mesh := MeshInstance3D.new()
+	mesh.name = label
+	var cube := BoxMesh.new()
+	cube.size = size
+	mesh.mesh = cube
+	mesh.material_override = _material(color)
+	if not solid:
+		mesh.position = at
+	body.add_child(mesh)
+	return mesh
+
+func _cylinder(label: String, at: Vector3, radius: float, height: float, color: Color, top_radius: float = -1.0) -> MeshInstance3D:
+	var mesh := MeshInstance3D.new()
+	mesh.name = label
+	var cylinder := CylinderMesh.new()
+	cylinder.bottom_radius = radius
+	cylinder.top_radius = radius if top_radius < 0.0 else top_radius
+	cylinder.height = height
+	cylinder.radial_segments = 10
+	mesh.mesh = cylinder
+	mesh.material_override = _material(color)
+	mesh.position = at
+	add_child(mesh)
+	return mesh
+
+func _label(text: String, at: Vector3, size: int = 50, color: Color = Color("fff4da")) -> Label3D:
+	var label := Label3D.new()
+	label.text = text
+	label.position = at
+	label.font_size = size
+	label.pixel_size = 0.012
+	label.modulate = color
+	label.outline_size = 6
+	label.no_depth_test = false
+	add_child(label)
+	return label
+
+func _marker(label: String, at: Vector3, yaw: float = 0.0) -> void:
+	var marker := Marker3D.new()
+	marker.name = label
+	marker.position = at
+	marker.rotation.y = yaw
+	_markers.add_child(marker)
+
+func _lighting(interior: bool) -> void:
+	var environment := WorldEnvironment.new()
+	var settings := Environment.new()
+	settings.background_mode = Environment.BG_COLOR
+	settings.background_color = Color("92c9d7") if not interior else Color("172b3b")
+	if not interior:
+		var sky_material := ProceduralSkyMaterial.new()
+		sky_material.sky_top_color = Color("6faebb")
+		sky_material.sky_horizon_color = Color("d4d9bc")
+		sky_material.ground_bottom_color = Color("7c976e")
+		sky_material.ground_horizon_color = Color("c5d2b0")
+		var sky := Sky.new()
+		sky.sky_material = sky_material
+		settings.sky = sky
+		settings.background_mode = Environment.BG_SKY
+	settings.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	settings.ambient_light_color = Color("c2d6dc")
+	# Compatibility renders to a low-dynamic-range target: keep total lighting
+	# near unity so pale plaster/skin retain their authored colours instead of clipping.
+	settings.ambient_light_energy = 0.28 if not interior else 0.45
+	settings.ambient_light_sky_contribution = 0.0
+	settings.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
+	settings.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	environment.environment = settings
+	add_child(environment)
+	var sun := DirectionalLight3D.new()
+	sun.name = "GoldenHour"
+	sun.rotation_degrees = Vector3(-38.0, -32.0, 0.0)
+	sun.light_color = Color("fff1d1")
+	sun.light_energy = 0.8 if not interior else 0.45
+	sun.shadow_enabled = true
+	sun.directional_shadow_max_distance = 140.0
+	add_child(sun)
+
+func _boundaries(center: Vector3, half_x: float, half_z: float) -> void:
+	# Solid collision proxies at map edges; hedge is visible so the limit is legible.
+	_box("ConfineNord", center + Vector3(0, 1, -half_z), Vector3(half_x * 2, 2, 1), Color("416e52"), true)
+	_box("ConfineSud", center + Vector3(0, 1, half_z), Vector3(half_x * 2, 2, 1), Color("416e52"), true)
+	_box("ConfineOvest", center + Vector3(-half_x, 1, 0), Vector3(1, 2, half_z * 2), Color("416e52"), true)
+	_box("ConfineEst", center + Vector3(half_x, 1, 0), Vector3(1, 2, half_z * 2), Color("416e52"), true)
+
+func _tree(at: Vector3, scale_factor: float = 1.0) -> void:
+	_cylinder("Tronco", at + Vector3(0, 1.2 * scale_factor, 0), 0.22 * scale_factor, 2.4 * scale_factor, Color("71543d"))
+	_cylinder("Chioma", at + Vector3(0, 3.1 * scale_factor, 0), 1.65 * scale_factor, 3.8 * scale_factor, Color("417d5a"), 0.0)
+	_cylinder("ChiomaAlta", at + Vector3(0, 4.5 * scale_factor, 0), 1.2 * scale_factor, 2.8 * scale_factor, Color("579164"), 0.0)
+
+func _house(at: Vector3, width: float, height: float, depth: float, color: Color, title: String = "") -> void:
+	_box("Intonaco", at + Vector3(0, height / 2, 0), Vector3(width, height, depth), color, true)
+	_box("Zoccolo", at + Vector3(0, 0.3, 0), Vector3(width + 0.12, 0.6, depth + 0.12), Color("b2a48d"))
+	_box("TettoTerracotta", at + Vector3(0, height + 0.22, 0), Vector3(width + 0.8, 0.5, depth + 0.8), Color("98583f"))
+	_box("Cornicione", at + Vector3(0, height - 0.25, depth / 2 + 0.1), Vector3(width + 0.15, 0.28, 0.25), Color("efd5b0"))
+	var front: float = depth / 2 + 0.03
+	for floor_index: int in range(int(height / 2.9)):
+		for window_index: int in range(maxi(2, int(width / 2.5))):
+			var window_x: float = -width / 2 + 1.1 + float(window_index) * (width - 2.2) / float(maxi(1, int(width / 2.5) - 1))
+			var pos: Vector3 = at + Vector3(window_x, 1.8 + floor_index * 2.7, front)
+			_box("Finestra", pos, Vector3(0.9, 1.35, 0.08), Color("314a50"))
+			_box("PersianaSX", pos + Vector3(-0.6, 0, 0.05), Vector3(0.28, 1.4, 0.12), Color("61796a"))
+			_box("PersianaDX", pos + Vector3(0.6, 0, 0.05), Vector3(0.28, 1.4, 0.12), Color("61796a"))
+	_box("Portone", at + Vector3(0, 1.2, front + 0.03), Vector3(1.5, 2.4, 0.14), Color("584a3b"))
+	if not title.is_empty():
+		_box("Insegna", at + Vector3(0, 3.7, front + 0.13), Vector3(width * 0.85, 0.85, 0.15), Color("285962"))
+		_label(title, at + Vector3(0, 3.7, front + 0.23), 36)
+
+func _hill(at: Vector3, width: float, height: float, color: Color) -> void:
+	var hill := MeshInstance3D.new()
+	var shape := SphereMesh.new()
+	shape.radius = 1.0
+	shape.height = 2.0
+	shape.radial_segments = 12
+	shape.rings = 6
+	hill.mesh = shape
+	hill.material_override = _material(color)
+	hill.position = at
+	hill.scale = Vector3(width, height, width * 0.7)
+	add_child(hill)
+
+func _village() -> void:
+	_box("Valle", Vector3(0, -0.55, -15), Vector3(170, 1, 190), Color("8ba076"), true)
+	_boundaries(Vector3(0, 0, -15), 80, 85)
+	_box("Piazzetta", Vector3(-6, -0.025, 5), Vector3(34, 0.06, 35), Color("d5c2a2"))
+	# Road is exactly X=12; no geometry or bollards obstruct the car encounter.
+	_box("ViaDellaPartenza", Vector3(12, 0.005, -35), Vector3(8, 0.08, 120), Color("414c50"))
+	for side: float in [-1.0, 1.0]:
+		_box("Marciapiede", Vector3(12 + side * 5.3, 0.08, -35), Vector3(2.4, 0.16, 120), Color("c3bfa8"))
+	for z: int in range(-90, 24, 9):
+		_box("Mezzeria", Vector3(12, 0.055, z), Vector3(0.14, 0.02, 3.2), Color("f2dfac"))
+	for z: int in range(1, 7):
+		_box("StriscePedonali", Vector3(12, 0.07, z * 0.75), Vector3(7.2, 0.025, 0.38), Color("eae4cb"))
+	_house(Vector3(-14, 0, -18), 12, 8.5, 10, Color("db9b6f"), "EMPORIO DELLA VALLE")
+	_house(Vector3(-27, 0, 9), 10, 7.2, 11, Color("e6ca92"), "CAFFÈ TESI")
+	_house(Vector3(31, 0, -11), 12, 8, 11, Color("e4b88a"))
+	_house(Vector3(32, 0, -37), 14, 10, 12, Color("d88e75"))
+	_house(Vector3(-15, 0, -49), 13, 9, 13, Color("e4c9a7"))
+	_house(Vector3(30, 0, 19), 12, 6.5, 10, Color("d5b99a"))
+	_house(Vector3(-42, 0, -36), 11, 7, 10, Color("c1bc95"))
+	_house(Vector3(-47, 0, 33), 14, 8, 12, Color("d8ae89"))
+	# Clock tower silhouette, deliberately fictional and not a surveyed landmark.
+	_box("TorreDellaValle", Vector3(-34, 7.3, -16), Vector3(4.5, 14.6, 4.5), Color("c4aa80"), true)
+	_box("CampanileApertura", Vector3(-34, 12.8, -13.72), Vector3(1.8, 2.3, 0.1), Color("394b4d"))
+	_cylinder("TettoTorre", Vector3(-34, 16, -16), 3.7, 3.2, Color("8c6146"), 0.0)
+	var clock := _cylinder("Orologio", Vector3(-34, 9.5, -13.68), 0.9, 0.08, Color("f2e2bb"))
+	clock.rotation_degrees.x = 90
+	_box("Lancetta", Vector3(-34, 9.8, -13.61), Vector3(0.1, 0.6, 0.08), Color("334b50"))
+	_box("LancettaCorta", Vector3(-33.8, 9.5, -13.59), Vector3(0.5, 0.1, 0.08), Color("334b50"))
+	# Fountain is kept away from spawn/parents path.
+	_cylinder("FontanaBasamento", Vector3(-10, 0.2, 0), 2.4, 0.4, Color("a6a794"))
+	_cylinder("Acqua", Vector3(-10, 0.43, 0), 2.1, 0.08, Color("6bbdc0"))
+	_cylinder("FontanaColonna", Vector3(-10, 1.1, 0), 0.28, 1.7, Color("d1c7ab"))
+	_cylinder("FontanaCima", Vector3(-10, 1.8, 0), 0.65, 0.2, Color("c7c3a7"))
+	for x: float in [-18.0, -3.0]:
+		_box("Panchina", Vector3(x, 0.5, 15), Vector3(3, 0.25, 0.9), Color("8e6446"))
+		_box("Schienale", Vector3(x, 1, 15.35), Vector3(3, 0.8, 0.16), Color("8e6446"))
+	for i: int in range(12):
+		_tree(Vector3(-62 + (i % 3) * 13, 0, -72 + (i / 3) * 31), 1.1 + (i % 3) * 0.15)
+	for i: int in range(10):
+		_tree(Vector3(48 + (i % 2) * 13, 0, -85 + (i / 2) * 32), 1.2)
+	for i: int in range(8):
+		var x: float = -190.0 + i * 55.0
+		_hill(Vector3(x, -9, -175 - absf(x) * 0.12), 80, 60 + (i % 3) * 16, Color("678b80"))
+	_hill(Vector3(-150, -3, 10), 85, 62, Color("6d9278"))
+	_hill(Vector3(155, -3, -30), 92, 72, Color("6c8b79"))
+	_box("CartelloMilano", Vector3(18.2, 3.2, -62), Vector3(5.2, 1.6, 0.25), Color("276971"))
+	_label("MILANO\n↑", Vector3(18.2, 3.2, -61.8), 38)
+	_cylinder("PaloCartello", Vector3(18.2, 1.4, -62), 0.08, 2.8, Color("6c7c7b"))
+	_label("SANT'OMOBONO TERME", Vector3(-7, 7.5, -12.8), 42)
+	_marker("PlayerSpawn", Vector3(0, 0, 10))
+	_marker("Parents", Vector3(0, 0, 3))
+	_marker("CarStop", Vector3(12, 0, 2))
+	_marker("Departure", Vector3(12, 0, -75))
+
+func _road() -> void:
+	_box("TerrenoConnettore", Vector3(0, -0.55, -585), Vector3(100, 1, 1260), Color("91a178"), true)
+	_box("StradaFittizia", Vector3(0, 0.005, -585), Vector3(12, 0.08, 1260), Color("414c50"))
+	for side: float in [-1.0, 1.0]:
+		_box("Banchina", Vector3(side * 8, 0.02, -585), Vector3(4, 0.08, 1260), Color("c3bda1"))
+		_box("Guardrail", Vector3(side * 10, 0.7, -585), Vector3(0.3, 1.4, 1260), Color("9eaca8"), true)
+	for z: int in range(-1200, 40, 12):
+		_box("TrattoMezzeria", Vector3(0, 0.06, z), Vector3(0.15, 0.02, 4), Color("f3e3b7"))
+	for i: int in range(28):
+		var z: float = 20 - i * 45.0
+		_tree(Vector3(-20 - (i % 3) * 4, 0, z), 1.25)
+		_tree(Vector3(22 + (i % 2) * 6, 0, z - 18), 1.45)
+	for i: int in range(12):
+		_hill(Vector3(-75 if i % 2 == 0 else 75, -4, -i * 110), 58, 42 + (i % 3) * 10, Color("799480"))
+	for i: int in range(1, 7):
+		var z: float = -i * 170.0
+		_box("Indicazione", Vector3(7.5, 2.6, z), Vector3(3, 1.5, 0.2), Color("285f70"))
+		_label("MILANO\n↑", Vector3(7.5, 2.6, z + 0.13), 30)
+	_box("FinePercorso", Vector3(0, 1, -1214), Vector3(20, 2, 1), Color("416e52"), true)
+	_box("InizioPercorso", Vector3(0, 1, 43), Vector3(20, 2, 1), Color("416e52"), true)
+	_marker("PlayerSpawn", Vector3(0, 0, 10))
+	_marker("CarSpawn", Vector3(0, 0, 10))
+	_marker("Departure", Vector3(0, 0, -1100))
+	_marker("Objective", Vector3(0, 0, -1100))
+
+func _piazza() -> void:
+	_box("Piazza", Vector3(0, -0.5, -18), Vector3(180, 1, 180), Color("c9c4b2"), true)
+	_boundaries(Vector3(0, 0, -18), 88, 88)
+	_box("Passaggio", Vector3(0, 0.015, 0), Vector3(8, 0.04, 75), Color("e1d6b9"))
+	# Broad palazzo with central entrance and a portico; fictional simplified facade.
+	_box("FacciataUniversita", Vector3(0, 9, -45), Vector3(72, 18, 10), Color("d6c3a2"), true)
+	_box("CorniceUniversita", Vector3(0, 18.3, -45), Vector3(75, 0.7, 12), Color("aa9a81"))
+	_box("Ingresso", Vector3(0, 3.5, -39.9), Vector3(8, 7, 0.2), Color("294c57"))
+	_box("Architrave", Vector3(0, 7.6, -37), Vector3(16, 1.0, 6), Color("e8d7b3"))
+	for x: float in [-6.0, -3.7, 3.7, 6.0]:
+		_cylinder("ColonnaIngresso", Vector3(x, 3.7, -35.5), 0.45, 7.4, Color("eadfc7"))
+	for i: int in range(14):
+		var x: float = -32.5 + i * 5
+		for y: float in [5.0, 11.5]:
+			if absf(x) < 5 and y < 6:
+				continue
+			_box("FinestraAteneo", Vector3(x, y, -39.85), Vector3(2.0, 3.0, 0.15), Color("55767c"))
+	_label("POLITECNICO\nPIAZZA LEONARDO", Vector3(0, 13.5, -39.7), 52)
+	for x: float in [-26.0, 26.0]:
+		_box("Prato", Vector3(x, 0.06, 5), Vector3(25, 0.14, 48), Color("84a076"))
+		for z: float in [-15.0, 5.0, 24.0]:
+			_tree(Vector3(x, 0, z), 1.6)
+			_box("Seduta", Vector3(x - 4, 0.5, z + 4), Vector3(3, 0.8, 1), Color("9f8d73"))
+	_label("PIAZZA LEO", Vector3(0, 3, 28), 55)
+	_marker("PlayerSpawn", Vector3(0, 0, 20))
+	_marker("Objective", Vector3(0, 0, -31))
+	_marker("CompanionSpawn", Vector3(2, 0, 22))
+
+func _lab() -> void:
+	_box("PavimentoLab", Vector3(0, -0.4, -12), Vector3(24, 0.8, 48), Color("809c9f"), true)
+	_box("PareteSinistra", Vector3(-12, 2, -12), Vector3(0.5, 4, 48), Color("c9dfdc"), true)
+	_box("PareteDestra", Vector3(12, 2, -12), Vector3(0.5, 4, 48), Color("c9dfdc"), true)
+	_box("PareteFondo", Vector3(0, 2, -36), Vector3(24, 4, 0.5), Color("c9dfdc"), true)
+	_box("PareteIngresso", Vector3(0, 2, 12), Vector3(24, 4, 0.5), Color("c9dfdc"), true)
+	for x: float in [-7.0, 7.0]:
+		_box("PareteCorridoio", Vector3(x, 2, 1), Vector3(7, 4, 0.5), Color("d9e5d7"), true)
+		for z: float in [-10.0, -24.0]:
+			_box("BancoLab", Vector3(x, 0.9, z), Vector3(5, 1.8, 2), Color("426c78"), true)
+			_box("DisplayLab", Vector3(x, 2.3, z), Vector3(1.8, 1.0, 0.25), Color("27404c"))
+			_box("SegnaleDisplay", Vector3(x, 2.3, z + 0.15), Vector3(1.4, 0.12, 0.03), Color("87d7b7"))
+	_box("TelaioPorta", Vector3(0, 3.6, 1), Vector3(7, 0.8, 0.7), Color("36717a"))
+	_label("LABORATORIO\nROBOTICA", Vector3(0, 3.5, 1.5), 40)
+	for z: float in [5.0, -7.0, -21.0]:
+		_box("LuceSoffitto", Vector3(0, 4.1, z), Vector3(5, 0.12, 1), Color("e6f4d7"))
+	_marker("PlayerSpawn", Vector3(0, 0, 8))
+	_marker("Objective", Vector3(0, 0, 2))
+	_marker("CompanionSpawn", Vector3(3, 0, -12))
+
+func _graduation() -> void:
+	_box("SpazioFinale", Vector3(0, -0.5, 0), Vector3(40, 1, 40), Color("d2c6a7"), true)
+	_boundaries(Vector3.ZERO, 19, 19)
+	_box("FondaleTemporaneo", Vector3(0, 3, -10), Vector3(22, 6, 0.6), Color("285f70"), true)
+	_label("LA LAUREA\nMissione 4 · contenuto da definire", Vector3(0, 3.3, -9.65), 40)
+	for x: float in [-14.0, 14.0]:
+		_tree(Vector3(x, 0, -8), 1.4)
+	_marker("PlayerSpawn", Vector3(0, 0, 8))
+	_marker("Objective", Vector3(0, 0, -6))
+	_marker("CompanionSpawn", Vector3(2, 0, 8))

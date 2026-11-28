@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "source_of_anchors": "CODEX_MASTER_PROMPT.md, user-provided",
+  "coordinate_reference_system": "WGS84 latitude/longitude in degrees",
+  "earth_radius_m": 6378137.0,
+  "transform": {
+    "x": "R*cos(lat0)*radians(lon-lon0)",
+    "z": "-R*radians(lat-lat0)",
+    "y": "0; unverified"
+  },
+  "places": {
+    "village": {
+      "anchor_latitude": 45.816235,
+      "anchor_longitude": 9.519984,
+      "proposed_overpass_bounds_south_west_north_east": [
+        45.815157022,
+        9.518437318,
+        45.817312978,
+        9.521530682
+      ],
+      "current_geometry_source": "original_synthetic_fallback",
+      "osm_used": false,
+      "elevation_verified": false
+    },
+    "piazza": {
+      "anchor_latitude": 45.478115,
+      "anchor_longitude": 9.226888,
+      "proposed_overpass_bounds_south_west_north_east": [
+        45.477037022,
+        9.225350626,
+        45.479192978,
+        9.228425374
+      ],
+      "current_geometry_source": "original_synthetic_fallback",
+      "osm_used": false,
+      "elevation_verified": false
+    }
+  }
+}
