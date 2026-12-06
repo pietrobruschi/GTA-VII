@@ -48,6 +48,7 @@ func _ready() -> void:
 	_config.load(CONFIG_PATH)
 	camera_sensitivity = clampf(float(_config.get_value("controls", "camera_sensitivity", 1.0)), 0.35, 1.5)
 	master_volume = clampf(float(_config.get_value("audio", "volume", 0.65)), 0.0, 1.0)
+	GraphicsQuality.set_preset(str(_config.get_value("graphics", "preset", "medium")))
 	_apply_volume()
 	_meow = AudioStreamPlayer.new()
 	_meow.stream = preload("res://audio/synth_audio.gd").make_meow()
@@ -172,10 +173,10 @@ func show_main_menu() -> void:
 		actions.add_child(_button("02   CONTINUA", _continue_game))
 	actions.add_child(_button("?     ISTRUZIONI", func() -> void: show_instructions(false)))
 	actions.add_child(_button("+     IMPOSTAZIONI", show_settings))
-	actions.add_child(_button("×     ESCI", func() -> void: get_tree().quit()))
+	actions.add_child(_button("×     ESCI", func() -> void: SceneRouter.quit_game()))
 	for child: Node in actions.get_children():
 		(child as Control).custom_minimum_size.y = 43
-	var footer: Label = _label("PROTOTIPO 01  /  PERSONAGGI E DIALOGHI PROVVISORI", 12, MINT)
+	var footer: Label = _label("PROTOTIPO · PERSONAGGI PROVVISORI  /  ASSET CC0: POLY HAVEN + AMBIENTCG", 11, MINT)
 	footer.position = Vector2(74, 684)
 	_screen.add_child(footer)
 	play.grab_focus.call_deferred()
@@ -292,7 +293,18 @@ func show_settings() -> void:
 		DisplayServer.window_set_size(Vector2i(1280,720) if index == 0 else Vector2i(1920,1080))
 		fullscreen.button_pressed = false)
 	panel.add_child(resolution)
-	panel.add_child(_label("Volume e sensibilità vengono salvati solo su questo computer.\nNessun account, servizio online o telemetria.", 16, MINT))
+	var quality := OptionButton.new()
+	quality.add_item("Grafica bassa · risoluzione 3D ridotta", 0)
+	quality.add_item("Grafica media · dettaglio standard / MSAA 2×", 1)
+	quality.add_item("Grafica alta · dettaglio elevato / MSAA 4×", 2)
+	quality.select(["low", "medium", "high"].find(GraphicsQuality.current))
+	quality.custom_minimum_size = Vector2(600, 47)
+	quality.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	quality.item_selected.connect(func(index: int) -> void:
+		GraphicsQuality.set_preset(["low", "medium", "high"][index])
+		_save_settings())
+	panel.add_child(quality)
+	panel.add_child(_label("Impostazioni solo locali · asset CC0: Poly Haven e ambientCG.\nNessun servizio online durante il gioco.", 15, MINT))
 	var back: Button = _button("SALVA E TORNA AL MENU", show_main_menu)
 	back.custom_minimum_size.x = 600
 	back.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
@@ -302,6 +314,7 @@ func show_settings() -> void:
 func _save_settings() -> void:
 	_config.set_value("audio", "volume", master_volume)
 	_config.set_value("controls", "camera_sensitivity", camera_sensitivity)
+	_config.set_value("graphics", "preset", GraphicsQuality.current)
 	_config.save(CONFIG_PATH)
 
 func _apply_volume() -> void:

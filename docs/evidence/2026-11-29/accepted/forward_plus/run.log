@@ -1,0 +1,10 @@
+NVIDIA hardware: NVIDIA GeForce GTX 1650 with Max-Q Design, 4096 MiB, 580.178.04
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.312 - Forward+ - Using Device #1: NVIDIA - NVIDIA GeForce GTX 1650 with Max-Q Design
+
+BENCHMARK GPU: NVIDIA GeForce GTX 1650 with Max-Q Design; renderer=forward_plus; engine=4.7.2-stable (official)
+BENCHMARK 01_player_spawn: 189.1 FPS, frame p50/p95/p99 5.22/7.75/8.77 ms, 647 draw calls, 877546 primitives, 244.3 MiB textures
+BENCHMARK 02_asphalt: 243.7 FPS, frame p50/p95/p99 3.72/6.14/7.04 ms, 400 draw calls, 560626 primitives, 244.3 MiB textures
+BENCHMARK 03_facade: 267.2 FPS, frame p50/p95/p99 3.35/5.70/6.49 ms, 165 draw calls, 387860 primitives, 244.3 MiB textures
+BENCHMARK 04_plaza_orbit: 224.5 FPS, frame p50/p95/p99 4.08/6.90/7.96 ms, 420 draw calls, 528958 primitives, 244.3 MiB textures
+VISUAL BENCHMARK PASS: accepted / forward_plus; 4 measurements -> /data/Websites/GTAVII/GTA-VII/game/../artifacts/visual_upgrade/accepted/forward_plus

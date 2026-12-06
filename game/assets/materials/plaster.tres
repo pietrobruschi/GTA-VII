@@ -1,0 +1,28 @@
+[gd_resource type="StandardMaterial3D" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/plaster/albedo.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/plaster/ao.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/plaster/normal.jpg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/plaster/roughness.jpg" id="4"]
+
+[resource]
+resource_name = "plaster · polyhaven · CC0"
+albedo_color = Color(1, 1, 1, 1)
+roughness = 1.0
+metallic = 0.0
+normal_enabled = true
+normal_scale = 0.45
+texture_filter = 5
+texture_repeat = true
+uv1_triplanar = false
+uv1_world_triplanar = false
+uv1_scale = Vector3(0.33333333, 0.33333333, 0.33333333)
+uv1_triplanar_sharpness = 8.0
+roughness_texture_channel = 0
+ao_enabled = true
+ao_light_affect = 0.25
+ao_texture_channel = 0
+albedo_texture = ExtResource("1")
+ao_texture = ExtResource("2")
+normal_texture = ExtResource("3")
+roughness_texture = ExtResource("4")

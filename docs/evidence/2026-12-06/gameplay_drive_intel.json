@@ -1,0 +1,12 @@
+{
+  "average_fps": 59.9998311497771,
+  "frames": 2793,
+  "gpu": "Mesa Intel(R) Graphics (ADL GT2)",
+  "p95_ms": 17.157,
+  "p99_ms": 17.47,
+  "render_target": "(2880.0, 1620.0)",
+  "renderer": "gl_compatibility",
+  "scaling_3d_scale": 1.0,
+  "scope": "Actual forward-driving section of the normal 50-second M01 keyboard playthrough; presented-frame wall time, vsync enabled.",
+  "seconds": 46.5501309999999
+}

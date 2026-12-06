@@ -1,0 +1,163 @@
+{
+  "baseline": "before/gl_compatibility",
+  "gpu": "NVIDIA GeForce GTX 1650 with Max-Q Design",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "comparisons": {
+    "accepted/gl_compatibility": {
+      "render_quality": {
+        "msaa_3d": 1,
+        "scaling_3d_mode": 0,
+        "scaling_3d_scale": 1.0,
+        "screen_space_aa": 0
+      },
+      "resources": {
+        "mesh_nodes": 245,
+        "multimesh_instances": 0,
+        "unique_active_materials": 122,
+        "unique_meshes": 193
+      },
+      "external_telemetry": {
+        "available": true,
+        "samples": 41,
+        "whole_gpu_memory_used_min_mib": 285.0,
+        "whole_gpu_memory_used_peak_mib": 578.0,
+        "gpu_memory_total_mib": 4096.0,
+        "gpu_utilization_average_percent": 45.34146341463415,
+        "gpu_utilization_peak_percent": 81.0,
+        "scope": "Whole GPU, including desktop/other applications; not per-process VRAM."
+      },
+      "diagnostics": [
+        "ERROR: Texture with GL ID of 100: leaked 349524 bytes.",
+        "ERROR: Texture with GL ID of 101: leaked 349524 bytes."
+      ],
+      "views": [
+        {
+          "view": "01_player_spawn",
+          "baseline_fps": 98.7750494225159,
+          "candidate_fps": 129.685124916349,
+          "fps_change_percent": 31.293404229658716,
+          "baseline_p95_ms": 15.83,
+          "candidate_p95_ms": 11.326,
+          "candidate_p99_ms": 13.835,
+          "candidate_draw_calls": 689.0,
+          "candidate_primitives": 877546.0,
+          "candidate_texture_memory_mib": 146.32268524169922
+        },
+        {
+          "view": "02_asphalt",
+          "baseline_fps": 127.030008442702,
+          "candidate_fps": 167.288017401152,
+          "fps_change_percent": 31.691731309778447,
+          "baseline_p95_ms": 11.781,
+          "candidate_p95_ms": 8.678,
+          "candidate_p99_ms": 10.292,
+          "candidate_draw_calls": 438.0,
+          "candidate_primitives": 560626.0,
+          "candidate_texture_memory_mib": 146.32268524169922
+        },
+        {
+          "view": "03_facade",
+          "baseline_fps": 185.302493827748,
+          "candidate_fps": 215.058233612403,
+          "fps_change_percent": 16.057927321968535,
+          "baseline_p95_ms": 9.129,
+          "candidate_p95_ms": 6.927,
+          "candidate_p99_ms": 8.77,
+          "candidate_draw_calls": 183.0,
+          "candidate_primitives": 387860.0,
+          "candidate_texture_memory_mib": 146.32268524169922
+        },
+        {
+          "view": "04_plaza_orbit",
+          "baseline_fps": 138.107951050625,
+          "candidate_fps": 160.4736823161,
+          "fps_change_percent": 16.19438352052345,
+          "baseline_p95_ms": 11.42,
+          "candidate_p95_ms": 8.79,
+          "candidate_p99_ms": 10.843,
+          "candidate_draw_calls": 453.93769470405,
+          "candidate_primitives": 542489.137694704,
+          "candidate_texture_memory_mib": 146.32268524169922
+        }
+      ]
+    },
+    "accepted/forward_plus": {
+      "render_quality": {
+        "msaa_3d": 1,
+        "scaling_3d_mode": 0,
+        "scaling_3d_scale": 1.0,
+        "screen_space_aa": 0
+      },
+      "resources": {
+        "mesh_nodes": 245,
+        "multimesh_instances": 0,
+        "unique_active_materials": 122,
+        "unique_meshes": 193
+      },
+      "external_telemetry": {
+        "available": true,
+        "samples": 38,
+        "whole_gpu_memory_used_min_mib": 285.0,
+        "whole_gpu_memory_used_peak_mib": 864.0,
+        "gpu_memory_total_mib": 4096.0,
+        "gpu_utilization_average_percent": 68.02631578947368,
+        "gpu_utilization_peak_percent": 99.0,
+        "scope": "Whole GPU, including desktop/other applications; not per-process VRAM."
+      },
+      "diagnostics": [],
+      "views": [
+        {
+          "view": "01_player_spawn",
+          "baseline_fps": 98.7750494225159,
+          "candidate_fps": 189.146206818781,
+          "fps_change_percent": 91.49188780427467,
+          "baseline_p95_ms": 15.83,
+          "candidate_p95_ms": 7.747,
+          "candidate_p99_ms": 8.767,
+          "candidate_draw_calls": 647.0,
+          "candidate_primitives": 877546.0,
+          "candidate_texture_memory_mib": 244.33740234375
+        },
+        {
+          "view": "02_asphalt",
+          "baseline_fps": 127.030008442702,
+          "candidate_fps": 243.711922511204,
+          "fps_change_percent": 91.85381902980222,
+          "baseline_p95_ms": 11.781,
+          "candidate_p95_ms": 6.14,
+          "candidate_p99_ms": 7.042,
+          "candidate_draw_calls": 400.0,
+          "candidate_primitives": 560626.0,
+          "candidate_texture_memory_mib": 244.33740234375
+        },
+        {
+          "view": "03_facade",
+          "baseline_fps": 185.302493827748,
+          "candidate_fps": 267.189793349894,
+          "fps_change_percent": 44.19114812252127,
+          "baseline_p95_ms": 9.129,
+          "candidate_p95_ms": 5.699,
+          "candidate_p99_ms": 6.486,
+          "candidate_draw_calls": 165.0,
+          "candidate_primitives": 387860.0,
+          "candidate_texture_memory_mib": 244.33740234375
+        },
+        {
+          "view": "04_plaza_orbit",
+          "baseline_fps": 138.107951050625,
+          "candidate_fps": 224.511318029378,
+          "fps_change_percent": 62.562195964431396,
+          "baseline_p95_ms": 11.42,
+          "candidate_p95_ms": 6.899,
+          "candidate_p99_ms": 7.965,
+          "candidate_draw_calls": 420.410952804987,
+          "candidate_primitives": 528958.005342832,
+          "candidate_texture_memory_mib": 244.33740234375
+        }
+      ]
+    }
+  }
+}

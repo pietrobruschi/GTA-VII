@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "scope": "Focused Mission 1 PBR integration; no full-library download",
+  "assets": [
+    {
+      "role": "urban_prop",
+      "provider": "polyhaven",
+      "id": "painted_wooden_bench",
+      "kind": "model",
+      "resolution": 1024
+    },
+    {
+      "role": "tree",
+      "provider": "polyhaven",
+      "id": "fir_sapling",
+      "kind": "model",
+      "resolution": 1024
+    },
+    {
+      "role": "asphalt",
+      "provider": "polyhaven",
+      "id": "asphalt_04",
+      "kind": "material",
+      "resolution": 2048
+    },
+    {
+      "role": "concrete",
+      "provider": "ambientcg",
+      "id": "Concrete049",
+      "kind": "material",
+      "resolution": 2048
+    },
+    {
+      "role": "plaster",
+      "provider": "polyhaven",
+      "id": "beige_wall_001",
+      "kind": "material",
+      "resolution": 2048
+    },
+    {
+      "role": "terracotta",
+      "provider": "polyhaven",
+      "id": "clay_roof_tiles_02",
+      "kind": "material",
+      "resolution": 2048
+    },
+    {
+      "role": "stone",
+      "provider": "polyhaven",
+      "id": "stone_wall",
+      "kind": "material",
+      "resolution": 1024
+    },
+    {
+      "role": "grass",
+      "provider": "polyhaven",
+      "id": "grass_ground",
+      "kind": "material",
+      "resolution": 1024
+    },
+    {
+      "role": "wood",
+      "provider": "polyhaven",
+      "id": "brown_planks_03",
+      "kind": "material",
+      "resolution": 1024
+    },
+    {
+      "role": "metal",
+      "provider": "polyhaven",
+      "id": "metal_plate",
+      "kind": "material",
+      "resolution": 1024
+    },
+    {
+      "role": "outdoor",
+      "provider": "polyhaven",
+      "id": "kloofendal_48d_partly_cloudy_puresky",
+      "kind": "hdri",
+      "resolution": 2048,
+      "expected_attributes": {
+        "environment": "outdoor",
+        "time_of_day": "midday"
+      }
+    }
+  ]
+}

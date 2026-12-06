@@ -1,0 +1,176 @@
+{
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "gpu": "NVIDIA GeForce GTX 1650 with Max-Q Design",
+  "limits": [
+    "Presented-frame wall-clock measurements include CPU, driver and compositor; not GPU timestamp-query timing.",
+    "Stable views and a repeatable camera orbit benchmark geometry rendering; they are not a complete driving or mission-duration benchmark.",
+    "Godot memory monitors are engine estimates. External NVIDIA telemetry records whole-GPU usage including desktop applications.",
+    "No fixed FPS or Engine.time_scale acceleration is used."
+  ],
+  "measurements": [
+    {
+      "average_fps": 129.685124916349,
+      "buffer_memory_peak_bytes": 25245660.0,
+      "camera_fov": 68.0,
+      "camera_global_transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.968912422657013,
+        -0.247403964400291,
+        0.0,
+        0.247403964400291,
+        0.968912422657013,
+        0.0,
+        2.78668260574341,
+        15.0383443832397
+      ],
+      "draw_calls_average": 689.0,
+      "frame_ms_p50": 7.499,
+      "frame_ms_p95": 11.326,
+      "frame_ms_p99": 13.835,
+      "frames": 649,
+      "motion": "stationary",
+      "name": "01_player_spawn",
+      "objects_average": 968.0,
+      "primitives_average": 877546.0,
+      "seconds": 5.004429,
+      "texture_memory_peak_bytes": 153430456.0,
+      "video_memory_monitor_peak_bytes": 178676116.0
+    },
+    {
+      "average_fps": 167.288017401152,
+      "buffer_memory_peak_bytes": 25245660.0,
+      "camera_fov": 65.0,
+      "camera_global_transform": [
+        0.99705445766449,
+        0.0,
+        -0.0766965001821518,
+        -0.00337906903587282,
+        0.999028980731964,
+        -0.0439278930425644,
+        0.0766220316290855,
+        0.0440576672554016,
+        0.996086359024048,
+        14.0,
+        1.25,
+        14.0
+      ],
+      "draw_calls_average": 438.0,
+      "frame_ms_p50": 5.874,
+      "frame_ms_p95": 8.678,
+      "frame_ms_p99": 10.292,
+      "frames": 837,
+      "motion": "stationary",
+      "name": "02_asphalt",
+      "objects_average": 438.0,
+      "primitives_average": 560626.0,
+      "seconds": 5.003347,
+      "texture_memory_peak_bytes": 153430456.0,
+      "video_memory_monitor_peak_bytes": 178676116.0
+    },
+    {
+      "average_fps": 215.058233612403,
+      "buffer_memory_peak_bytes": 25245660.0,
+      "camera_fov": 60.0,
+      "camera_global_transform": [
+        0.883115768432617,
+        0.0,
+        -0.469155251979828,
+        0.0463824756443501,
+        0.995100975036621,
+        0.0873081833124161,
+        0.466856837272644,
+        -0.0988638177514076,
+        0.878789365291595,
+        -5.5,
+        2.20000004768372,
+        -2.0
+      ],
+      "draw_calls_average": 183.0,
+      "frame_ms_p50": 4.572,
+      "frame_ms_p95": 6.927,
+      "frame_ms_p99": 8.77,
+      "frames": 1076,
+      "motion": "stationary",
+      "name": "03_facade",
+      "objects_average": 183.0,
+      "primitives_average": 387860.0,
+      "seconds": 5.003296,
+      "texture_memory_peak_bytes": 153430456.0,
+      "video_memory_monitor_peak_bytes": 178676116.0
+    },
+    {
+      "average_fps": 160.4736823161,
+      "buffer_memory_peak_bytes": 25245660.0,
+      "camera_fov": 68.0,
+      "camera_global_transform": [
+        0.997349262237549,
+        0.0,
+        -0.0727628543972969,
+        -0.0163203924894333,
+        0.974521160125732,
+        -0.22370108962059,
+        0.0709089413285255,
+        0.224295631051064,
+        0.971937954425812,
+        0.948421537876129,
+        4.5,
+        15.99986743927
+      ],
+      "draw_calls_average": 453.93769470405,
+      "frame_ms_p50": 6.15,
+      "frame_ms_p95": 8.79,
+      "frame_ms_p99": 10.843,
+      "frames": 1605,
+      "motion": "ten_second_camera_orbit",
+      "name": "04_plaza_orbit",
+      "objects_average": 453.93769470405,
+      "primitives_average": 542489.137694704,
+      "seconds": 10.00164,
+      "texture_memory_peak_bytes": 153430456.0,
+      "video_memory_monitor_peak_bytes": 178676116.0
+    }
+  ],
+  "phase": "accepted",
+  "render_quality": {
+    "msaa_3d": 1,
+    "scaling_3d_mode": 0,
+    "scaling_3d_scale": 1.0,
+    "screen_space_aa": 0
+  },
+  "renderer": "gl_compatibility",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "resources": {
+    "mesh_nodes": 245,
+    "multimesh_instances": 0,
+    "unique_active_materials": 122,
+    "unique_meshes": 193
+  },
+  "scene": "res://missions/m01/mission_01.tscn",
+  "scene_nodes": 428,
+  "screen_size": [
+    1920,
+    1080
+  ],
+  "vsync": "disabled",
+  "warmup_frames_per_view": 120,
+  "window_size": [
+    1920,
+    1080
+  ]
+}

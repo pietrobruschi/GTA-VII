@@ -1,0 +1,132 @@
+{
+  "textures": {
+    "res://assets/models/tree_00_fir_sapling_branches_base_baked.png": "albedo",
+    "res://assets/models/tree_01_fir_sapling_branches_nor_gl.png": "normal",
+    "res://assets/models/tree_02_fir_sapling_branches_rough.png": "metallic",
+    "res://assets/models/tree_05_fir_sapling_twigs_nor_gl.png": "normal",
+    "res://assets/models/tree_06_fir_sapling_twigs_rough.png": "metallic",
+    "res://assets/models/tree_fir_sapling_twigs_base_baked-fir_sapling_twigs_alpha_baked.png": "albedo",
+    "res://assets/models/tree_lod1_00_fir_sapling_branches_base_baked.png": "albedo",
+    "res://assets/models/tree_lod1_01_fir_sapling_branches_nor_gl.png": "normal",
+    "res://assets/models/tree_lod1_02_fir_sapling_branches_rough.png": "metallic",
+    "res://assets/models/tree_lod1_05_fir_sapling_twigs_nor_gl.png": "normal",
+    "res://assets/models/tree_lod1_06_fir_sapling_twigs_rough.png": "metallic",
+    "res://assets/models/tree_lod1_fir_sapling_twigs_base_baked-fir_sapling_twigs_alpha_baked.png": "albedo",
+    "res://assets/models/urban_prop_00_painted_wooden_bench_diff.png": "albedo",
+    "res://assets/models/urban_prop_01_painted_wooden_bench_nor_gl.png": "normal",
+    "res://assets/models/urban_prop_02_painted_wooden_bench_rough.png": "metallic",
+    "res://assets/models/urban_prop_lod1_00_painted_wooden_bench_diff.png": "albedo",
+    "res://assets/models/urban_prop_lod1_01_painted_wooden_bench_nor_gl.png": "normal",
+    "res://assets/models/urban_prop_lod1_02_painted_wooden_bench_rough.png": "metallic"
+  },
+  "verified_files": [
+    {
+      "path": "game/assets/models/tree_00_fir_sapling_branches_base_baked.png",
+      "map": "albedo",
+      "size": 193424,
+      "sha256": "1e74e83d8bad46d1795c12cc9437f8ea29a35a1ac8ea373823fa69c4a65a5b9e"
+    },
+    {
+      "path": "game/assets/models/tree_01_fir_sapling_branches_nor_gl.png",
+      "map": "normal",
+      "size": 5812339,
+      "sha256": "d2e88ff5b735c61dd2d8d7c79ad29bc25a264d6b1d90239aba33c8a4dfcd6be4"
+    },
+    {
+      "path": "game/assets/models/tree_02_fir_sapling_branches_rough.png",
+      "map": "metallic",
+      "size": 913592,
+      "sha256": "3c5109e7a1cfab65aaf6b6773bc316d04b3053a22b702a10e990187c8a360e8e"
+    },
+    {
+      "path": "game/assets/models/tree_05_fir_sapling_twigs_nor_gl.png",
+      "map": "normal",
+      "size": 1607634,
+      "sha256": "90530f903add9d32ee1e7f265716393c4826a265d20cf64e8bce1ba7acb539d8"
+    },
+    {
+      "path": "game/assets/models/tree_06_fir_sapling_twigs_rough.png",
+      "map": "metallic",
+      "size": 337460,
+      "sha256": "de9b62e02e3b34c5b2b5ddc5f7f5d535b3ba82f3fb7a1b499dc9ded6bfd54d6b"
+    },
+    {
+      "path": "game/assets/models/tree_fir_sapling_twigs_base_baked-fir_sapling_twigs_alpha_baked.png",
+      "map": "albedo",
+      "size": 266208,
+      "sha256": "b96ce188fbe7dd3778794880d3e02c3adb0d33ee68747bc319d6cd68a61af5e7"
+    },
+    {
+      "path": "game/assets/models/tree_lod1_00_fir_sapling_branches_base_baked.png",
+      "map": "albedo",
+      "size": 55171,
+      "sha256": "5f289c928a46061db5ee9765e34ddc4000ebf229fc0f63ee782340ddfde904fc"
+    },
+    {
+      "path": "game/assets/models/tree_lod1_01_fir_sapling_branches_nor_gl.png",
+      "map": "normal",
+      "size": 1476879,
+      "sha256": "76d6d4945e6478f6657e26363c78e957a0a375cd07bb6dc8ebd79b694302e965"
+    },
+    {
+      "path": "game/assets/models/tree_lod1_02_fir_sapling_branches_rough.png",
+      "map": "metallic",
+      "size": 225167,
+      "sha256": "e889e1159119bd117aaebd0c4c175f79d276246106b4d8fae7a935fa5b50eeba"
+    },
+    {
+      "path": "game/assets/models/tree_lod1_05_fir_sapling_twigs_nor_gl.png",
+      "map": "normal",
+      "size": 571323,
+      "sha256": "ad1d26debd9ef5264ce032aef8bfab12fadd087aada794e8828e325a90fe1ba6"
+    },
+    {
+      "path": "game/assets/models/tree_lod1_06_fir_sapling_twigs_rough.png",
+      "map": "metallic",
+      "size": 108187,
+      "sha256": "77cab3252eff8e815d878e877f2a1f1d68914cb2c9937dfd2bb68ed1a8a2ce9e"
+    },
+    {
+      "path": "game/assets/models/tree_lod1_fir_sapling_twigs_base_baked-fir_sapling_twigs_alpha_baked.png",
+      "map": "albedo",
+      "size": 85576,
+      "sha256": "22bc408bb7b3d025ab5c8ad91796bfa9cc6496f7b042330ff3979cc0b36420a1"
+    },
+    {
+      "path": "game/assets/models/urban_prop_00_painted_wooden_bench_diff.png",
+      "map": "albedo",
+      "size": 1393434,
+      "sha256": "517e623f4c8fa46d129270911c9a6764211350c6e6058c7b8e6f8881657078cc"
+    },
+    {
+      "path": "game/assets/models/urban_prop_01_painted_wooden_bench_nor_gl.png",
+      "map": "normal",
+      "size": 4314637,
+      "sha256": "43140d7affb63ad40a6aefc3a1e089d6749b99a15ade760653e148013bbee806"
+    },
+    {
+      "path": "game/assets/models/urban_prop_02_painted_wooden_bench_rough.png",
+      "map": "metallic",
+      "size": 835610,
+      "sha256": "172c96f58d335c6d77dfd607567f6830c929215df0a4d7da11ef178b637f56f1"
+    },
+    {
+      "path": "game/assets/models/urban_prop_lod1_00_painted_wooden_bench_diff.png",
+      "map": "albedo",
+      "size": 366086,
+      "sha256": "34edb6d0aefac32fbc7a41be940d311d576b2d5e73b9d7ed8f661e124b56038d"
+    },
+    {
+      "path": "game/assets/models/urban_prop_lod1_01_painted_wooden_bench_nor_gl.png",
+      "map": "normal",
+      "size": 1297714,
+      "sha256": "37cf55d4744648f6243338928121b7cd96eb9f2306c42b2ab55a9ca28461e6a6"
+    },
+    {
+      "path": "game/assets/models/urban_prop_lod1_02_painted_wooden_bench_rough.png",
+      "map": "metallic",
+      "size": 212805,
+      "sha256": "a11f18dc760692e1dfaef79f2689f9288de5d9e79ef4d1e402ca69b549a70ca2"
+    }
+  ]
+}

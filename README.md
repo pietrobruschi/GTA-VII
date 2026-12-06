@@ -1,8 +1,8 @@
 # Grand Thesis Auto — Graduation Edition
 
-Private Godot graduation parody. The primary specification is [CODEX_MASTER_PROMPT.md](CODEX_MASTER_PROMPT.md); agent contracts are in [AGENTS.md](AGENTS.md). Current milestone: first playable Mission 1 using original, anonymous temporary assets. Missions 2–4 and personal content are pending.
+Private Godot graduation parody. The primary specification is [CODEX_MASTER_PROMPT.md](CODEX_MASTER_PROMPT.md); agent contracts are in [AGENTS.md](AGENTS.md). Mission 1 now uses acquired CC0 PBR environment materials, HDRI and prepared models. Characters/car and geographic geometry remain provisional. Missions 2–4 and personal content are pending. The original playable milestone is preserved at `c884a50`; production integration is on `codex/graphics-overhaul`.
 
-Godot project root: `game/`. Engine verified here: **Godot 4.7.2 stable official (`ed1daf0bf`)**, standard GDScript build, **Compatibility** renderer. No addons, package installation, accounts, network, Blender or paid services are required to play. Export templates must match **4.7.2.stable** exactly. Get the standard engine and matching templates from the [official Godot archive](https://godotengine.org/download/archive/); templates can be installed through Editor → Manage Export Templates. Earlier/later engine versions are unverified.
+Godot project root: `game/`. Engine verified here: **Godot 4.7.2 stable official (`ed1daf0bf`)**, standard GDScript build, **Forward+** renderer by default. No addons, package installation, accounts, network, Blender or paid services are required to play. Assets are included locally. Export templates must match **4.7.2.stable** exactly. Get the standard engine and matching templates from the [official Godot archive](https://godotengine.org/download/archive/); earlier/later engine versions are unverified.
 
 Linux, from this repository:
 
@@ -10,6 +10,14 @@ Linux, from this repository:
 godot --path game --editor --import
 godot --path game
 ```
+
+For the target GTX 1650 Max-Q on Ubuntu, use the dedicated GPU launcher after import:
+
+```bash
+bash tools/run_nvidia.sh --fullscreen --resolution 1920x1080
+```
+
+It checks the NVIDIA driver and requests PRIME offload; the rendering log must identify NVIDIA rather than Intel/software. The local GPU has 4,096 MiB VRAM. A driver/library mismatch was observed on 6 December and currently blocks fresh NVIDIA runs on this host; fix the host driver state before repeating them. Saved native-1080p NVIDIA measurements from 29 November are documented in [the asset pipeline report](docs/ASSET_PIPELINE.md). Compatibility can be selected explicitly with `--rendering-method gl_compatibility --rendering-driver opengl3`; it is secondary and has documented shutdown diagnostics.
 
 If your executable is named `godot4` or is elsewhere, use it directly or the wrapper:
 
@@ -56,6 +64,26 @@ GTA_LOCAL_STATE_DIR=/tmp/gta-check bash tools/qa/check.sh
 ```
 
 The fixed-FPS headless runner advances the full 50 seconds of gameplay simulation quickly; it is not a performance measurement. It checks real physics and key events, wrong/corrupt save input, repeated interactions, camera/world collision, pause, skip, recovery, restart and the complete Mission 1 transition. Missions 2/3 mechanics are future work, so their minigames are not claimed tested. On Windows the same smoke command works with `& $GodotExe`.
+
+Reproduce or verify the production assets (Python standard library; Blender **5.3.0** only for model regeneration):
+
+```bash
+python3 tools/assets/build.py --verify-only
+python3 tools/assets/build.py
+python3 tools/assets/build.py --fetch --models
+```
+
+The first command verifies included asset hashes/licenses and GLB structure with no network. The second regenerates materials, imports, background derivatives and texture settings from included runtime files. The third acquires pinned source assets through the official APIs, prepares/bakes/optimizes them in Blender, and repeats integration. Raw HTTP caches and source Blends stay ignored. See [docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md) for individual search/acquire/cache/verification commands, manifest locations and actual results.
+
+Matched 1080p rendering measurements and side-by-side screenshots:
+
+```bash
+bash tools/qa/benchmark.sh my_run forward_plus
+python3 tools/qa/benchmark_report.py --candidates accepted/gl_compatibility accepted/forward_plus
+bash tools/qa/compare_images.sh
+```
+
+The benchmark checks GPU identity, native render size and camera transforms. It preserves existing evidence. The comparisons use real captured viewports; original is left, upgraded is right. Stored measurements include frame-time percentiles, draw calls, geometry and memory, with renderer differences and limitations disclosed.
 
 Graphical verification and ten actual viewport screenshots (requires a display, no fixed FPS):
 

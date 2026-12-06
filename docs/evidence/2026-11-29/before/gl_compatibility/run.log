@@ -1,0 +1,10 @@
+NVIDIA hardware: NVIDIA GeForce GTX 1650 with Max-Q Design, 4096 MiB, 580.178.04
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 580.178.04 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1650 with Max-Q Design
+
+BENCHMARK GPU: NVIDIA GeForce GTX 1650 with Max-Q Design; renderer=gl_compatibility; engine=4.7.2-stable (official)
+BENCHMARK 01_player_spawn: 98.8 FPS, frame p50/p95/p99 10.31/15.83/17.43 ms, 1474 draw calls, 55150 primitives, 24.3 MiB textures
+BENCHMARK 02_asphalt: 127.0 FPS, frame p50/p95/p99 7.43/11.78/13.54 ms, 1018 draw calls, 35446 primitives, 24.3 MiB textures
+BENCHMARK 03_facade: 185.3 FPS, frame p50/p95/p99 5.04/9.13/10.74 ms, 392 draw calls, 14648 primitives, 24.3 MiB textures
+BENCHMARK 04_plaza_orbit: 138.1 FPS, frame p50/p95/p99 6.95/11.42/13.28 ms, 755 draw calls, 29707 primitives, 24.3 MiB textures
+VISUAL BENCHMARK PASS: before / gl_compatibility; 4 measurements -> /data/Websites/GTAVII/GTA-VII/game/../artifacts/visual_upgrade/before/gl_compatibility

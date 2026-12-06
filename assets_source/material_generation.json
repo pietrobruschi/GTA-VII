@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "generator": "tools/assets/generate_materials.py",
+  "materials": [
+    {
+      "role": "asphalt",
+      "tile_size_m": 4.039999961853027,
+      "maps": [
+        "albedo",
+        "ao",
+        "normal",
+        "roughness"
+      ],
+      "missing_optional_maps": [
+        "metallic"
+      ],
+      "normal_convention": "OpenGL",
+      "projection": "mesh_metre_uv",
+      "resolution": 2048,
+      "resource": "res://assets/materials/asphalt.tres"
+    },
+    {
+      "role": "concrete",
+      "tile_size_m": 1.1,
+      "maps": [
+        "albedo",
+        "ao",
+        "normal",
+        "roughness"
+      ],
+      "missing_optional_maps": [
+        "metallic"
+      ],
+      "normal_convention": "OpenGL",
+      "projection": "mesh_metre_uv",
+      "resolution": 2048,
+      "resource": "res://assets/materials/concrete.tres"
+    },
+    {
+      "role": "plaster",
+      "tile_size_m": 3.0,
+      "maps": [
+        "albedo",
+        "ao",
+        "normal",
+        "roughness"
+      ],
+      "missing_optional_maps": [
+        "metallic"
+      ],
+      "normal_convention": "OpenGL",
+      "projection": "mesh_metre_uv",
+      "resolution": 2048,
+      "resource": "res://assets/materials/plaster.tres"
+    },
+    {
+      "role": "terracotta",
+      "tile_size_m": 2.5,
+      "maps": [
+        "albedo",
+        "ao",
+        "normal",
+        "roughness"
+      ],
+      "missing_optional_maps": [
+        "metallic"
+      ],
+      "normal_convention": "OpenGL",
+      "projection": "mesh_metre_uv",
+      "resolution": 2048,
+      "resource": "res://assets/materials/terracotta.tres"
+    },
+    {
+      "role": "stone",
+      "tile_size_m": 2.0,
+      "maps": [
+        "albedo",
+        "ao",
+        "normal",
+        "roughness"
+      ],
+      "missing_optional_maps": [
+        "metallic"
+      ],
+      "normal_convention": "OpenGL",
+      "projection": "mesh_metre_uv",
+      "resolution": 1024,
+      "resource": "res://assets/materials/stone.tres"
+    },
+    {
+      "role": "grass",
+      "tile_size_m": 2.509999990463257,
+      "maps": [
+        "albedo",
+        "ao",
+        "normal",
+        "roughness"
+      ],
+      "missing_optional_maps": [
+        "metallic"
+      ],
+      "normal_convention": "OpenGL",
+      "projection": "mesh_metre_uv",
+      "resolution": 1024,
+      "resource": "res://assets/materials/grass.tres"
+    },
+    {
+      "role": "wood",
+      "tile_size_m": 1.0,
+      "maps": [
+        "albedo",
+        "ao",
+        "normal",
+        "roughness"
+      ],
+      "missing_optional_maps": [
+        "metallic"
+      ],
+      "normal_convention": "OpenGL",
+      "projection": "mesh_metre_uv",
+      "resolution": 1024,
+      "resource": "res://assets/materials/wood.tres"
+    },
+    {
+      "role": "metal",
+      "tile_size_m": 0.5,
+      "maps": [
+        "albedo",
+        "ao",
+        "metallic",
+        "normal",
+        "roughness"
+      ],
+      "missing_optional_maps": [],
+      "normal_convention": "OpenGL",
+      "projection": "mesh_metre_uv",
+      "resolution": 1024,
+      "resource": "res://assets/materials/metal.tres"
+    }
+  ],
+  "background_derivatives": [
+    {
+      "source_role": "grass",
+      "resolution": 512,
+      "path": "game/assets/textures/background/grass_albedo.jpg",
+      "sha256": "57cb9f11b8c1cc37c06702839e3eaf86256d44d2b10cbb7903f55b42cc3e8097",
+      "modification": "Lanczos downsample; albedo only on distant mountain silhouette"
+    }
+  ]
+}

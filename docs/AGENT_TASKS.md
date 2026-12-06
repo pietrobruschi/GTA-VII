@@ -1,5 +1,20 @@
 # Agent task board — integration gate G0/G1
 
+## Active production batch — 29 November 2026
+
+User authorized the visual production revision and official API/material integration. Work is isolated on `codex/graphics-overhaul`, preserving `c884a50`. These are actual parallel agents, not hypothetical roles. A0 serializes GPU work and reviews their outputs before integration.
+
+| Owner / files | Dependency / contract | Deliverables / acceptance |
+| --- | --- | --- |
+| A0 lead: core/config/world/UI integration, `tools/assets/generate_materials.py`, generated material resources, docs/Git | Existing player, car, collision and mission APIs remain stable; acquisition schema in AGENTS | Eight real PBR material roles, metre UVs/tangents, HDRI/lighting, optimized-model placement, renderer/preset configuration; passing mission and asset gates; visible before/after improvement |
+| production_acquisition: `tools/assets/acquire.py`, offline tests, selection/manifest, raw/cache, texture/HDR outputs | Official provider APIs/terms only; identified paced calls; frozen assets-array schema | Pinned appropriate CC0 selections from both services, actual downloads, cache/offline behavior, size/hash/archive verification and license evidence; fail corrupted/unsafe files; return sources/authors/bytes/limits |
+| production_models: `tools/blender/`, `assets_source/model_processing.json`, `game/assets/models/` | Acquisition supplies official tree/urban-prop source and texture dependencies | CPU Blender preparation, ground-origin metres, 1K secondary textures, bounded triangles, GLB + lower LODs, alpha-mask foliage; structural/hash validation and actual bounds/count report |
+| production_visual_qa: `game/tests/visual_benchmark*`, `tools/qa/benchmark*`, `tools/run_nvidia.sh` | Baseline before world edits; root-approved serialized GPU execution | Native 1080p exact-camera PNGs, NVIDIA identity rejection checks, uncapped stable-view and camera-orbit frame percentiles/draw/primitive/memory reports; before GL and after GL/Forward+ comparison, no invented sustained-gameplay claims |
+
+Final production acceptance is recorded in ASSET_PIPELINE and PROGRESS after integration. Full human/vehicle production and geographic reconstruction from the broader brief remain subsequent tasks; do not call this narrower material pass a completed visual overhaul.
+
+Integration checkpoint, 6 December: acquisition/material/GLB pipeline implemented and exercised; 23 Python tests, 52 PBR assertions and 116 headless gameplay checks pass. Matched NVIDIA 1080p captures and measurements completed 29 November. Fresh Intel graphical replay passed 126 assertions; NVIDIA host driver mismatch prevents a fresh target-GPU replay, and the GL fallback has shutdown diagnostics. A0 completed integration after agent handoff. Next narrow tasks: resolve host driver state and repeat NVIDIA full-playthrough capture; investigate Godot GL texture teardown; review foliage/hero geometry; continue M02/M03 on the preserved gameplay contracts. Detailed evidence is in ASSET_PIPELINE.
+
 All agents read the full master specification and persistent contracts. Actual orchestration uses three concurrent subagents plus A0. Exclusive write ownership in `AGENTS.md`; shared checkout, no subagent commits or branch changes. A0 reviews each diff and performs integrated verification before committing. There is no remote publishing.
 
 | Task | Dependency | Deliverable / acceptance | Status |

@@ -1,0 +1,7 @@
+[gd_resource type="PanoramaSkyMaterial" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/hdri/outdoor.hdr" id="1"]
+
+[resource]
+panorama = ExtResource("1")
+energy_multiplier = 0.65

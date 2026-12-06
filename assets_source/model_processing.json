@@ -1,0 +1,395 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "role": "urban_prop",
+      "source_asset_id": "painted_wooden_bench",
+      "source_path": "assets_source/raw/models/urban_prop/painted_wooden_bench.blend",
+      "source_sha256": "3f68590e70b7d0d5c9624b3938350bb917552a4f4d88bfcfb7cfe16885bd4b0e",
+      "blender_version": "5.3.0",
+      "original_triangles": 630,
+      "original_objects": 1,
+      "source_dimensions_blender_xyz_m": [
+        1.1649435758590698,
+        0.49654310941696167,
+        0.8892914652824402
+      ],
+      "scale_applied": 1.0120416367849858,
+      "output_dimensions_godot_xyz_m": [
+        1.1789714694023132,
+        0.9000000357627869,
+        0.5025223195552826
+      ],
+      "feet_origin": true,
+      "forward_axis": "-Z in Godot",
+      "texture_max": 1024,
+      "images": [
+        {
+          "name": "painted_wooden_bench_diff.png",
+          "source_dimensions": [
+            1024,
+            1024
+          ],
+          "output_dimensions": [
+            1024,
+            1024
+          ],
+          "packed": true,
+          "colorspace": "sRGB"
+        },
+        {
+          "name": "painted_wooden_bench_nor_gl.png",
+          "source_dimensions": [
+            1024,
+            1024
+          ],
+          "output_dimensions": [
+            1024,
+            1024
+          ],
+          "packed": true,
+          "colorspace": "Non-Color"
+        },
+        {
+          "name": "painted_wooden_bench_rough.png",
+          "source_dimensions": [
+            1024,
+            1024
+          ],
+          "output_dimensions": [
+            1024,
+            1024
+          ],
+          "packed": true,
+          "colorspace": "Non-Color"
+        }
+      ],
+      "lod1_images": [
+        {
+          "name": "painted_wooden_bench_diff.png",
+          "source_dimensions": [
+            1024,
+            1024
+          ],
+          "output_dimensions": [
+            512,
+            512
+          ],
+          "packed": true,
+          "colorspace": "sRGB"
+        },
+        {
+          "name": "painted_wooden_bench_nor_gl.png",
+          "source_dimensions": [
+            1024,
+            1024
+          ],
+          "output_dimensions": [
+            512,
+            512
+          ],
+          "packed": true,
+          "colorspace": "Non-Color"
+        },
+        {
+          "name": "painted_wooden_bench_rough.png",
+          "source_dimensions": [
+            1024,
+            1024
+          ],
+          "output_dimensions": [
+            512,
+            512
+          ],
+          "packed": true,
+          "colorspace": "Non-Color"
+        }
+      ],
+      "lod1_texture_max": 512,
+      "material_slots": {
+        "painted_wooden_bench": {
+          "Base Color": "painted_wooden_bench_diff.png",
+          "Roughness": "painted_wooden_bench_rough.png",
+          "Metallic": null,
+          "Normal": "painted_wooden_bench_nor_gl.png",
+          "Alpha": null
+        }
+      },
+      "modifications": [
+        "Removed non-mesh scene content",
+        "Applied world transform and metre scale",
+        "Centered horizontal bounds and set feet at ground",
+        "Standardized glTF metallic-roughness materials",
+        "Resized/embedded textures",
+        "CPU decimation for two explicit LODs"
+      ],
+      "outputs": [
+        {
+          "path": "game/assets/models/urban_prop.glb",
+          "triangles": 630,
+          "size": 6581992,
+          "sha256": "65317faa004d37a2ee5126535d0fdc18a71461f63ca5aeaa4eb88ac515c1a998"
+        },
+        {
+          "path": "game/assets/models/urban_prop_lod1.glb",
+          "triangles": 630,
+          "size": 1914912,
+          "sha256": "d31be743b744157081ecdee76b43438e724fd2d7bd7eb918adbed4df56ed1095"
+        }
+      ]
+    },
+    {
+      "role": "tree",
+      "source_asset_id": "fir_sapling",
+      "source_path": "assets_source/raw/models/tree/fir_sapling.blend",
+      "source_sha256": "2888cbb7d7d0accc5efdb68e940dffde1c26c40f88984138f3b89444e4ffca42",
+      "blender_version": "5.3.0",
+      "original_triangles": 157402,
+      "original_objects": 1,
+      "available_source_variants": 3,
+      "source_dimensions_blender_xyz_m": [
+        0.8611465692520142,
+        0.8222361207008362,
+        1.300737977027893
+      ],
+      "scale_applied": 2.46014190137802,
+      "output_dimensions_godot_xyz_m": [
+        2.1182219982147217,
+        3.2000993881374598,
+        2.0222030878067017
+      ],
+      "feet_origin": true,
+      "forward_axis": "-Z in Godot",
+      "texture_max": 1024,
+      "images": [
+        {
+          "name": "fir_sapling_branches_base_baked",
+          "source_dimensions": [
+            1024,
+            1024
+          ],
+          "output_dimensions": [
+            1024,
+            1024
+          ],
+          "packed": true,
+          "colorspace": "sRGB"
+        },
+        {
+          "name": "fir_sapling_branches_nor_gl.png",
+          "source_dimensions": [
+            1024,
+            1024
+          ],
+          "output_dimensions": [
+            1024,
+            1024
+          ],
+          "packed": true,
+          "colorspace": "Non-Color"
+        },
+        {
+          "name": "fir_sapling_branches_rough.png",
+          "source_dimensions": [
+            1024,
+            1024
+          ],
+          "output_dimensions": [
+            1024,
+            1024
+          ],
+          "packed": true,
+          "colorspace": "Non-Color"
+        },
+        {
+          "name": "fir_sapling_twigs_alpha_baked",
+          "source_dimensions": [
+            1024,
+            1024
+          ],
+          "output_dimensions": [
+            1024,
+            1024
+          ],
+          "packed": true,
+          "colorspace": "Non-Color"
+        },
+        {
+          "name": "fir_sapling_twigs_base_baked",
+          "source_dimensions": [
+            1024,
+            1024
+          ],
+          "output_dimensions": [
+            1024,
+            1024
+          ],
+          "packed": true,
+          "colorspace": "sRGB"
+        },
+        {
+          "name": "fir_sapling_twigs_nor_gl.png",
+          "source_dimensions": [
+            1024,
+            1024
+          ],
+          "output_dimensions": [
+            1024,
+            1024
+          ],
+          "packed": true,
+          "colorspace": "Non-Color"
+        },
+        {
+          "name": "fir_sapling_twigs_rough.png",
+          "source_dimensions": [
+            1024,
+            1024
+          ],
+          "output_dimensions": [
+            1024,
+            1024
+          ],
+          "packed": true,
+          "colorspace": "Non-Color"
+        }
+      ],
+      "lod1_images": [
+        {
+          "name": "fir_sapling_branches_base_baked",
+          "source_dimensions": [
+            1024,
+            1024
+          ],
+          "output_dimensions": [
+            512,
+            512
+          ],
+          "packed": true,
+          "colorspace": "sRGB"
+        },
+        {
+          "name": "fir_sapling_branches_nor_gl.png",
+          "source_dimensions": [
+            1024,
+            1024
+          ],
+          "output_dimensions": [
+            512,
+            512
+          ],
+          "packed": true,
+          "colorspace": "Non-Color"
+        },
+        {
+          "name": "fir_sapling_branches_rough.png",
+          "source_dimensions": [
+            1024,
+            1024
+          ],
+          "output_dimensions": [
+            512,
+            512
+          ],
+          "packed": true,
+          "colorspace": "Non-Color"
+        },
+        {
+          "name": "fir_sapling_twigs_alpha_baked",
+          "source_dimensions": [
+            1024,
+            1024
+          ],
+          "output_dimensions": [
+            512,
+            512
+          ],
+          "packed": true,
+          "colorspace": "Non-Color"
+        },
+        {
+          "name": "fir_sapling_twigs_base_baked",
+          "source_dimensions": [
+            1024,
+            1024
+          ],
+          "output_dimensions": [
+            512,
+            512
+          ],
+          "packed": true,
+          "colorspace": "sRGB"
+        },
+        {
+          "name": "fir_sapling_twigs_nor_gl.png",
+          "source_dimensions": [
+            1024,
+            1024
+          ],
+          "output_dimensions": [
+            512,
+            512
+          ],
+          "packed": true,
+          "colorspace": "Non-Color"
+        },
+        {
+          "name": "fir_sapling_twigs_rough.png",
+          "source_dimensions": [
+            1024,
+            1024
+          ],
+          "output_dimensions": [
+            512,
+            512
+          ],
+          "packed": true,
+          "colorspace": "Non-Color"
+        }
+      ],
+      "lod1_texture_max": 512,
+      "material_slots": {
+        "fir_sapling_branches.001": {
+          "Base Color": "fir_sapling_branches_base_baked",
+          "Roughness": "fir_sapling_branches_rough.png",
+          "Metallic": null,
+          "Normal": "fir_sapling_branches_nor_gl.png",
+          "Alpha": null
+        },
+        "fir_sapling_twigs.001": {
+          "Base Color": "fir_sapling_twigs_base_baked",
+          "Roughness": "fir_sapling_twigs_rough.png",
+          "Metallic": null,
+          "Normal": "fir_sapling_twigs_nor_gl.png",
+          "Alpha": "fir_sapling_twigs_alpha_baked"
+        }
+      },
+      "cpu_baked_materials": [
+        "fir_sapling_branches",
+        "fir_sapling_twigs"
+      ],
+      "modifications": [
+        "Removed non-mesh scene content",
+        "Applied world transform and metre scale",
+        "Centered horizontal bounds and set feet at ground",
+        "Standardized glTF metallic-roughness materials",
+        "Resized/embedded textures",
+        "CPU decimation for two explicit LODs"
+      ],
+      "outputs": [
+        {
+          "path": "game/assets/models/tree.glb",
+          "triangles": 60000,
+          "size": 15574804,
+          "sha256": "8ff5a722eb3f9ab93c8beba31bbe8d06efbb9fa9b571af1164a01692d7694616"
+        },
+        {
+          "path": "game/assets/models/tree_lod1.glb",
+          "triangles": 12000,
+          "size": 4703296,
+          "sha256": "b53562ba6d0091fa0ea6e922e329e7961cbb147f0edf9a0aa9c2f8b059835d8e"
+        }
+      ]
+    }
+  ]
+}

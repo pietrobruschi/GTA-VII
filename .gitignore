@@ -8,3 +8,6 @@ __pycache__/
 references/private/*
 !references/private/.gitkeep
 *.tmp
+assets_source/cache/
+assets_source/raw/
+assets_source/blender_work/

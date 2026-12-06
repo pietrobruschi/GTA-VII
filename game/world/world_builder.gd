@@ -5,8 +5,11 @@ extends Node3D
 @export_enum("village", "piazza", "road", "lab", "graduation") var world_kind: String = "village"
 var _materials: Dictionary = {}
 var _markers: Node3D
+var _production: bool = false
+var _batch_meshes: Array[MeshInstance3D] = []
 
 func _ready() -> void:
+	_production = world_kind in ["village", "road"] and ResourceLoader.exists("res://assets/materials/asphalt.tres")
 	_markers = Node3D.new()
 	_markers.name = "Markers"
 	add_child(_markers)
@@ -17,6 +20,8 @@ func _ready() -> void:
 		"road": _road()
 		"lab": _lab()
 		"graduation": _graduation()
+	if _production:
+		_batch_static_visuals()
 
 func _material(color: Color) -> StandardMaterial3D:
 	var key: String = color.to_html()
@@ -26,6 +31,46 @@ func _material(color: Color) -> StandardMaterial3D:
 		material.roughness = 0.88
 		_materials[key] = material
 	return _materials[key]
+
+func _surface(label: String, color: Color) -> StandardMaterial3D:
+	if not _production:
+		return _material(color)
+	var role: String = ""
+	var tint := Color.WHITE
+	if label in ["ViaDellaPartenza", "StradaFittizia"]:
+		role = "asphalt"
+		tint = Color(0.42, 0.42, 0.42)
+	elif label in ["Marciapiede", "Piazzetta", "Banchina", "FontanaBasamento", "FontanaColonna", "FontanaCima", "Cornicione", "Davanzale"]:
+		role = "concrete"
+	elif label in ["Valle", "TerrenoConnettore"]:
+		role = "grass"
+	elif label in ["TettoTerracotta", "TettoTorre"]:
+		role = "terracotta"
+	elif label in ["Intonaco"]:
+		role = "plaster"
+		tint = color.lerp(Color.WHITE, 0.68)
+	elif label in ["Zoccolo", "TorreDellaValle", "ConfineNord", "ConfineSud", "ConfineOvest", "ConfineEst", "FinePercorso", "InizioPercorso"]:
+		role = "stone"
+	elif label in ["PersianaSX", "PersianaDX", "Portone", "Panchina", "Schienale", "Tronco"]:
+		role = "wood"
+	elif label in ["Guardrail", "PaloCartello", "Grondaia", "Pluviale", "Ringhiera"]:
+		role = "metal"
+	if not role.is_empty():
+		var result: StandardMaterial3D = PBRLibrary.material(role, tint)
+		if result != null:
+			return result
+	if label == "Finestra":
+		var glass: StandardMaterial3D = _material(Color("243137"))
+		glass.roughness = 0.16
+		glass.metallic_specular = 0.85
+		return glass
+	if label == "Acqua":
+		var water: StandardMaterial3D = _material(Color("597b7e"))
+		water.roughness = 0.08
+		return water
+	if label in ["Mezzeria", "TrattoMezzeria", "StriscePedonali"]:
+		return _material(Color("dcdad0"))
+	return _material(color)
 
 func _box(label: String, at: Vector3, size: Vector3, color: Color, solid: bool = false) -> MeshInstance3D:
 	var body: Node3D = self
@@ -44,13 +89,18 @@ func _box(label: String, at: Vector3, size: Vector3, color: Color, solid: bool =
 		body = static_body
 	var mesh := MeshInstance3D.new()
 	mesh.name = label
-	var cube := BoxMesh.new()
-	cube.size = size
-	mesh.mesh = cube
-	mesh.material_override = _material(color)
+	if _production:
+		mesh.mesh = PBRLibrary.metric_box(size, at)
+	else:
+		var cube := BoxMesh.new()
+		cube.size = size
+		mesh.mesh = cube
+	mesh.material_override = _surface(label, color)
 	if not solid:
 		mesh.position = at
 	body.add_child(mesh)
+	if _production:
+		_batch_meshes.append(mesh)
 	return mesh
 
 func _cylinder(label: String, at: Vector3, radius: float, height: float, color: Color, top_radius: float = -1.0) -> MeshInstance3D:
@@ -61,10 +111,12 @@ func _cylinder(label: String, at: Vector3, radius: float, height: float, color: 
 	cylinder.top_radius = radius if top_radius < 0.0 else top_radius
 	cylinder.height = height
 	cylinder.radial_segments = 10
-	mesh.mesh = cylinder
-	mesh.material_override = _material(color)
+	mesh.mesh = PBRLibrary.metric_cylinder(cylinder) if _production else cylinder
+	mesh.material_override = _surface(label, color)
 	mesh.position = at
 	add_child(mesh)
+	if _production:
+		_batch_meshes.append(mesh)
 	return mesh
 
 func _label(text: String, at: Vector3, size: int = 50, color: Color = Color("fff4da")) -> Label3D:
@@ -119,6 +171,21 @@ func _lighting(interior: bool) -> void:
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 140.0
 	add_child(sun)
+	if _production and ResourceLoader.exists("res://assets/materials/outdoor_sky.tres"):
+		var sky := Sky.new()
+		sky.sky_material = load("res://assets/materials/outdoor_sky.tres")
+		sky.radiance_size = Sky.RADIANCE_SIZE_128
+		settings.sky = sky
+		settings.background_mode = Environment.BG_SKY
+		settings.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+		settings.ambient_light_energy = 0.7
+		settings.ambient_light_sky_contribution = 1.0
+		settings.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+		settings.tonemap_mode = Environment.TONE_MAPPER_ACES if RenderingServer.get_current_rendering_method() != "gl_compatibility" else Environment.TONE_MAPPER_LINEAR
+		sun.light_color = Color("fff2db")
+		sun.light_energy = 0.9
+		sun.shadow_bias = 0.04
+		GraphicsQuality.apply(get_viewport(), settings, sun)
 
 func _boundaries(center: Vector3, half_x: float, half_z: float) -> void:
 	# Solid collision proxies at map edges; hedge is visible so the limit is legible.
@@ -128,14 +195,81 @@ func _boundaries(center: Vector3, half_x: float, half_z: float) -> void:
 	_box("ConfineEst", center + Vector3(half_x, 1, 0), Vector3(1, 2, half_z * 2), Color("416e52"), true)
 
 func _tree(at: Vector3, scale_factor: float = 1.0) -> void:
+	if _production and _place_model("tree", at, scale_factor, at.x * 0.37 + at.z * 0.13):
+		return
 	_cylinder("Tronco", at + Vector3(0, 1.2 * scale_factor, 0), 0.22 * scale_factor, 2.4 * scale_factor, Color("71543d"))
 	_cylinder("Chioma", at + Vector3(0, 3.1 * scale_factor, 0), 1.65 * scale_factor, 3.8 * scale_factor, Color("417d5a"), 0.0)
 	_cylinder("ChiomaAlta", at + Vector3(0, 4.5 * scale_factor, 0), 1.2 * scale_factor, 2.8 * scale_factor, Color("579164"), 0.0)
 
+func _place_model(role: String, at: Vector3, scale_factor: float, yaw: float) -> bool:
+	var packed: PackedScene = PBRLibrary.model(role)
+	if packed == null:
+		return false
+	var container := Node3D.new()
+	container.name = "Licensed" + role.capitalize()
+	container.position = at
+	container.rotation.y = yaw
+	container.scale = Vector3.ONE * scale_factor
+	add_child(container)
+	var near_model: Node3D = packed.instantiate()
+	container.add_child(near_model)
+	var far_packed: PackedScene = PBRLibrary.model(role + "_lod1")
+	_configure_model_range(near_model, 0.0, 42.0 if far_packed != null else 180.0)
+	if far_packed != null:
+		var far_model: Node3D = far_packed.instantiate()
+		container.add_child(far_model)
+		_configure_model_range(far_model, 42.0, 180.0)
+	return true
+
+func _configure_model_range(node: Node, near_distance: float, far_distance: float) -> void:
+	if node is GeometryInstance3D:
+		node.visibility_range_begin = near_distance
+		node.visibility_range_end = far_distance
+		node.visibility_range_begin_margin = 2.0
+		node.visibility_range_end_margin = 2.0
+	for child: Node in node.get_children():
+		_configure_model_range(child, near_distance, far_distance)
+
+func _batch_static_visuals() -> void:
+	# Collapse decorative boxes by shared material and 32m spatial cell. Keep
+	# collider proxies and per-object vegetation LOD/culling independent.
+	var groups: Dictionary = {}
+	for mesh: MeshInstance3D in _batch_meshes:
+		var cell := Vector2i(floori(mesh.global_position.x / 32.0), floori(mesh.global_position.z / 32.0))
+		var key: String = "%s:%s" % [mesh.material_override.get_instance_id(), cell]
+		if not groups.has(key):
+			groups[key] = {"surface": SurfaceTool.new(), "material": mesh.material_override}
+			groups[key].surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+		var transform: Transform3D = global_transform.affine_inverse() * mesh.global_transform
+		groups[key].surface.append_from(mesh.mesh, 0, transform)
+		mesh.hide()
+		mesh.queue_free()
+	for key: String in groups:
+		var item: Dictionary = groups[key]
+		item.surface.index()
+		var batch := MeshInstance3D.new()
+		batch.name = "StaticSurfaceBatch"
+		batch.mesh = item.surface.commit()
+		batch.material_override = item.material
+		add_child(batch)
+	_batch_meshes.clear()
+
 func _house(at: Vector3, width: float, height: float, depth: float, color: Color, title: String = "") -> void:
 	_box("Intonaco", at + Vector3(0, height / 2, 0), Vector3(width, height, depth), color, true)
 	_box("Zoccolo", at + Vector3(0, 0.3, 0), Vector3(width + 0.12, 0.6, depth + 0.12), Color("b2a48d"))
-	_box("TettoTerracotta", at + Vector3(0, height + 0.22, 0), Vector3(width + 0.8, 0.5, depth + 0.8), Color("98583f"))
+	if _production:
+		var roof := MeshInstance3D.new()
+		roof.name = "TettoTerracotta"
+		roof.mesh = PBRLibrary.roof_mesh(width + 0.9, depth + 0.9, width * 0.22)
+		roof.position = at + Vector3(0, height, 0)
+		roof.material_override = _surface("TettoTerracotta", Color.WHITE)
+		add_child(roof)
+		_batch_meshes.append(roof)
+		for side: float in [-1.0, 1.0]:
+			_box("Grondaia", at + Vector3(side * (width / 2 + 0.35), height - 0.04, 0), Vector3(0.16, 0.15, depth + 1.0), Color("6b6b62"))
+			_box("Pluviale", at + Vector3(side * (width / 2 + 0.09), height / 2, depth / 2), Vector3(0.11, height, 0.11), Color("6b6b62"))
+	else:
+		_box("TettoTerracotta", at + Vector3(0, height + 0.22, 0), Vector3(width + 0.8, 0.5, depth + 0.8), Color("98583f"))
 	_box("Cornicione", at + Vector3(0, height - 0.25, depth / 2 + 0.1), Vector3(width + 0.15, 0.28, 0.25), Color("efd5b0"))
 	var front: float = depth / 2 + 0.03
 	for floor_index: int in range(int(height / 2.9)):
@@ -145,10 +279,21 @@ func _house(at: Vector3, width: float, height: float, depth: float, color: Color
 			_box("Finestra", pos, Vector3(0.9, 1.35, 0.08), Color("314a50"))
 			_box("PersianaSX", pos + Vector3(-0.6, 0, 0.05), Vector3(0.28, 1.4, 0.12), Color("61796a"))
 			_box("PersianaDX", pos + Vector3(0.6, 0, 0.05), Vector3(0.28, 1.4, 0.12), Color("61796a"))
+			if _production:
+				_box("Davanzale", pos + Vector3(0, -0.76, 0.12), Vector3(1.65, 0.11, 0.42), Color("c5c3b7"))
+	if _production:
+		# Windows on road-facing sides, with solid architecture collision unchanged.
+		for side: float in [-1.0, 1.0]:
+			for level: int in range(int(height / 2.9)):
+				for index: int in range(3):
+					var point: Vector3 = at + Vector3(side * (width / 2 + 0.04), 1.8 + level * 2.7, -depth * 0.3 + index * depth * 0.3)
+					_box("Finestra", point, Vector3(0.08, 1.35, 0.9), Color("314a50"))
+					_box("Davanzale", point + Vector3(side * 0.09, -0.76, 0), Vector3(0.38, 0.11, 1.2), Color("c5c3b7"))
 	_box("Portone", at + Vector3(0, 1.2, front + 0.03), Vector3(1.5, 2.4, 0.14), Color("584a3b"))
 	if not title.is_empty():
-		_box("Insegna", at + Vector3(0, 3.7, front + 0.13), Vector3(width * 0.85, 0.85, 0.15), Color("285962"))
-		_label(title, at + Vector3(0, 3.7, front + 0.23), 36)
+		var sign_y: float = 3.25 if _production else 3.7
+		_box("Insegna", at + Vector3(0, sign_y, front + 0.13), Vector3(width * 0.85, 0.65, 0.15), Color("285962"))
+		_label(title, at + Vector3(0, sign_y, front + 0.23), 36)
 
 func _hill(at: Vector3, width: float, height: float, color: Color) -> void:
 	var hill := MeshInstance3D.new()
@@ -159,6 +304,8 @@ func _hill(at: Vector3, width: float, height: float, color: Color) -> void:
 	shape.rings = 6
 	hill.mesh = shape
 	hill.material_override = _material(color)
+	if _production and ResourceLoader.exists("res://assets/materials/grass_distant.tres"):
+		hill.material_override = load("res://assets/materials/grass_distant.tres")
 	hill.position = at
 	hill.scale = Vector3(width, height, width * 0.7)
 	add_child(hill)
@@ -197,8 +344,9 @@ func _village() -> void:
 	_cylinder("FontanaColonna", Vector3(-10, 1.1, 0), 0.28, 1.7, Color("d1c7ab"))
 	_cylinder("FontanaCima", Vector3(-10, 1.8, 0), 0.65, 0.2, Color("c7c3a7"))
 	for x: float in [-18.0, -3.0]:
-		_box("Panchina", Vector3(x, 0.5, 15), Vector3(3, 0.25, 0.9), Color("8e6446"))
-		_box("Schienale", Vector3(x, 1, 15.35), Vector3(3, 0.8, 0.16), Color("8e6446"))
+		if not (_production and _place_model("urban_prop", Vector3(x, 0, 15), 1.0, 0.0)):
+			_box("Panchina", Vector3(x, 0.5, 15), Vector3(3, 0.25, 0.9), Color("8e6446"))
+			_box("Schienale", Vector3(x, 1, 15.35), Vector3(3, 0.8, 0.16), Color("8e6446"))
 	for i: int in range(12):
 		_tree(Vector3(-62 + (i % 3) * 13, 0, -72 + (i / 3) * 31), 1.1 + (i % 3) * 0.15)
 	for i: int in range(10):
@@ -211,11 +359,15 @@ func _village() -> void:
 	_box("CartelloMilano", Vector3(18.2, 3.2, -62), Vector3(5.2, 1.6, 0.25), Color("276971"))
 	_label("MILANO\n↑", Vector3(18.2, 3.2, -61.8), 38)
 	_cylinder("PaloCartello", Vector3(18.2, 1.4, -62), 0.08, 2.8, Color("6c7c7b"))
-	_label("SANT'OMOBONO TERME", Vector3(-7, 7.5, -12.8), 42)
+	if not _production:
+		_label("SANT'OMOBONO TERME", Vector3(-7, 7.5, -12.8), 42)
 	_marker("PlayerSpawn", Vector3(0, 0, 10))
 	_marker("Parents", Vector3(0, 0, 3))
 	_marker("CarStop", Vector3(12, 0, 2))
 	_marker("Departure", Vector3(12, 0, -75))
+	if _production:
+		_place_model("tree", Vector3(-19, 0, 20), 0.8, 0.4)
+		_place_model("tree", Vector3(23, 0, 9), 0.9, 1.9)
 
 func _road() -> void:
 	_box("TerrenoConnettore", Vector3(0, -0.55, -585), Vector3(100, 1, 1260), Color("91a178"), true)

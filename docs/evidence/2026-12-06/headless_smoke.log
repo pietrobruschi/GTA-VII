@@ -1,0 +1,121 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+QA ENGINE: 4.7.2-stable (official); display=headless; fixed FPS is simulation-only
+PASS: New game starts at village with companion locked
+PASS: Checkpoint writes locally
+PASS: Checkpoint reloads
+PASS: Checkpoint preserves future friend/quiz/companion contract
+PASS: Malformed checkpoint rejected: {broken
+PASS: Malformed checkpoint rejected: {}
+PASS: Malformed checkpoint rejected: {"version":1,"checkpoint":"unknown"}
+PASS: Malformed checkpoint rejected: {"version":1,"checkpoint":"village","friend_ids":7}
+PASS: Malformed checkpoint rejected: {"version":1,"checkpoint":"village","quiz_progress":"broken"}
+PASS: Malformed checkpoint rejected: {"version":1,"checkpoint":"village","companion_unlocked":"yes"}
+PASS: Invalid checkpoint does not partially mutate state
+PASS: move_forward accepts physical key W
+PASS: move_forward accepts physical key Up
+PASS: move_back accepts physical key S
+PASS: move_back accepts physical key Down
+PASS: move_left accepts physical key A
+PASS: move_left accepts physical key Left
+PASS: move_right accepts physical key D
+PASS: move_right accepts physical key Right
+PASS: interact accepts physical key E
+PASS: interact accepts physical key Enter
+PASS: Scene resource available: res://player/player.tscn
+PASS: Scene resource available: res://vehicles/car.tscn
+PASS: Scene resource available: res://missions/m01/mission_01.tscn
+PASS: Scene resource available: res://core/piazza_arrival.tscn
+PASS: Scene resource available: res://core/lab_preview.tscn
+PASS: Scene resource available: res://missions/m04/mission_04.tscn
+PASS: Editable quiz reserves exactly three labeled placeholders
+PASS: Private raw references are outside runtime project
+PASS: Repeated skip finalizes a cinematic exactly once
+PASS: Teardown cancel never emits completion
+PASS: Brief Space press does not skip
+PASS: Holding Space skips after threshold
+PASS: World exposes marker contract: santomobono/village
+PASS: Solid floor at santomobono/village/PlayerSpawn
+PASS: Solid floor at santomobono/village/Parents
+PASS: Solid floor at santomobono/village/CarStop
+PASS: Solid floor at santomobono/village/Departure
+PASS: World exposes marker contract: road/road
+PASS: Solid floor at road/road/PlayerSpawn
+PASS: Solid floor at road/road/CarSpawn
+PASS: Solid floor at road/road/Departure
+PASS: Solid floor at road/road/Objective
+PASS: World exposes marker contract: piazza_leo/piazza
+PASS: Solid floor at piazza_leo/piazza/PlayerSpawn
+PASS: Solid floor at piazza_leo/piazza/Objective
+PASS: Solid floor at piazza_leo/piazza/CompanionSpawn
+PASS: World exposes marker contract: lab/lab
+PASS: Solid floor at lab/lab/PlayerSpawn
+PASS: Solid floor at lab/lab/Objective
+PASS: Solid floor at lab/lab/CompanionSpawn
+PASS: World exposes marker contract: graduation/graduation
+PASS: Solid floor at graduation/graduation/PlayerSpawn
+PASS: Solid floor at graduation/graduation/Objective
+PASS: Solid floor at graduation/graduation/CompanionSpawn
+PASS: Player foot capsule grounds on floor
+PASS: Camera collision arm retracts in front of wall
+PASS: W produces real walking displacement
+PASS: Arrow + Shift produces faster sprint
+PASS: Sprint cannot pass a solid wall
+PASS: Disabled player ignores movement
+PASS: Keyboard camera orbit changes camera position
+PASS: Both E and Enter trigger contextual interaction
+PASS: Falling outside map safely restores player spawn
+PASS: Mission banner is fully inside viewport
+PASS: Subtitle panel is fully inside viewport
+PASS: Interaction prompt is fully inside viewport
+PASS: Navigation arrow and distance are fully inside viewport
+PASS: Driving timer and controls are fully inside viewport
+PASS: Eastward objective points right when facing north
+PASS: Pause menu panel is fully inside viewport
+PASS: Title screen gives keyboard focus to Play
+PASS: Play opens controls before gameplay
+PASS: Instructions do not leave tree paused
+PASS: Settings first slider has keyboard focus
+PASS: Keyboard arrows adjust actual audio settings
+PASS: Keyboard Play -> instructions -> Mission 1 scene
+PASS: Normal journey uses production 50 second default
+PASS: Mission starts at greeting objective
+PASS: Arrow movement reaches parents from spawn
+PASS: Greeting interaction starts staged subtitle sequence
+PASS: Greeting skip advances safely to car encounter
+PASS: Scripted car stops at deterministic accessible point
+PASS: Arrow movement reaches car interaction
+PASS: Enter begins safe driver exit and vehicle entry
+PASS: Repeated interaction cannot duplicate entry
+PASS: Entry skip finalizes player-to-car control handoff
+PASS: Disabled car remains stationary
+PASS: Escape pauses gameplay
+PASS: Pause freezes vehicle simulation
+PASS: Escape resumes gameplay
+PASS: Manual village driving reaches fictional connector
+PASS: Stopped journey cannot complete by waiting
+PASS: R restores car to clear lane and heading
+PASS: Recovery preserves journey progress
+PASS: S brakes and engages simplified reverse
+PASS: Sustained reverse cannot farm journey time
+PASS: Road guardrail prevents vehicle leaving map
+PASS: D steers the moving vehicle
+PASS: Actual forward driving reaches arrival without leaving bounded road
+PASS: Arrival requires both full journey time and meaningful distance
+JOURNEY EVIDENCE: 50.017s progress, 1033.2m, 2812 driven physics frames
+PASS: Arrival skip completes Mission 1
+PASS: Repeated Mission 1 completion stays idempotent
+PASS: Successful departure persists university checkpoint
+PASS: Mission completion loads separate Piazza world
+PASS: University endpoint correctly marks Mission 2 pending
+PASS: Checkpoint restart reconstructs safe university entry
+PASS: Return to menu restores keyboard focus
+PASS: Continue reloads completed Mission 1 checkpoint
+PASS: Restart fixture enters real greeting cinematic
+PASS: Pause menu restart reconstructs initial Mission 1
+PASS: Restart cancels departing cinematic without stale completion
+PASS: Mission 4 has real pending scene entry
+PASS: Laboratory preview has playable entry and honest pending status
+PASS: Graduation scene does not claim unspecified mission completed
+PASS: Graduation preserves companion-unlocked spawn reservation
+QA RESULT: 116 assertions, 0 failures, 13.23s wall time

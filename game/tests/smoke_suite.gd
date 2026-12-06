@@ -12,6 +12,39 @@ var _completed: int = 0
 var _started_usec: int = 0
 var _metrics: Array[Dictionary] = []
 var _watchdog_seconds: float = 180.0
+var _drive_render_times: Array[float] = []
+var _drive_last_usec: int = 0
+var _measure_drive: bool = false
+
+func _on_rendered_frame() -> void:
+	if not _measure_drive:
+		return
+	var now: int = Time.get_ticks_usec()
+	if _drive_last_usec > 0:
+		_drive_render_times.append(float(now - _drive_last_usec) / 1000.0)
+	_drive_last_usec = now
+
+func _write_drive_measurement() -> void:
+	if not captures or _drive_render_times.is_empty():
+		return
+	var total_ms: float = 0.0
+	for value: float in _drive_render_times:
+		total_ms += value
+	var sorted: Array[float] = _drive_render_times.duplicate()
+	sorted.sort()
+	var report: Dictionary = {
+		"gpu": RenderingServer.get_video_adapter_name(), "renderer": RenderingServer.get_current_rendering_method(),
+		"render_target": str(get_viewport().get_texture().get_size()), "scaling_3d_scale": get_viewport().scaling_3d_scale,
+		"frames": sorted.size(), "seconds": total_ms / 1000.0, "average_fps": sorted.size() * 1000.0 / total_ms,
+		"p95_ms": sorted[mini(int(sorted.size() * 0.95), sorted.size()-1)],
+		"p99_ms": sorted[mini(int(sorted.size() * 0.99), sorted.size()-1)],
+		"scope": "Actual forward-driving section of the normal 50-second M01 keyboard playthrough; presented-frame wall time, vsync enabled."
+	}
+	var output: String = ProjectSettings.globalize_path("res://../artifacts/visual_upgrade/gameplay_drive.json")
+	DirAccess.make_dir_recursive_absolute(output.get_base_dir())
+	var file: FileAccess = FileAccess.open(output, FileAccess.WRITE)
+	file.store_string(JSON.stringify(report, "  "))
+	print("DRIVING RENDER EVIDENCE: ", JSON.stringify(report))
 
 func _process(_delta: float) -> void:
 	if _started_usec == 0:
@@ -61,6 +94,8 @@ func unlock_gameplay() -> void:
 func run_suite(graphical: bool = false) -> void:
 	_started_usec = Time.get_ticks_usec()
 	captures = graphical
+	if captures:
+		RenderingServer.frame_post_draw.connect(_on_rendered_frame)
 	_watchdog_seconds = 300.0 if graphical else 180.0
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_save_existed = FileAccess.file_exists(GameState.SAVE_PATH)
@@ -440,11 +475,15 @@ func test_mission() -> void:
 	await unlock_gameplay()
 	key(KEY_W, true)
 	var drive_frames: int = 0
+	_measure_drive = captures
+	_drive_last_usec = 0
 	for _i: int in range(4200):
 		await frames(1)
 		drive_frames += 1
 		if mission.state != 3:
 			break
+	_measure_drive = false
+	_write_drive_measurement()
 	key(KEY_W, false)
 	check(mission.state == 4, "Actual forward driving reaches arrival without leaving bounded road")
 	check(mission.drive_elapsed >= 50.0 and mission.drive_distance >= 800.0, "Arrival requires both full journey time and meaningful distance")

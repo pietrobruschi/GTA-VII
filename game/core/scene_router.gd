@@ -9,6 +9,31 @@ const SCENES: Dictionary = {
 }
 var spawn_id: StringName = &"default"
 var transitioning: bool = false
+var _quitting: bool = false
+
+func _ready() -> void:
+	get_tree().auto_accept_quit = false
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		quit_game()
+
+func quit_game() -> void:
+	if _quitting:
+		return
+	_quitting = true
+	get_tree().paused = false
+	CinematicDirector.cancel()
+	var scene: Node = get_tree().current_scene
+	get_tree().current_scene = null
+	if is_instance_valid(scene):
+		scene.queue_free()
+	await get_tree().process_frame
+	PBRLibrary.clear_cache()
+	await get_tree().process_frame
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+	get_tree().quit()
 
 func start_new_game() -> void:
 	GameState.reset_progress()

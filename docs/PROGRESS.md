@@ -1,4 +1,22 @@
-# Implementation evidence — 28 November 2026
+# Implementation evidence
+
+## Production asset integration — current checkpoint, 6 December 2026
+
+Work is on `codex/graphics-overhaul`, preserving the playable `c884a50` milestone. Actual parallel agents authored acquisition, Blender and benchmark components; A0 took over external-command execution/integration when agent approvals and usage limits prevented further runs. No remote writes or publishing occurred.
+
+Implemented: identified/cached official Poly Haven + ambientCG API acquisition, pinned 11-asset selection, per-file provenance/license/size/hash verification, eight generated StandardMaterial3D sets, OpenGL normals, metal/AO channels, metric UV/tangent geometry, compressed/mipmapped textures, 2K/1K/512 budgets, CPU Blender color/opacity baking and 60k/12k tree LODs, 630-triangle bench variants, local HDRI, material/spatial batching, graphics presets and dedicated-NVIDIA launcher. Existing player/vehicle mission logic and collision/marker contracts are retained. The source archive includes runtime assets and manifests, while raw inputs/caches remain ignored.
+
+Real NVIDIA screenshots and timing evidence were captured on **29 November**: native1080p Forward+ **189.1/243.7/267.2 FPS** for spawn/asphalt/facade and **224.5 FPS** for a ten-second camera orbit. The same original views measured **98.8/127.0/185.3/138.1 FPS** on GL. Memory, percentiles, draw calls, exact commands, renderer differences and limitations are in [ASSET_PIPELINE.md](ASSET_PIPELINE.md), plus actual `artifacts/visual_upgrade/{before,accepted}/` and `comparison.md/json`.
+
+Current offline rechecks: **23 Python tests, 52 PBR assertions, 116 gameplay assertions**, GLB integrity and all five world contract checks pass. The complete offline asset-builder was executed successfully; repeating acquisition offline used zero requests and 70 cache hits. A fresh NVIDIA graphical replay is blocked by a host NVML driver/library mismatch (userspace580.196); this is distinct from the measured driver580.178.04 session. Compatibility rendering also has two small shutdown texture diagnostics. Forward+ is the default and its saved benchmark exits cleanly.
+
+Before/after composites are real viewport images, not generated mockups: `artifacts/visual_upgrade/comparisons/{01_player_spawn,02_asphalt,03_facade,04_plaza_orbit}.png`, before left / after right. Final Intel gameplay replay and packaging status are recorded below. Character/car hero art, mature vegetation refinement and accurate terrain remain pending; no claim that the broader visual-production brief is finished.
+
+Fresh graphical replay on **6 December**: **126 assertions / 0 assertion failures**, 119.29s wall time, all ten real screenshots updated, full 50.017s mission progress / 1027.1m. Actual renderer was **Intel ADL GT2 / Compatibility**, because the NVIDIA host driver is mismatched. Window/DPI scaling produced a measured **2880×1620 render target**; this must not be relabeled as the separate native1080p NVIDIA benchmark. The continuous driving segment measured 2793 presented frames over 46.55s, average60.0 FPS with vsync, p95 17.157ms / p99 17.470ms. These are Intel numbers, not a new NVIDIA result. The application still logged OpenGL shutdown texture diagnostics after the successful assertions; this is not a clean-renderer pass. Actual log is `artifacts/logs/production_graphical_intel.log`, driving data `artifacts/visual_upgrade/gameplay_drive.json`.
+
+Packaging commands: `python3 tools/build/source_bundle.py` and `bash tools/build/pack.sh`. The source package includes CC0 runtime assets, provenance, regeneration tools and tests, and excludes HTTP caches/source Blends/private references. The PCK is launchable with the matching installed engine without repository files. Standalone Linux/Windows executables still require matching export templates; there was no automatic publishing or remote write.
+
+## Historical playable-source gate — 28 November 2026
 
 G0/G1 playable-source milestone accepted on 28 November 2026. Starting commit f7b1749; local integration branch `codex/mission-01-vertical-slice`. Initial repository contained only master spec and nine-byte README; working tree was clean. All 25,447 bytes of the specification were read before implementation. No remote writes or publishing were performed.
 

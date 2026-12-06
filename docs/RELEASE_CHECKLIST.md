@@ -16,3 +16,15 @@
 - [ ] Trailer from stable game, 30–60s, reproducible local capture, private delivery (future gate).
 
 Web is secondary after desktop validation. No first-gate trailer is required. Checklist results are recorded in PROGRESS rather than inferred from these tasks.
+
+Production material gate:
+
+- [x] Official identified/paced API acquisition, pinned selection and license/source manifest.
+- [x] SHA/size checks, cache/offline reuse, ZIP CRC/traversal tests.
+- [x] Eight PBR sets with physical UVs, OpenGL normals, correct scalar/map channels and compression/mipmaps.
+- [x] CPU Blender preparation/baking, optimized GLBs and reduced-resolution distant LODs.
+- [x] Real matched NVIDIA1080p before/after screenshots, frame-time/draw/geometry/memory reports.
+- [x] Existing mission progression and controls pass fresh headless and graphical assertions.
+- [ ] Fresh NVIDIA full-playthrough replay after resolving host driver/library mismatch.
+- [ ] Clean Compatibility shutdown (texture diagnostics currently reproduced).
+- [ ] Final hero characters, car, geographic reconstruction and mature vegetation/art direction.

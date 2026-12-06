@@ -1,0 +1,830 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-11-29T09:40:41.074374+00:00",
+  "user_agent": "GrandThesisAuto-PrivateAssetPipeline/1.0 (offline game asset preparation)",
+  "api_pacing_seconds": 1.1,
+  "runtime_networking": false,
+  "credits": "Assets acquired from Poly Haven and ambientCG; creators and CC0 source links below. No endorsement implied.",
+  "assets": [
+    {
+      "role": "urban_prop",
+      "provider": "polyhaven",
+      "id": "painted_wooden_bench",
+      "name": "Painted Wooden Bench",
+      "kind": "model",
+      "source_url": "https://polyhaven.com/a/painted_wooden_bench",
+      "author": {
+        "Kirill Sannikov": "All"
+      },
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "license_evidence": {
+        "url": "https://polyhaven.com/license",
+        "sha256": "d6eb4c64b847ee38970cc6ae43923ef39449bd320d69ef647550a2d1c8398db7",
+        "policy_url": "https://raw.githubusercontent.com/Poly-Haven/Public-API/master/ToS.md",
+        "policy_sha256": "909a50da34e70cfeb2951fe195002dcc0c57cb342a37b13c869eb2d5dd678abd"
+      },
+      "resolution": 1024,
+      "tile_size_m": [
+        1.1649435758590698,
+        0.4965430945158005
+      ],
+      "files": [
+        {
+          "map": "model",
+          "path": "assets_source/raw/models/urban_prop/painted_wooden_bench.blend",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/1k/painted_wooden_bench/painted_wooden_bench_1k.blend",
+          "sha256": "3f68590e70b7d0d5c9624b3938350bb917552a4f4d88bfcfb7cfe16885bd4b0e",
+          "size": 133171,
+          "upstream_md5": "2a3eedc9e85e0fcbf7f92145aeb61bc2"
+        },
+        {
+          "map": "dependency",
+          "path": "assets_source/raw/models/urban_prop/textures/painted_wooden_bench_nor_gl_1k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/painted_wooden_bench/painted_wooden_bench_nor_gl_1k.exr",
+          "sha256": "14e5b0d83bfa8ed7f07f8f39b3bc508473efba66b8a12d9ff175e774ee4cd848",
+          "size": 1890967,
+          "upstream_md5": "8435611f72c37df8955f926fb0ac6f24"
+        },
+        {
+          "map": "dependency",
+          "path": "assets_source/raw/models/urban_prop/textures/painted_wooden_bench_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_bench/painted_wooden_bench_diff_1k.jpg",
+          "sha256": "9bc533313091ee71eaca5fa6334b71d27935d9d75311f64df6a53c28a67c435c",
+          "size": 545216,
+          "upstream_md5": "60c7d0f34f52b1003345d318e35f468d"
+        },
+        {
+          "map": "dependency",
+          "path": "assets_source/raw/models/urban_prop/textures/painted_wooden_bench_rough_1k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/painted_wooden_bench/painted_wooden_bench_rough_1k.exr",
+          "sha256": "52cb94cb127fe4cf59f9144bcdb35eb883eb843c9f6d4f2a347b78f8a5d4155d",
+          "size": 526739,
+          "upstream_md5": "931831c3681226933a3a01d07cc57d4d"
+        }
+      ],
+      "intended_scene": "Mission 1 village / fictional connector",
+      "production_readiness": "source acquired; Blender optimization pending",
+      "modifications": [
+        "Selected only required map/resolution; runtime filenames normalized"
+      ],
+      "attribution_required_for_asset": false,
+      "api_source_credit": "Poly Haven",
+      "provider_files_hash": "6784218e3b57df8750c5aa76ece84edfdd53b797",
+      "polygon_count_source": 630,
+      "dimensions_source_mm": [
+        1164.9435758590698,
+        496.5430945158005,
+        889.2914750613272
+      ]
+    },
+    {
+      "role": "tree",
+      "provider": "polyhaven",
+      "id": "fir_sapling",
+      "name": "Fir Sapling",
+      "kind": "model",
+      "source_url": "https://polyhaven.com/a/fir_sapling",
+      "author": {
+        "Rob Tuytel": "photography",
+        "Rico Cilliers": "modeling"
+      },
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "license_evidence": {
+        "url": "https://polyhaven.com/license",
+        "sha256": "d6eb4c64b847ee38970cc6ae43923ef39449bd320d69ef647550a2d1c8398db7",
+        "policy_url": "https://raw.githubusercontent.com/Poly-Haven/Public-API/master/ToS.md",
+        "policy_sha256": "909a50da34e70cfeb2951fe195002dcc0c57cb342a37b13c869eb2d5dd678abd"
+      },
+      "resolution": 1024,
+      "tile_size_m": [
+        2.7427279949188232,
+        0.8264130651950836
+      ],
+      "files": [
+        {
+          "map": "model",
+          "path": "assets_source/raw/models/tree/fir_sapling.blend",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/1k/fir_sapling/fir_sapling_1k.blend",
+          "sha256": "2888cbb7d7d0accc5efdb68e940dffde1c26c40f88984138f3b89444e4ffca42",
+          "size": 12511282,
+          "upstream_md5": "5e889196576e38d6d01b1f97867a9e23"
+        },
+        {
+          "map": "dependency",
+          "path": "assets_source/raw/models/tree/textures/fir_sapling_twigs_nor_gl_1k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_sapling/fir_sapling_twigs_nor_gl_1k.png",
+          "sha256": "5e1ca8d4c227fae4dab854028775b9cac49201966cb18817a1040194b33ec98b",
+          "size": 1549817,
+          "upstream_md5": "3993109a4c180db34e3e3aad06f3fde0"
+        },
+        {
+          "map": "dependency",
+          "path": "assets_source/raw/models/tree/textures/fir_sapling_twigs_diff_1k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_sapling/fir_sapling_twigs_diff_1k.png",
+          "sha256": "c29cb18884dc4cd24a72d0e39f01c1baeadb798d0fe3d196d82b8cb11b18f061",
+          "size": 1400815,
+          "upstream_md5": "5a6cd6fdb24a0af4c3ef48db3f7fb636"
+        },
+        {
+          "map": "dependency",
+          "path": "assets_source/raw/models/tree/textures/fir_sapling_branches_nor_gl_1k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_sapling/fir_sapling_branches_nor_gl_1k.png",
+          "sha256": "86e1b91b1f7bfdf4505b465ea0e6271ed526d7a6354a0260119aa143bacc0671",
+          "size": 5778910,
+          "upstream_md5": "21f10f16970bc4fe10d6b437f82ca3db"
+        },
+        {
+          "map": "dependency",
+          "path": "assets_source/raw/models/tree/textures/fir_sapling_twigs_alpha_1k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_sapling/fir_sapling_twigs_alpha_1k.png",
+          "sha256": "91e8a6114e2f180de3d2fa60d397d69fee0d3c745a15e012da705c86cd4de976",
+          "size": 107682,
+          "upstream_md5": "177123c2b5eaeee068be559ff78e54d0"
+        },
+        {
+          "map": "dependency",
+          "path": "assets_source/raw/models/tree/textures/fir_sapling_branches_disp_1k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_sapling/fir_sapling_branches_disp_1k.png",
+          "sha256": "59ee0e0a1a582605bd09be1edb6959447ed6aefd63e9bd1f946bad6a3077b91d",
+          "size": 1561483,
+          "upstream_md5": "30003f3b04bd323d118d99148864ad03"
+        },
+        {
+          "map": "dependency",
+          "path": "assets_source/raw/models/tree/textures/fir_sapling_twigs_rough_1k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_sapling/fir_sapling_twigs_rough_1k.png",
+          "sha256": "64e351910b74d2450029713dc08f7cd1ff0bb0c0c5a17ce271a0c87527e38812",
+          "size": 431383,
+          "upstream_md5": "0501710d2be754a4ffcda238ed18dcaf"
+        },
+        {
+          "map": "dependency",
+          "path": "assets_source/raw/models/tree/textures/fir_sapling_branches_rough_1k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_sapling/fir_sapling_branches_rough_1k.png",
+          "sha256": "8d96bd806bd7ebe73b69ddc38516533f0a616c1bfd0e6670fe7a99a34b23e371",
+          "size": 1778567,
+          "upstream_md5": "95642ea15e5161dc24093ce102c2d640"
+        },
+        {
+          "map": "dependency",
+          "path": "assets_source/raw/models/tree/textures/fir_sapling_branches_diff_1k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_sapling/fir_sapling_branches_diff_1k.png",
+          "sha256": "8813b75888f3d76ae8581a09b7f9fdb8d2b7b0d3c7977ba32be1678373eee657",
+          "size": 5653081,
+          "upstream_md5": "581f84d82d30f11b5f6104112a761cf9"
+        },
+        {
+          "map": "dependency",
+          "path": "assets_source/raw/models/tree/textures/fir_sapling_twigs_mask_1k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_sapling/fir_sapling_twigs_mask_1k.png",
+          "sha256": "e703e1a8ba79a6802e7a79511853148fc80119fda0ab61e64cf76ca202bad73c",
+          "size": 114448,
+          "upstream_md5": "1ec469407e655a646bd08d99b6eb824b"
+        }
+      ],
+      "intended_scene": "Mission 1 village / fictional connector",
+      "production_readiness": "source acquired; Blender optimization pending",
+      "modifications": [
+        "Selected only required map/resolution; runtime filenames normalized"
+      ],
+      "attribution_required_for_asset": false,
+      "api_source_credit": "Poly Haven",
+      "provider_files_hash": "bb9606eafe58f204df8c9e54970d234049eae021",
+      "polygon_count_source": 433021,
+      "dimensions_source_mm": [
+        2742.7279949188232,
+        826.4130651950836,
+        1300.737977027893
+      ]
+    },
+    {
+      "role": "asphalt",
+      "provider": "polyhaven",
+      "id": "asphalt_04",
+      "name": "Asphalt 04",
+      "kind": "material",
+      "source_url": "https://polyhaven.com/a/asphalt_04",
+      "author": {
+        "Jenelle van Heerden": "Processing",
+        "Sergej Majboroda": "Photography"
+      },
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "license_evidence": {
+        "url": "https://polyhaven.com/license",
+        "sha256": "d6eb4c64b847ee38970cc6ae43923ef39449bd320d69ef647550a2d1c8398db7",
+        "policy_url": "https://raw.githubusercontent.com/Poly-Haven/Public-API/master/ToS.md",
+        "policy_sha256": "909a50da34e70cfeb2951fe195002dcc0c57cb342a37b13c869eb2d5dd678abd"
+      },
+      "resolution": 2048,
+      "tile_size_m": [
+        4.039999961853027,
+        4.039999961853027
+      ],
+      "files": [
+        {
+          "map": "albedo",
+          "path": "game/assets/textures/asphalt/albedo.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_04/asphalt_04_diff_2k.jpg",
+          "sha256": "e02ac16d23ea97008c2507cf58bfad7c18a3b5933b5bdea14f7f90f33a784976",
+          "size": 3999385,
+          "upstream_md5": "a9c6f84cfd568368607898351fce9b51"
+        },
+        {
+          "map": "normal",
+          "path": "game/assets/textures/asphalt/normal.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_04/asphalt_04_nor_gl_2k.jpg",
+          "sha256": "16ab393a8e9135ff1f30545bc0bc46b7b7f79da8db881bcb0da22cd12d528257",
+          "size": 4581129,
+          "upstream_md5": "7c908104ea09ed7749d287a85bdae485"
+        },
+        {
+          "map": "roughness",
+          "path": "game/assets/textures/asphalt/roughness.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_04/asphalt_04_rough_2k.jpg",
+          "sha256": "4a5090564b400e481af564f97e2f8ba0db820a61f6b2d50d0cfe92160a7161ab",
+          "size": 2281861,
+          "upstream_md5": "804e7744df23ce11b2936d1c657dd1a6"
+        },
+        {
+          "map": "ao",
+          "path": "game/assets/textures/asphalt/ao.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_04/asphalt_04_ao_2k.jpg",
+          "sha256": "ba98b9ec276e8eee68a5b01b411207f386471ac898bac641380f4f5a5ae7b6ce",
+          "size": 2143804,
+          "upstream_md5": "c14ac15614876aff2e22aaac1f9b7e06"
+        }
+      ],
+      "intended_scene": "Mission 1 village / fictional connector",
+      "production_readiness": "requires visual integration review",
+      "modifications": [
+        "Selected only required map/resolution; runtime filenames normalized"
+      ],
+      "attribution_required_for_asset": false,
+      "api_source_credit": "Poly Haven",
+      "provider_files_hash": "26e1e0e364666ffa6d5c90795fb911eefa08ea57",
+      "missing_optional_maps": [
+        "metallic"
+      ],
+      "normal_convention": "OpenGL (+Y)"
+    },
+    {
+      "role": "concrete",
+      "provider": "ambientcg",
+      "id": "Concrete049",
+      "name": "Concrete 049",
+      "kind": "material",
+      "source_url": "https://ambientcg.com/a/Concrete049",
+      "author": {
+        "Lennart Demes": "ambientCG creator"
+      },
+      "license": "CC0-1.0",
+      "license_url": "https://docs.ambientcg.com/license/",
+      "license_evidence": {
+        "url": "https://docs.ambientcg.com/license/",
+        "sha256": "86d690c1384e979c84fcb607c66dcd4802ff75f917a2fbef1658add632d1b11b",
+        "policy_url": "https://docs.ambientcg.com/api/",
+        "policy_sha256": "af509137d0e8dbf7f1441a8a884a1b088a240bb5570a09c438eaad0eb06fded4"
+      },
+      "resolution": 2048,
+      "tile_size_m": [
+        1.1,
+        1.1
+      ],
+      "files": [
+        {
+          "map": "albedo",
+          "path": "game/assets/textures/concrete/albedo.jpg",
+          "url": "https://ambientcg.com/get?file=Concrete049_2K-JPG.zip",
+          "sha256": "42d98767a1c34136c77df6a080c46323f76f3c5bc187c3b70acaf5ca22a23e4c",
+          "size": 7546038,
+          "archive_member": "Concrete049_2K-JPG_Color.jpg",
+          "zip_crc32": "75bba40b",
+          "archive_sha256": "ecffb635133e48f16edf5c5eb173fb8cd18524bef9390e8491e0d11142363422"
+        },
+        {
+          "map": "normal",
+          "path": "game/assets/textures/concrete/normal.jpg",
+          "url": "https://ambientcg.com/get?file=Concrete049_2K-JPG.zip",
+          "sha256": "788e3a06eab3b5c065cc18f9c4481ff37363fc831ba72a480f12d5f3c51876c4",
+          "size": 9070950,
+          "archive_member": "Concrete049_2K-JPG_NormalGL.jpg",
+          "zip_crc32": "17caac46",
+          "archive_sha256": "ecffb635133e48f16edf5c5eb173fb8cd18524bef9390e8491e0d11142363422"
+        },
+        {
+          "map": "roughness",
+          "path": "game/assets/textures/concrete/roughness.jpg",
+          "url": "https://ambientcg.com/get?file=Concrete049_2K-JPG.zip",
+          "sha256": "d121aca3a0cf4bbc092a06714e4d74a52b9a1470a2d0a8b3300b6538d0129195",
+          "size": 2956237,
+          "archive_member": "Concrete049_2K-JPG_Roughness.jpg",
+          "zip_crc32": "cdf7554b",
+          "archive_sha256": "ecffb635133e48f16edf5c5eb173fb8cd18524bef9390e8491e0d11142363422"
+        },
+        {
+          "map": "ao",
+          "path": "game/assets/textures/concrete/ao.jpg",
+          "url": "https://ambientcg.com/get?file=Concrete049_2K-JPG.zip",
+          "sha256": "ae4a5b26f542dadea536416d72084c8c50296bbb1148802dec5a9d858cafdc77",
+          "size": 3389988,
+          "archive_member": "Concrete049_2K-JPG_AmbientOcclusion.jpg",
+          "zip_crc32": "acae5134",
+          "archive_sha256": "ecffb635133e48f16edf5c5eb173fb8cd18524bef9390e8491e0d11142363422"
+        }
+      ],
+      "intended_scene": "Mission 1 village / fictional connector",
+      "production_readiness": "requires visual integration review",
+      "modifications": [
+        "Selected only required map/resolution; runtime filenames normalized",
+        "Provider distributes one ZIP per resolution; only Color/NormalGL/Roughness/Metalness/AmbientOcclusion extracted. DX, displacement and preview files excluded from runtime."
+      ],
+      "attribution_required_for_asset": false,
+      "api_source_credit": "ambientCG",
+      "provider_files_hash": null,
+      "missing_optional_maps": [
+        "metallic"
+      ],
+      "normal_convention": "OpenGL (+Y)",
+      "archive": {
+        "url": "https://ambientcg.com/get?file=Concrete049_2K-JPG.zip",
+        "sha256": "ecffb635133e48f16edf5c5eb173fb8cd18524bef9390e8491e0d11142363422",
+        "size": 36432631,
+        "integrity": "API size + ZIP CRC; provider does not supply a cryptographic hash in v3"
+      }
+    },
+    {
+      "role": "plaster",
+      "provider": "polyhaven",
+      "id": "beige_wall_001",
+      "name": "Beige Wall 001",
+      "kind": "material",
+      "source_url": "https://polyhaven.com/a/beige_wall_001",
+      "author": {
+        "Dimitrios Savva": "Photography",
+        "Rico Cilliers": "Processing"
+      },
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "license_evidence": {
+        "url": "https://polyhaven.com/license",
+        "sha256": "d6eb4c64b847ee38970cc6ae43923ef39449bd320d69ef647550a2d1c8398db7",
+        "policy_url": "https://raw.githubusercontent.com/Poly-Haven/Public-API/master/ToS.md",
+        "policy_sha256": "909a50da34e70cfeb2951fe195002dcc0c57cb342a37b13c869eb2d5dd678abd"
+      },
+      "resolution": 2048,
+      "tile_size_m": [
+        3.0,
+        3.000000238418579
+      ],
+      "files": [
+        {
+          "map": "albedo",
+          "path": "game/assets/textures/plaster/albedo.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/beige_wall_001/beige_wall_001_diff_2k.jpg",
+          "sha256": "222d4d2e7d5c425c97e5a66790852388cec7706714d773f769fba6bfe08cea4e",
+          "size": 235868,
+          "upstream_md5": "c927ac1136767f1df758ae064f50a2d1"
+        },
+        {
+          "map": "normal",
+          "path": "game/assets/textures/plaster/normal.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/beige_wall_001/beige_wall_001_nor_gl_2k.jpg",
+          "sha256": "7f5cbecd6766f44034f3b78b4addb1559e12bdd5a77501bd418a736609e7cedc",
+          "size": 815507,
+          "upstream_md5": "127b2f5f2f8c2e57b1f08b263c0690bd"
+        },
+        {
+          "map": "roughness",
+          "path": "game/assets/textures/plaster/roughness.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/beige_wall_001/beige_wall_001_rough_2k.jpg",
+          "sha256": "a76e2307d8ec47d1be1d4710851fc4545db7aecfa176333738a6756358b64767",
+          "size": 656368,
+          "upstream_md5": "6c2a7eb786d436459c231e9d230fb3cc"
+        },
+        {
+          "map": "ao",
+          "path": "game/assets/textures/plaster/ao.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/beige_wall_001/beige_wall_001_ao_2k.jpg",
+          "sha256": "371d80c90b63a478093581d4f61ab9b439f233ae6fe970cb62a71d95d64e2ccf",
+          "size": 514646,
+          "upstream_md5": "beeb4280bc428c31ba962c406c1efe5a"
+        }
+      ],
+      "intended_scene": "Mission 1 village / fictional connector",
+      "production_readiness": "requires visual integration review",
+      "modifications": [
+        "Selected only required map/resolution; runtime filenames normalized"
+      ],
+      "attribution_required_for_asset": false,
+      "api_source_credit": "Poly Haven",
+      "provider_files_hash": "66328da3fac4865f84ac4bb6f296fe282e734ea5",
+      "missing_optional_maps": [
+        "metallic"
+      ],
+      "normal_convention": "OpenGL (+Y)"
+    },
+    {
+      "role": "terracotta",
+      "provider": "polyhaven",
+      "id": "clay_roof_tiles_02",
+      "name": "Clay Roof Tiles 02",
+      "kind": "material",
+      "source_url": "https://polyhaven.com/a/clay_roof_tiles_02",
+      "author": {
+        "Amal Kumar": "All"
+      },
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "license_evidence": {
+        "url": "https://polyhaven.com/license",
+        "sha256": "d6eb4c64b847ee38970cc6ae43923ef39449bd320d69ef647550a2d1c8398db7",
+        "policy_url": "https://raw.githubusercontent.com/Poly-Haven/Public-API/master/ToS.md",
+        "policy_sha256": "909a50da34e70cfeb2951fe195002dcc0c57cb342a37b13c869eb2d5dd678abd"
+      },
+      "resolution": 2048,
+      "tile_size_m": [
+        2.5,
+        2.5
+      ],
+      "files": [
+        {
+          "map": "albedo",
+          "path": "game/assets/textures/terracotta/albedo.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_diff_2k.jpg",
+          "sha256": "570e1878985993bf81433d785b4fa2d4ab9f6d32447706193089b11ff0851731",
+          "size": 3459427,
+          "upstream_md5": "0a1350644116c58a19908b22f569bf8e"
+        },
+        {
+          "map": "normal",
+          "path": "game/assets/textures/terracotta/normal.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_nor_gl_2k.jpg",
+          "sha256": "762e2f18ba063fe3c587955be9f8a0a6e8e75cee4057e188970d1ec70a880194",
+          "size": 3526539,
+          "upstream_md5": "1ccc234195df3d48107490a7f7f03e59"
+        },
+        {
+          "map": "roughness",
+          "path": "game/assets/textures/terracotta/roughness.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_rough_2k.jpg",
+          "sha256": "a70d571203b80f763a6bcd4463330d8e2a5480ee6e29b559d1a05f1a61d5a81e",
+          "size": 1392056,
+          "upstream_md5": "a6d3dfd7f495213fa7cf6620f4982422"
+        },
+        {
+          "map": "ao",
+          "path": "game/assets/textures/terracotta/ao.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_ao_2k.jpg",
+          "sha256": "c49e8cc0175ed764ca3e25c4bfeb71184acb80049570959be8def17e271e943e",
+          "size": 2053038,
+          "upstream_md5": "6bd28d56dca279ccb5ab10583b6ad871"
+        }
+      ],
+      "intended_scene": "Mission 1 village / fictional connector",
+      "production_readiness": "requires visual integration review",
+      "modifications": [
+        "Selected only required map/resolution; runtime filenames normalized"
+      ],
+      "attribution_required_for_asset": false,
+      "api_source_credit": "Poly Haven",
+      "provider_files_hash": "a9f30dc8f73f248bfbaeed2325690422c5c8dd1d",
+      "missing_optional_maps": [
+        "metallic"
+      ],
+      "normal_convention": "OpenGL (+Y)"
+    },
+    {
+      "role": "stone",
+      "provider": "polyhaven",
+      "id": "stone_wall",
+      "name": "Stone Wall",
+      "kind": "material",
+      "source_url": "https://polyhaven.com/a/stone_wall",
+      "author": {
+        "Dario Barresi": "Processing",
+        "Charlotte Baglioni": "Photography"
+      },
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "license_evidence": {
+        "url": "https://polyhaven.com/license",
+        "sha256": "d6eb4c64b847ee38970cc6ae43923ef39449bd320d69ef647550a2d1c8398db7",
+        "policy_url": "https://raw.githubusercontent.com/Poly-Haven/Public-API/master/ToS.md",
+        "policy_sha256": "909a50da34e70cfeb2951fe195002dcc0c57cb342a37b13c869eb2d5dd678abd"
+      },
+      "resolution": 1024,
+      "tile_size_m": [
+        2.0,
+        2.0
+      ],
+      "files": [
+        {
+          "map": "albedo",
+          "path": "game/assets/textures/stone/albedo.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stone_wall/stone_wall_diff_1k.jpg",
+          "sha256": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+          "size": 836975,
+          "upstream_md5": "451e4c5e2309af341fcdc1f1d637b1d6"
+        },
+        {
+          "map": "normal",
+          "path": "game/assets/textures/stone/normal.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stone_wall/stone_wall_nor_gl_1k.jpg",
+          "sha256": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+          "size": 1172420,
+          "upstream_md5": "5c686c6c907ae2a1bb5c438ad96da055"
+        },
+        {
+          "map": "roughness",
+          "path": "game/assets/textures/stone/roughness.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stone_wall/stone_wall_rough_1k.jpg",
+          "sha256": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+          "size": 301003,
+          "upstream_md5": "ddc708ee3b0730ec9c5e79c52990aff1"
+        },
+        {
+          "map": "ao",
+          "path": "game/assets/textures/stone/ao.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stone_wall/stone_wall_ao_1k.jpg",
+          "sha256": "92b98832bd941106810faab6cf7bce575e1f2c5026eca2cb685f6b0502451654",
+          "size": 594347,
+          "upstream_md5": "e149063a67a8d60c790542297100d6ad"
+        }
+      ],
+      "intended_scene": "Mission 1 village / fictional connector",
+      "production_readiness": "requires visual integration review",
+      "modifications": [
+        "Selected only required map/resolution; runtime filenames normalized"
+      ],
+      "attribution_required_for_asset": false,
+      "api_source_credit": "Poly Haven",
+      "provider_files_hash": "10cda9d9a6482bb64c4dd2cb7014f8d35fa426dc",
+      "missing_optional_maps": [
+        "metallic"
+      ],
+      "normal_convention": "OpenGL (+Y)"
+    },
+    {
+      "role": "grass",
+      "provider": "polyhaven",
+      "id": "grass_ground",
+      "name": "Grass Ground",
+      "kind": "material",
+      "source_url": "https://polyhaven.com/a/grass_ground",
+      "author": {
+        "Charlotte Baglioni": "All"
+      },
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "license_evidence": {
+        "url": "https://polyhaven.com/license",
+        "sha256": "d6eb4c64b847ee38970cc6ae43923ef39449bd320d69ef647550a2d1c8398db7",
+        "policy_url": "https://raw.githubusercontent.com/Poly-Haven/Public-API/master/ToS.md",
+        "policy_sha256": "909a50da34e70cfeb2951fe195002dcc0c57cb342a37b13c869eb2d5dd678abd"
+      },
+      "resolution": 1024,
+      "tile_size_m": [
+        2.509999990463257,
+        2.509999990463257
+      ],
+      "files": [
+        {
+          "map": "albedo",
+          "path": "game/assets/textures/grass/albedo.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_ground/grass_ground_diff_1k.jpg",
+          "sha256": "a79cc5ed65af0f80261b39a383b64a8c5272c5144d724deb43dbc29f0e4cd19b",
+          "size": 876584,
+          "upstream_md5": "299047258586c762735b7284d3c662c3"
+        },
+        {
+          "map": "normal",
+          "path": "game/assets/textures/grass/normal.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_ground/grass_ground_nor_gl_1k.jpg",
+          "sha256": "7000e2ccd479bb7b66dcdf4faef7b47554324566886314ca620cbf03e274e826",
+          "size": 1310516,
+          "upstream_md5": "d518c5b2af6f2c0297bc807b351f511f"
+        },
+        {
+          "map": "roughness",
+          "path": "game/assets/textures/grass/roughness.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_ground/grass_ground_rough_1k.jpg",
+          "sha256": "111341f948b7e073edf7ac6add8777e1bf10df8959400df3863243e89bbc8c08",
+          "size": 328190,
+          "upstream_md5": "2e6afca246cf6b80bdb53f46fe7e5ce5"
+        },
+        {
+          "map": "ao",
+          "path": "game/assets/textures/grass/ao.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_ground/grass_ground_ao_1k.jpg",
+          "sha256": "5f6c3623404f9c3f0ef4d27fb96cc3bf107554352e1193e8480ab3e2c9fb187d",
+          "size": 968681,
+          "upstream_md5": "de85b335b1dafb6a9296b93563607f4d"
+        }
+      ],
+      "intended_scene": "Mission 1 village / fictional connector",
+      "production_readiness": "requires visual integration review",
+      "modifications": [
+        "Selected only required map/resolution; runtime filenames normalized"
+      ],
+      "attribution_required_for_asset": false,
+      "api_source_credit": "Poly Haven",
+      "provider_files_hash": "0835c92f7cacee85b306c2a35d2c006be11ea3c2",
+      "missing_optional_maps": [
+        "metallic"
+      ],
+      "normal_convention": "OpenGL (+Y)"
+    },
+    {
+      "role": "wood",
+      "provider": "polyhaven",
+      "id": "brown_planks_03",
+      "name": "Brown Planks 03",
+      "kind": "material",
+      "source_url": "https://polyhaven.com/a/brown_planks_03",
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "license_evidence": {
+        "url": "https://polyhaven.com/license",
+        "sha256": "d6eb4c64b847ee38970cc6ae43923ef39449bd320d69ef647550a2d1c8398db7",
+        "policy_url": "https://raw.githubusercontent.com/Poly-Haven/Public-API/master/ToS.md",
+        "policy_sha256": "909a50da34e70cfeb2951fe195002dcc0c57cb342a37b13c869eb2d5dd678abd"
+      },
+      "resolution": 1024,
+      "tile_size_m": [
+        1.0,
+        1.0
+      ],
+      "files": [
+        {
+          "map": "albedo",
+          "path": "game/assets/textures/wood/albedo.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_planks_03/brown_planks_03_diff_1k.jpg",
+          "sha256": "8dfae22286fa9bb0ed62ce7326e8bc14c284e567d38fd64b5a453838080ecf19",
+          "size": 570668,
+          "upstream_md5": "6c9fdc21afcdf171d0a39999392a70f4"
+        },
+        {
+          "map": "normal",
+          "path": "game/assets/textures/wood/normal.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_planks_03/brown_planks_03_nor_gl_1k.jpg",
+          "sha256": "868c153165ecaa7dd7259cb58214f06f6f86c80ac71fc92a827dff07708be077",
+          "size": 516860,
+          "upstream_md5": "4944cb903b7d7c4029310deb8a51d69e"
+        },
+        {
+          "map": "roughness",
+          "path": "game/assets/textures/wood/roughness.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_planks_03/brown_planks_03_rough_1k.jpg",
+          "sha256": "0395027c927a48b62c5d0615a055a369e5718c01b11189f53aaac5ff5879c05a",
+          "size": 222197,
+          "upstream_md5": "7c205220c96d8fc72b1fae2ae8d7ccb6"
+        },
+        {
+          "map": "ao",
+          "path": "game/assets/textures/wood/ao.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_planks_03/brown_planks_03_ao_1k.jpg",
+          "sha256": "6e2eabd3bb2dc61bd658d3f107d3cf1e04c0025bb33b311c2e5ee824ecd24daa",
+          "size": 349764,
+          "upstream_md5": "63195ca0a087628655d978cf53970f5c"
+        }
+      ],
+      "intended_scene": "Mission 1 village / fictional connector",
+      "production_readiness": "requires visual integration review",
+      "modifications": [
+        "Selected only required map/resolution; runtime filenames normalized"
+      ],
+      "attribution_required_for_asset": false,
+      "api_source_credit": "Poly Haven",
+      "provider_files_hash": "dc9ddbd1646f29747e9571f5bf7abd7a28975a80",
+      "missing_optional_maps": [
+        "metallic"
+      ],
+      "normal_convention": "OpenGL (+Y)"
+    },
+    {
+      "role": "metal",
+      "provider": "polyhaven",
+      "id": "metal_plate",
+      "name": "Metal Plate",
+      "kind": "material",
+      "source_url": "https://polyhaven.com/a/metal_plate",
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "license_evidence": {
+        "url": "https://polyhaven.com/license",
+        "sha256": "d6eb4c64b847ee38970cc6ae43923ef39449bd320d69ef647550a2d1c8398db7",
+        "policy_url": "https://raw.githubusercontent.com/Poly-Haven/Public-API/master/ToS.md",
+        "policy_sha256": "909a50da34e70cfeb2951fe195002dcc0c57cb342a37b13c869eb2d5dd678abd"
+      },
+      "resolution": 1024,
+      "tile_size_m": [
+        0.5,
+        0.5
+      ],
+      "files": [
+        {
+          "map": "albedo",
+          "path": "game/assets/textures/metal/albedo.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_diff_1k.jpg",
+          "sha256": "c6b6739eac2c75ccc898e753d7833df24eafbdb9aa92fb6eabfb92abd1a680a5",
+          "size": 692234,
+          "upstream_md5": "bd9daf4c04046ca392a38b8df955ed26"
+        },
+        {
+          "map": "normal",
+          "path": "game/assets/textures/metal/normal.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_nor_gl_1k.jpg",
+          "sha256": "994f851a84d52b51e97906021a1b7070ee6eac9a789fef041132268de47d8e6b",
+          "size": 770307,
+          "upstream_md5": "d379e66130ad6ccff217ac9b13de935d"
+        },
+        {
+          "map": "roughness",
+          "path": "game/assets/textures/metal/roughness.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_rough_1k.jpg",
+          "sha256": "756308485ce742a52831453c296452f48cf0adead7d85adfffd34c08dce23ec1",
+          "size": 775206,
+          "upstream_md5": "6e1c8672d804b90546a23db621515b16"
+        },
+        {
+          "map": "metallic",
+          "path": "game/assets/textures/metal/metallic.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_metal_1k.jpg",
+          "sha256": "ad13cd09b12dd7b14efd3796f17d9be969644497620d9351cb7cafb450979b19",
+          "size": 884738,
+          "upstream_md5": "d6d59f8873eec1777a0b30985c2534c6"
+        },
+        {
+          "map": "ao",
+          "path": "game/assets/textures/metal/ao.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_ao_1k.jpg",
+          "sha256": "715f90d663af5366ff7839369161b6ad42786aed5f3fc1409ba20fa635aaeacd",
+          "size": 565996,
+          "upstream_md5": "544f16f963e8904495834a94c71c7078"
+        }
+      ],
+      "intended_scene": "Mission 1 village / fictional connector",
+      "production_readiness": "requires visual integration review",
+      "modifications": [
+        "Selected only required map/resolution; runtime filenames normalized"
+      ],
+      "attribution_required_for_asset": false,
+      "api_source_credit": "Poly Haven",
+      "provider_files_hash": "1046b39bf68d65eeb80dab84a99186a453ee94e0",
+      "missing_optional_maps": [],
+      "normal_convention": "OpenGL (+Y)"
+    },
+    {
+      "role": "outdoor",
+      "provider": "polyhaven",
+      "id": "kloofendal_48d_partly_cloudy_puresky",
+      "name": "Kloofendal 48d Partly Cloudy (Pure Sky)",
+      "kind": "hdri",
+      "source_url": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+      "author": {
+        "Greg Zaal": "Original",
+        "Jarod Guest": "Sky edits"
+      },
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "license_evidence": {
+        "url": "https://polyhaven.com/license",
+        "sha256": "d6eb4c64b847ee38970cc6ae43923ef39449bd320d69ef647550a2d1c8398db7",
+        "policy_url": "https://raw.githubusercontent.com/Poly-Haven/Public-API/master/ToS.md",
+        "policy_sha256": "909a50da34e70cfeb2951fe195002dcc0c57cb342a37b13c869eb2d5dd678abd"
+      },
+      "resolution": 2048,
+      "tile_size_m": [
+        2.0,
+        2.0
+      ],
+      "files": [
+        {
+          "map": "hdri",
+          "path": "game/assets/hdri/outdoor.hdr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+          "sha256": "5244534e9cf5b606f2ff513aa00ddb161b0a4826ffd88a0d3bd03ac29247d198",
+          "size": 5451493,
+          "upstream_md5": "2eba3a4d7eeb23cbfbeca364c97e7980"
+        }
+      ],
+      "intended_scene": "Mission 1 village / fictional connector",
+      "production_readiness": "requires visual integration review",
+      "modifications": [
+        "Selected only required map/resolution; runtime filenames normalized"
+      ],
+      "attribution_required_for_asset": false,
+      "api_source_credit": "Poly Haven",
+      "provider_files_hash": "4cce3bc9b9588036541551fe5ae8077af6b37e45"
+    }
+  ]
+}

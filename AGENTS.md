@@ -2,6 +2,18 @@
 
 Read `CODEX_MASTER_PROMPT.md` in full before implementation. It is the primary implementation specification; this file records working contracts, not a replacement brief. Current milestone: G0/G1, playable Mission 1 with temporary content. All player-facing text is Italian. Never invent personal identities or claim placeholders are final.
 
+## Active production revision — 29 November 2026
+
+The user's Major Visual Fidelity Upgrade brief and explicit API/material request supersede primitive-art/Compatibility-only restrictions for this work. Preserve the playable milestone at `c884a50`; integrate on `codex/graphics-overhaul`. Scope now: official Poly Haven + ambientCG acquisition, verified CC0 assets, reusable PBR material generation, optimized GLB vegetation/props, HDRI, measured renderer comparison and Mission 1 integration. Character/vehicle hero replacements and accurate geographic reconstruction remain separate production tasks; do not relabel primitives as finished art.
+
+- A0 owns `tools/assets/generate_materials.py`, `game/assets/materials/`, world integration/lighting, shared configuration, docs and Git.
+- Asset acquisition agent owns `tools/assets/acquire.py`, `tools/assets/test_acquire.py`, `assets_source/asset_selection.json`, `assets_source/asset_manifest.json`, ignored `assets_source/cache/` and `assets_source/raw/`, and `game/assets/textures/`, `game/assets/hdri/`. No edits to world/core/material generator.
+- Blender agent owns `tools/blender/`, `assets_source/model_processing.json`, `game/assets/models/` and model texture derivatives. Acquisition supplies raw source/dependencies; Blender agent alone optimizes/exports. No GPU-heavy rendering concurrently with QA.
+- Visual QA agent owns `game/tests/visual_benchmark*`, `tools/qa/benchmark*`, `tools/run_nvidia.sh`; other tests remain lead-owned. A0 coordinates GPU runs. Capture identical cameras before any world edits and after integration; report actual GPU, resolution, frame-time distribution, draw calls, texture/video memory and caveats.
+- Acquisition contract: manifest JSON top-level `assets` array, each entry `role`, `provider`, `id`, `name`, `kind` (`material`, `hdri`, `model`), `source_url`, `author`, `license`=`CC0-1.0`, `license_url`, `resolution`, `tile_size_m`, `files` array. Each file has `map` (`albedo`, `normal`, `roughness`, `metallic`, `ao`, `hdri`, `model` or dependency), `path` repository-relative, `url`, `sha256`, `size`, optional upstream hash. Prefer OpenGL normals. Unavailable optional AO/metallic must be explicit, never fake a map.
+- Runtime material roles: `asphalt`, `concrete`, `plaster`, `terracotta`, `stone`, `grass`, `wood`, `metal`; HDRI `outdoor`; models `tree`, `urban_prop`. Materials emitted as `res://assets/materials/<role>.tres`. Reuse materials, metre-scaled UVs; 2K hero surfaces, 1K secondary, <=512 background derivatives.
+- No runtime networking. Identified sequential API requests, conservative pacing, Retry-After/backoff, cached metadata/downloads, hash and archive integrity validation. Raw archives/Blends and HTTP cache stay ignored. Runtime derivatives and provenance are reviewable source assets.
+
 ## Integration rules
 
 - A0 owns shared contracts, `game/project.godot`, `game/core/`, `game/data/content/`, Mission 4 stub, root configuration and project docs. Ask A0 before changing shared contracts.
