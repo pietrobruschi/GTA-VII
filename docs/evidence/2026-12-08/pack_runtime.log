@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: Packed illustration loads: res://assets/splashes/wimbledon.png
+PASS: Packed illustration loads: res://assets/splashes/villa.png
+PASS: PCK displays Wimbledon before village
+PASS: PCK loads playable village
+PASS: Packed village contains church
+PASS: Packed theft completes with knocked-down driver
+PASS: PCK includes exam JSON and road encounter script
+PASS: Packed crossing people and sports balls instantiate
+PASS: PCK displays villa transition
+PASS: PCK reaches Piazza
+PACK REVISION RESULT: 10 checks, 0 failures

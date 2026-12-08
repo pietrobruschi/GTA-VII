@@ -1,6 +1,6 @@
 # Grand Thesis Auto — Graduation Edition
 
-Private Godot graduation parody. The primary specification is [CODEX_MASTER_PROMPT.md](CODEX_MASTER_PROMPT.md); agent contracts are in [AGENTS.md](AGENTS.md). Mission 1 now uses acquired CC0 PBR environment materials, HDRI and prepared models. Characters/car and geographic geometry remain provisional. Missions 2–4 and personal content are pending. The original playable milestone is preserved at `c884a50`; production integration is on `codex/graphics-overhaul`.
+Private Godot graduation parody. The primary specification is [CODEX_MASTER_PROMPT.md](CODEX_MASTER_PROMPT.md); agent contracts are in [AGENTS.md](AGENTS.md). Mission 1 now uses acquired CC0 PBR environment materials, HDRI and prepared models. Mission 1 now also includes recognizable procedural parent details, a church and labeled Resegone, an explicit cartoon car theft, exam obstacles, crossing pedestrians and hittable sports balls. Two supplied illustrations provide 10-second transitions. Characters/car and geographic geometry remain stylized and provisional. Missions 2–4 and personal content are pending. The original playable milestone is preserved at `c884a50`; production integration is on `codex/graphics-overhaul`.
 
 Godot project root: `game/`. Engine verified here: **Godot 4.7.2 stable official (`ed1daf0bf`)**, standard GDScript build, **Forward+** renderer by default. No addons, package installation, accounts, network, Blender or paid services are required to play. Assets are included locally. Export templates must match **4.7.2.stable** exactly. Get the standard engine and matching templates from the [official Godot archive](https://godotengine.org/download/archive/); earlier/later engine versions are unverified.
 
@@ -17,7 +17,7 @@ For the target GTX 1650 Max-Q on Ubuntu, use the dedicated GPU launcher after im
 bash tools/run_nvidia.sh --fullscreen --resolution 1920x1080
 ```
 
-It checks the NVIDIA driver and requests PRIME offload; the rendering log must identify NVIDIA rather than Intel/software. The local GPU has 4,096 MiB VRAM. A driver/library mismatch was observed on 6 December and currently blocks fresh NVIDIA runs on this host; fix the host driver state before repeating them. Saved native-1080p NVIDIA measurements from 29 November are documented in [the asset pipeline report](docs/ASSET_PIPELINE.md). Compatibility can be selected explicitly with `--rendering-method gl_compatibility --rendering-driver opengl3`; it is secondary and has documented shutdown diagnostics.
+It checks the NVIDIA driver and requests PRIME offload; the rendering log must identify NVIDIA rather than Intel/software. The local GPU has 4,096 MiB VRAM. A driver/library mismatch blocked NVIDIA runs on 6 December. The host driver works again on 8 December (580.196.07); the current Mission 1 revision passed its full native1080p NVIDIA playthrough (134 assertions, process exit0), with 60.0 presented FPS/VSync during the measured driving segment. Saved native-1080p NVIDIA measurements from 29 November are documented in [the asset pipeline report](docs/ASSET_PIPELINE.md). Compatibility can be selected explicitly with `--rendering-method gl_compatibility --rendering-driver opengl3`; it is secondary and has documented shutdown diagnostics.
 
 If your executable is named `godot4` or is elsewhere, use it directly or the wrapper:
 
@@ -34,7 +34,7 @@ $GodotExe = "C:\Tools\Godot\Godot_v4.7.2-stable_win64.exe"
 & $GodotExe --path game
 ```
 
-Choose **Gioca**, read the controls, greet the parents, approach the car and interact. Drive to the village exit, then follow the fictional connector to Milan. The default journey needs 50 seconds of forward driving and actual distance; the car remains under player control. The university arrival is this prototype's endpoint; explore the plaza, pause, or begin again from the menu.
+Choose **Gioca**, read the controls and view the Wimbledon transition (10 seconds, hold Space to skip). Greet the parents, approach the car and interact to start the staged theft. Drive to the village exit, then follow the fictional connector to Milan. The default journey needs 50 seconds of forward driving and actual distance; the car remains under player control. Steer around the exam barriers, watch the crossings and try hitting the rolling tennis/volleyball balls. R recovers into a clear bypass lane without losing progress. The villa illustration appears for 10 seconds before Piazza Leo. The university arrival is this prototype's endpoint; explore the plaza, pause, or begin again from the menu.
 
 | Action | Keys |
 | --- | --- |
@@ -62,6 +62,15 @@ For a restricted environment, the wrapper supports writable, isolated Godot stat
 GTA_LOCAL_STATE_DIR=/tmp/gta-check bash tools/godot.sh --headless --editor --import
 GTA_LOCAL_STATE_DIR=/tmp/gta-check bash tools/qa/check.sh
 ```
+
+Focused Mission 1 revision checks (natural splash timing, father/mother details, wave clearance, theft, obstacles, pedestrian effects, ball impulses and restart/cancellation):
+
+```bash
+GTA_LOCAL_STATE_DIR=/tmp/gta-revision bash tools/qa/revision_m01.sh headless
+GTA_LOCAL_STATE_DIR=/tmp/gta-revision-capture bash tools/run_nvidia.sh --rendering-method forward_plus --rendering-driver vulkan --script res://tests/revision_m01_test.gd -- --revision-capture
+```
+
+The second command captures 12 real native-1080p viewports in `artifacts/revision_m01/`. Its report explicitly identifies staged impact/camera fixtures. Full keyboard playthrough screenshots remain under `artifacts/screenshots/`. Edit exam placeholder names only in `game/data/content/m01_road_events.json`; the supplied illustrations and their hashes are listed separately in `assets_source/splash_manifest.json`.
 
 The fixed-FPS headless runner advances the full 50 seconds of gameplay simulation quickly; it is not a performance measurement. It checks real physics and key events, wrong/corrupt save input, repeated interactions, camera/world collision, pause, skip, recovery, restart and the complete Mission 1 transition. Missions 2/3 mechanics are future work, so their minigames are not claimed tested. On Windows the same smoke command works with `& $GodotExe`.
 

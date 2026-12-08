@@ -28,3 +28,17 @@ Production material gate:
 - [ ] Fresh NVIDIA full-playthrough replay after resolving host driver/library mismatch.
 - [ ] Clean Compatibility shutdown (texture diagnostics currently reproduced).
 - [ ] Final hero characters, car, geographic reconstruction and mature vegetation/art direction.
+
+## Mission 1 corrections — 8 December 2026
+
+- [x] Father's racket, mother's wrapped blanket/longer curls, all-role curls, separate parent labels and outward shoulder wave.
+- [x] Shop/fountain replaced by requested church/open piazza; jagged named Resegone remains explicitly stylized.
+- [x] Deterministic pull-out/shove theft, same final state on skip, no duplicate control handoff.
+- [x] Four solid exam placeholders with open bypass lanes and collision-safe R recovery.
+- [x] Crossing pedestrians: swept impact/knockdown, brief bounded red bursts, once-only impact.
+- [x] Tennis/volleyball: readable procedural markings, rolling encounters and real impulse-driven flight.
+- [x] Supplied Wimbledon then villa artwork: whole images, ten-second defaults, pause/hold-skip/cancel, no stale deferred scene loads.
+- [x] Focused headless regressions and native1080 GTX1650 graphical detail captures.
+- [ ] Replace four exam placeholder labels with names explicitly supplied by the user.
+
+Latest actual full-playthrough/build evidence is recorded in PROGRESS. The original missing-template/Windows limitations remain independent of these scene corrections.

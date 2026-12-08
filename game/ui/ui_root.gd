@@ -36,6 +36,7 @@ var _wait_for_interact_release: bool = false
 var _meow: AudioStreamPlayer
 var _skip_label: Label
 var _config: ConfigFile = ConfigFile.new()
+var _splash: Control
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -139,6 +140,7 @@ func _title() -> String:
 	return "Grand Thesis Auto"
 
 func show_main_menu() -> void:
+	hide_splash()
 	get_tree().paused = false
 	_page = "menu"
 	_clear_screen()
@@ -208,7 +210,7 @@ func show_instructions(start_after: bool = false) -> void:
 	_key_row(right, "R", "Rimetti l'auto sulla strada")
 	_key_row(right, "FRECCE  +  INVIO", "Scegli ritratti, risposte e pulsanti")
 	_key_row(right, "ESC    ·    SPAZIO 0,7 s", "Pausa · tieni premuto per saltare scene")
-	var notice: Label = _label("Segui il simbolo di direzione e l'obiettivo. Dalla pausa puoi ricominciare il checkpoint.\nLe fotografie personali non sono incluse: questo prototipo usa figure anonime.", 16, MINT)
+	var notice: Label = _label("Schiva gli esami sulla strada e fai attenzione agli attraversamenti. Le palle possono volare se colpite.\nSegui l'obiettivo; dalla pausa puoi ricominciare il checkpoint. Esami e dialoghi sono provvisori.", 16, MINT)
 	notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	panel.add_child(notice)
 	var buttons: HBoxContainer = HBoxContainer.new()
@@ -425,6 +427,7 @@ func _build_hud() -> void:
 	_skip_label.hide()
 
 func show_hud() -> void:
+	hide_splash()
 	get_tree().paused = false
 	_page = "game"
 	if is_instance_valid(_screen):
@@ -442,6 +445,27 @@ func show_hud() -> void:
 	_drive_panel.hide()
 	_banner.hide()
 	block_gameplay_input()
+
+func show_splash(id: StringName, texture: Texture2D, caption: String, duration: float) -> void:
+	hide_splash()
+	_page = "game"
+	_hud.hide()
+	_splash = preload("res://ui/splash_screen.gd").new()
+	_root.add_child(_splash)
+	_splash.call("setup", id, texture, caption, duration)
+	block_gameplay_input()
+
+func hide_splash() -> void:
+	if is_instance_valid(_splash):
+		_splash.hide()
+		_splash.queue_free()
+	_splash = null
+	if is_instance_valid(_hud) and _page == "game":
+		_hud.show()
+	block_gameplay_input()
+
+func is_splash_visible() -> bool:
+	return is_instance_valid(_splash) and _splash.visible
 
 func set_objective(text: String) -> void:
 	_objective.text = text
@@ -517,7 +541,7 @@ func block_gameplay_input(seconds: float = 0.25) -> void:
 	_wait_for_interact_release = true
 
 func is_gameplay_input_blocked() -> bool:
-	return _page != "game" or _pause_active or Time.get_ticks_msec() < _block_until or _wait_for_interact_release
+	return is_splash_visible() or _page != "game" or _pause_active or Time.get_ticks_msec() < _block_until or _wait_for_interact_release
 
 func play_meow() -> void:
 	if is_instance_valid(_meow):

@@ -95,6 +95,11 @@ func run_suite(graphical: bool = false) -> void:
 	_started_usec = Time.get_ticks_usec()
 	captures = graphical
 	if captures:
+		var window: Window = get_tree().root
+		window.mode = Window.MODE_FULLSCREEN
+		window.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
+		window.content_scale_size = Vector2i(1920, 1080)
+		DisplayServer.window_set_size(Vector2i(1920, 1080))
 		RenderingServer.frame_post_draw.connect(_on_rendered_frame)
 	_watchdog_seconds = 300.0 if graphical else 180.0
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -131,7 +136,7 @@ func run_suite(graphical: bool = false) -> void:
 		var file: FileAccess = FileAccess.open(output.path_join("metrics.json"), FileAccess.WRITE)
 		if file != null:
 			file.store_string(JSON.stringify({"engine": Engine.get_version_info(), "display": DisplayServer.get_name(), "assertions": assertions, "failures": failures, "render_measurements": _metrics}, "  "))
-	get_tree().quit(0 if failures == 0 else 1)
+	SceneRouter.quit_game(0 if failures == 0 else 1)
 
 func _restore_save() -> void:
 	if _save_existed:
@@ -183,9 +188,11 @@ func test_cinematics() -> void:
 	check(_cinematic_finished == 1, "Teardown cancel never emits completion")
 	CinematicDirector.play(&"qa_hold", 10.0)
 	key(KEY_SPACE, true)
-	await frames(20)
+	await get_tree().create_timer(0.25, false).timeout
 	check(CinematicDirector.is_playing(), "Brief Space press does not skip")
-	await frames(30)
+	# Hold-to-skip runs in _process, so its test must use process time too.
+	# A fixed number of physics ticks is unreliable during shader compilation.
+	await get_tree().create_timer(0.65, false).timeout
 	key(KEY_SPACE, false)
 	check(not CinematicDirector.is_playing() and _cinematic_finished == 2, "Holding Space skips after threshold")
 	CinematicDirector.finished.disconnect(_on_cinematic_finished)
@@ -363,6 +370,18 @@ func test_mission() -> void:
 	await tap(KEY_ENTER)
 	await tap(KEY_ENTER)
 	await frames(25)
+	check(UI.is_splash_visible() and SceneRouter.transitioning, "New game displays Wimbledon before loading village")
+	check(is_equal_approx(SceneRouter.SPLASH_SECONDS, 10.0) and CinematicDirector.get("_remaining") > 9.0, "Intro transition starts with ten production seconds")
+	await capture("00_wimbledon")
+	await tap(KEY_ESCAPE)
+	var splash_remaining: float = CinematicDirector.get("_remaining")
+	await frames(30)
+	check(is_equal_approx(CinematicDirector.get("_remaining"), splash_remaining), "Pause freezes splash countdown")
+	await tap(KEY_ESCAPE)
+	for _i: int in range(660):
+		if not SceneRouter.transitioning:
+			break
+		await frames(1)
 	var mission: Node3D = get_tree().current_scene as Node3D
 	check(mission != null and mission.scene_file_path == "res://missions/m01/mission_01.tscn", "Keyboard Play -> instructions -> Mission 1 scene")
 	if mission == null or mission.get("car") == null:
@@ -382,7 +401,7 @@ func test_mission() -> void:
 	check(CinematicDirector.is_playing() and not player.control_enabled, "Greeting interaction starts staged subtitle sequence")
 	await capture("05_greeting")
 	key(KEY_SPACE, true)
-	await frames(50)
+	await get_tree().create_timer(0.85, false).timeout
 	key(KEY_SPACE, false)
 	check(mission.state == 1, "Greeting skip advances safely to car encounter")
 	await unlock_gameplay()
@@ -398,14 +417,15 @@ func test_mission() -> void:
 	await frames(8)
 	check(player.global_position.distance_to(mission.car.global_position + Vector3(-1.3,0,.1)) < 3.0, "Arrow movement reaches car interaction")
 	await tap(KEY_ENTER)
-	check(mission.state == 2, "Enter begins safe driver exit and vehicle entry")
+	check(mission.state == 2, "Enter begins explicit staged car theft")
 	await tap(KEY_E)
 	check(mission.state == 2, "Repeated interaction cannot duplicate entry")
 	await capture("06_car_entry")
 	key(KEY_SPACE, true)
-	await frames(50)
+	await get_tree().create_timer(0.85, false).timeout
 	key(KEY_SPACE, false)
 	check(mission.state == 3 and not player.visible and mission.car.control_enabled, "Entry skip finalizes player-to-car control handoff")
+	check(mission.get("_driver").get_meta("pulled_and_shoved", false), "Skipped theft leaves the driver on the ground")
 	await unlock_gameplay()
 	var car: CharacterBody3D = mission.car
 	var car_before: Vector3 = car.global_position
@@ -478,6 +498,13 @@ func test_mission() -> void:
 	_measure_drive = captures
 	_drive_last_usec = 0
 	for _i: int in range(4200):
+		# Drive the actual directional keys through alternating bypass lanes.
+		# No teleport, timer shortening or production automation is used.
+		var lane: float = mission.road_events.call("get_clear_lane_x", car.global_position.z)
+		var desired_yaw: float = clampf(-atan2(lane - car.global_position.x, 14.0), -0.28, 0.28)
+		var yaw_error: float = angle_difference(car.rotation.y, desired_yaw)
+		key(KEY_A, yaw_error > 0.025)
+		key(KEY_D, yaw_error < -0.025)
 		await frames(1)
 		drive_frames += 1
 		if mission.state != 3:
@@ -485,7 +512,10 @@ func test_mission() -> void:
 	_measure_drive = false
 	_write_drive_measurement()
 	key(KEY_W, false)
+	key(KEY_A, false)
+	key(KEY_D, false)
 	check(mission.state == 4, "Actual forward driving reaches arrival without leaving bounded road")
+	check(mission.road_events.obstacle_hits == 0, "Keyboard steering avoids all four solid exam obstacles")
 	check(mission.drive_elapsed >= 50.0 and mission.drive_distance >= 800.0, "Arrival requires both full journey time and meaningful distance")
 	print("JOURNEY EVIDENCE: %.3fs progress, %.1fm, %d driven physics frames" % [mission.drive_elapsed, mission.drive_distance, drive_frames])
 	MissionManager.mission_completed.connect(_on_mission_complete)
@@ -495,7 +525,13 @@ func test_mission() -> void:
 	check(GameState.checkpoint == &"piazza", "Successful departure persists university checkpoint")
 	await capture("09_mission_passed")
 	CinematicDirector.skip()
-	CinematicDirector.skip()
+	await frames(2)
+	check(UI.is_splash_visible() and CinematicDirector.get("_active_id") == &"splash_villa", "Villa illustration appears between driving and Piazza")
+	await capture("09b_villa")
+	for _i: int in range(660):
+		if not SceneRouter.transitioning:
+			break
+		await frames(1)
 	await frames(25)
 	check(get_tree().current_scene.scene_file_path == "res://core/piazza_arrival.tscn", "Mission completion loads separate Piazza world")
 	check(GameState.mission_id == &"m02_pending", "University endpoint correctly marks Mission 2 pending")
@@ -512,6 +548,8 @@ func test_mission() -> void:
 	await frames(20)
 	check(get_tree().current_scene.scene_file_path == "res://core/piazza_arrival.tscn", "Continue reloads completed Mission 1 checkpoint")
 	SceneRouter.start_new_game()
+	await frames(20)
+	CinematicDirector.skip()
 	await frames(20)
 	await unlock_gameplay()
 	var restarting: Node3D = get_tree().current_scene

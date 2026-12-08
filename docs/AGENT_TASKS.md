@@ -1,5 +1,17 @@
 # Agent task board — integration gate G0/G1
 
+## Mission 1 corrections — 8 December 2026
+
+Actual parallel assignments on the existing production branch, with exclusive shared-checkout ownership. A0 preserves the pre-existing editor changes to project.godot outside its commit and serializes all GPU runs.
+
+| Agent / owned paths | Dependencies / contract | Deliverable / acceptance | Handoff |
+| --- | --- | --- | --- |
+| revision_characters: character_art.gd | create_person(role, shirt), existing joints; new set_wave_pose | Father racket, mother blanket/longer hair, curls on all roles; wave stays outside torso | Implemented; 736 isolated geometry checks, minimum clearance 2.13cm; graphical review by A0 |
+| revision_village: world_builder.gd | Existing markers, route collision, PBR helpers | Shop becomes church, no fountain, named jagged Resegone visible from spawn | Implemented; five world contract checks, zero failures; graphical review by A0 |
+| revision_road: road_events.gd and m01_road_events.json | configure(car), safe_recovery_position(z), get_clear_lane_x(z), arrays/hit counters | Four solid exam placeholders with bypasses; crossing pedestrians, bounded red bursts; six rolling/hittable sports balls; pause/restart cleanup | Implemented; 19 isolated physics checks passed; integrated by A0 |
+| revision_qa: revision_m01 test/suite and launcher | Frozen production APIs; headless only until A0 GPU slot | Natural 10s splash durations, pause/skip/cancel, theft intermediate/final states, actors/physics, native1080 captures clearly marked as QA fixtures | 68 headless and 92 graphical assertions passed; 12 native1080 GTX detail captures |
+| A0: Mission 1, router/UI/splashes, smoke suite, docs/Git | Reviewed handoffs above | Explicit pull/shove theft, distinct parent labels, two supplied splash images in requested order, actual keyboard full drive avoiding all obstacles; no softlock | Accepted: 122 headless / 134 full graphical assertions, exit0; results in PROGRESS |
+
 ## Active production batch — 29 November 2026
 
 User authorized the visual production revision and official API/material integration. Work is isolated on `codex/graphics-overhaul`, preserving `c884a50`. These are actual parallel agents, not hypothetical roles. A0 serializes GPU work and reviews their outputs before integration.

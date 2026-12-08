@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-08",
+  "headless_smoke": {"exit_code": 0, "assertions": 122, "failures": 0},
+  "focused_headless": {"exit_code": 0, "assertions": 68, "failures": 0},
+  "focused_graphical": {"exit_code": 0, "assertions": 92, "failures": 0},
+  "final_full_graphical": {"exit_code": 0, "assertions": 134, "failures": 0},
+  "pack_export": {"exit_code": 0},
+  "pack_runtime": {"exit_code": 0, "checks": 10, "failures": 0},
+  "gpu": "NVIDIA GeForce GTX 1650 with Max-Q Design",
+  "driver_version": "580.196.07",
+  "vram_mib": 4096
+}

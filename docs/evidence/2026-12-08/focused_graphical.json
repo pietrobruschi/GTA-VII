@@ -1,0 +1,107 @@
+{
+  "assertions": 92,
+  "captures": true,
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "failures": 0,
+  "gpu": "NVIDIA GeForce GTX 1650 with Max-Q Design",
+  "pictures": [
+    {
+      "description": "Wimbledon transition before the initial village",
+      "dimensions": "(1920, 1080)",
+      "file": "01_wimbledon.png",
+      "staged_qa_fixture": false
+    },
+    {
+      "description": "Front view of the father racket and mother blanket; procedural role models",
+      "dimensions": "(1920, 1080)",
+      "file": "02_parents.png",
+      "staged_qa_fixture": true
+    },
+    {
+      "description": "QA sampled upper wave extreme using production CharacterArt pose helper",
+      "dimensions": "(1920, 1080)",
+      "file": "02a_wave_extreme_high.png",
+      "staged_qa_fixture": true
+    },
+    {
+      "description": "QA sampled lower wave extreme using production CharacterArt pose helper",
+      "dimensions": "(1920, 1080)",
+      "file": "02b_wave_extreme_low.png",
+      "staged_qa_fixture": true
+    },
+    {
+      "description": "Actual village church, bell tower and labeled stylized mountain",
+      "dimensions": "(1920, 1080)",
+      "file": "03_church_resegone.png",
+      "staged_qa_fixture": true
+    },
+    {
+      "description": "Natural theft tween at the pull-out stage",
+      "dimensions": "(1920, 1080)",
+      "file": "04_theft_pull.png",
+      "staged_qa_fixture": true
+    },
+    {
+      "description": "Natural theft tween after the shove, before driver control handoff",
+      "dimensions": "(1920, 1080)",
+      "file": "05_theft_ground.png",
+      "staged_qa_fixture": true
+    },
+    {
+      "description": "Exam placeholder obstacle as seen from the actual chase camera",
+      "dimensions": "(1920, 1080)",
+      "file": "06_exam_obstacle.png",
+      "staged_qa_fixture": true
+    },
+    {
+      "description": "Staged center-lane crossing hit; actual production red particles and knockdown physics",
+      "dimensions": "(1920, 1080)",
+      "file": "07_pedestrian_impact.png",
+      "staged_qa_fixture": true
+    },
+    {
+      "description": "Staged tennis collision with actual impulse, elevated ball and rotating seam texture",
+      "dimensions": "(1920, 1080)",
+      "file": "08_tennis_flight.png",
+      "staged_qa_fixture": true
+    },
+    {
+      "description": "Staged volleyball collision with actual impulse and visible panel markings",
+      "dimensions": "(1920, 1080)",
+      "file": "09_volleyball_flight.png",
+      "staged_qa_fixture": true
+    },
+    {
+      "description": "Villa transition before Piazza Leonardo",
+      "dimensions": "(1920, 1080)",
+      "file": "10_villa.png",
+      "staged_qa_fixture": false
+    }
+  ],
+  "render_target": "(1920.0, 1080.0)",
+  "renderer": "forward_plus",
+  "scaling_3d_scale": 1.0,
+  "scope": "Focused revision tests; impact screenshots use deterministic staged QA placements and production physics, not a normal unmodified playthrough.",
+  "timings": [
+    {
+      "transition": "wimbledon",
+      "unpaused_simulation_seconds": 10.1710826666668,
+      "wait_frames": 583
+    },
+    {
+      "transition": "villa",
+      "unpaused_simulation_seconds": 10.0950619999995,
+      "wait_frames": 574
+    }
+  ]
+}

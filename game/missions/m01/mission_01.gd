@@ -12,6 +12,7 @@ var drive_distance: float = 0.0
 var drive_seconds: float = 50.0
 var minimum_distance: float = 800.0
 var on_road: bool = false
+var road_events: Node3D
 var _content: Dictionary = {}
 var _parents: Node3D
 var _parent_models: Array[Node3D] = []
@@ -80,12 +81,12 @@ func _build_parents() -> void:
 	add_child(_parents)
 	_parents.position = _marker_position("Parents", Vector3(0, 0, 3))
 	for side: float in [-1.0, 1.0]:
-		var person: Node3D = CharacterArt.create_person("parent", Color("718888") if side < 0 else Color("d5a469"))
+		var person: Node3D = CharacterArt.create_person("father" if side < 0 else "mother", Color("718888") if side < 0 else Color("d5a469"))
 		person.position.x = side * 0.85
 		person.rotation.y = PI
 		_parents.add_child(person)
 		_parent_models.append(person)
-	_label(_parents, "GENITORI\nSegnaposto", Vector3(0, 2.5, 0), Color("f7e5be"))
+		_label(person, "Padre" if side < 0 else "Madre", Vector3(0, 2.25, 0), Color("f7e5be"))
 	_parents_interaction = Interactable.new()
 	_parents_interaction.name = "GreetParents"
 	_parents_interaction.prompt_text = "E / Invio · Saluta i genitori"
@@ -107,7 +108,7 @@ func _build_car() -> void:
 	car.add_child(_driver)
 	_car_interaction = Interactable.new()
 	_car_interaction.name = "EnterCar"
-	_car_interaction.prompt_text = "E / Invio · Prendi l'auto di scena"
+	_car_interaction.prompt_text = "E / Invio · Ruba l'auto"
 	_car_interaction.interaction_range = 3.0
 	_car_interaction.interaction_enabled = false
 	_car_interaction.position = Vector3(-1.3, 0, 0.1)
@@ -152,9 +153,7 @@ func _process(delta: float) -> void:
 	if is_instance_valid(_parents) and _parents.visible:
 		for index: int in range(_parent_models.size()):
 			var model: Node3D = _parent_models[index]
-			var arm: Node3D = model.get_node_or_null("RightArm") as Node3D
-			if arm != null:
-				arm.rotation.z = -2.2 + sin(_wave_time * 5.0 + index) * 0.25
+			CharacterArt.set_wave_pose(model, _wave_time, float(index))
 	if is_instance_valid(_objective_marker):
 		_objective_marker.rotation.y += delta * 1.5
 		_objective_marker.position = _objective_position()
@@ -194,13 +193,13 @@ func _start_car_encounter() -> void:
 	UI.set_subtitle("", "")
 	player.set_control_enabled(true)
 	UI.block_gameplay_input()
-	MissionManager.set_objective(&"get_car", "Raggiungi l'auto in arrivo. E / Invio per salire.")
+	MissionManager.set_objective(&"get_car", "Procurati un'auto: raggiungila e premi E / Invio per rubarla.")
 	_car_approach = create_tween()
 	_car_approach.tween_property(car, "global_position", _car_stop + Vector3.UP * 0.08, 3.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	_car_approach.finished.connect(func() -> void:
 		if state == State.APPROACH_CAR:
 			_car_interaction.interaction_enabled = true
-			UI.show_banner("UN PASSAGGIO PER MILANO", "Auto di scena · il conducente esce illeso", 2.8)
+			UI.show_banner("SERVE UN'AUTO!", "Raggiungi la portiera del conducente", 2.8)
 	)
 
 
@@ -213,17 +212,49 @@ func _begin_entering(_actor: Node3D) -> void:
 	car.set_driver_door_open(true)
 	_driver.reparent(self, true)
 	_driver.scale = Vector3.ONE
-	_driver.global_position = car.global_position + Vector3(-1.7, 0, 0)
-	_driver.global_position.y = 0.0
-	_label(_driver, "CONDUCENTE FITTIZIO", Vector3(0, 2.2, 0), Color("e9d8b2"))
-	UI.set_subtitle("Conducente · personaggio fittizio", str(_content.get("driver", "Io proseguo a piedi! [Dialogo provvisorio]")))
-	_shot_camera.global_position = car.global_position + Vector3(-6, 3.6, 6)
-	_shot_camera.look_at(car.global_position + Vector3.UP)
+	_driver.global_position = car.global_position + Vector3(-0.9, 0.28, 0.1)
+	_driver.rotation = Vector3(0, PI / 2.0, 0)
+	player.teleport_to(car.global_position + Vector3(-1.65, 0, 0.35))
+	var visual: Node3D = player.get_node("GraduateVisual") as Node3D
+	visual.rotation.y = -PI / 2.0
+	_set_grab_pose(true)
+	UI.show_banner("FURTO D'AUTO", "", 2.2)
+	UI.set_subtitle("Conducente · personaggio fittizio", str(_content.get("driver", "Ehi! Quella è la mia macchina!")))
+	_shot_camera.global_position = car.global_position + Vector3(-7.2, 3.8, 6.6)
+	_shot_camera.look_at(car.global_position + Vector3(-1.5, 1.0, 0.4))
 	_shot_camera.make_current()
-	_entry_tween = create_tween().set_parallel(true)
-	_entry_tween.tween_property(_driver, "global_position", car.global_position + Vector3(-5.2, 0, 3), 2.4)
-	_entry_tween.tween_property(player, "global_position", car.global_position + Vector3(-0.9, 0, 0.2), 2.0)
-	CinematicDirector.play(&"m01_enter", 3.2)
+	# Reach -> pull the driver through the open door -> shove/fall -> enter.
+	# One tween is killed on skip; finalization applies exactly the same poses.
+	_entry_tween = create_tween()
+	_entry_tween.tween_interval(0.45)
+	_entry_tween.tween_property(_driver, "global_position", car.global_position + Vector3(-2.15, 0.03, 0.3), 0.9)
+	_entry_tween.parallel().tween_property(player, "global_position", car.global_position + Vector3(-2.9, 0.03, 0.4), 0.9)
+	# Step around the extracted driver before pushing outwards, avoiding a
+	# through-the-body crossover between the two procedural figures.
+	_entry_tween.tween_property(player, "global_position", car.global_position + Vector3(-1.5, 0.03, 1.1), 0.45)
+	_entry_tween.parallel().tween_property(visual, "rotation:y", PI / 2.0, 0.3)
+	_entry_tween.tween_property(_driver, "global_position", car.global_position + Vector3(-3.9, 0.36, 1.1), 0.65).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_entry_tween.parallel().tween_property(_driver, "rotation:z", PI / 2.0, 0.65)
+	_entry_tween.parallel().tween_property(player, "global_position", car.global_position + Vector3(-2.25, 0.03, 1.1), 0.45)
+	_entry_tween.tween_callback(func() -> void: _set_grab_pose(false))
+	_entry_tween.tween_interval(0.8)
+	_entry_tween.tween_property(player, "global_position", car.global_position + Vector3(-0.95, 0.03, 0.2), 1.4)
+	_entry_tween.parallel().tween_property(visual, "rotation:y", -PI / 2.0, 0.3)
+	CinematicDirector.play(&"m01_enter", 5.4)
+
+
+func _set_grab_pose(enabled: bool) -> void:
+	var visual: Node3D = player.get_node("GraduateVisual") as Node3D
+	for joint_name: String in ["LeftArm", "RightArm"]:
+		var arm: Node3D = visual.get_node_or_null(joint_name) as Node3D
+		if arm != null:
+			arm.rotation.x = PI * 0.48 if enabled else 0.0
+
+
+func _apply_driver_ground_pose() -> void:
+	_driver.global_position = car.global_position + Vector3(-3.9, 0.36, 1.1)
+	_driver.rotation = Vector3(0, PI / 2.0, PI / 2.0)
+	_driver.set_meta("pulled_and_shoved", true)
 
 
 func _start_driving() -> void:
@@ -231,7 +262,8 @@ func _start_driving() -> void:
 		return
 	if _entry_tween != null and _entry_tween.is_running():
 		_entry_tween.kill()
-	_driver.global_position = car.global_position + Vector3(-5.2, 0, 3)
+	_apply_driver_ground_pose()
+	_set_grab_pose(false)
 	player.hide()
 	player.set_control_enabled(false)
 	car.set_driver_door_open(false)
@@ -273,6 +305,10 @@ func _enter_road() -> void:
 	world.queue_free()
 	world = load("res://world/road/road.tscn").instantiate() as Node3D
 	add_child(world)
+	road_events = load("res://missions/m01/road_events.gd").new() as Node3D
+	world.add_child(road_events)
+	road_events.call("configure", car)
+	road_events.connect("event_occurred", _on_road_event)
 	_parents.hide()
 	_driver.hide()
 	car.reset_to(Vector3(0, 0, 10))
@@ -283,8 +319,13 @@ func _enter_road() -> void:
 		car.maximum_speed = minf(car.maximum_speed, 1100.0 / (drive_seconds + 1.0))
 	car.set_control_enabled(true)
 	_last_progress = 0.0
-	UI.show_banner("VERSO MILANO", "Raccordo immaginario · nessuna distanza reale", 3.0)
-	MissionManager.set_objective(&"drive", "Guida verso Milano. Avanza lungo il percorso; R recupera l'auto.")
+	UI.show_banner("VERSO MILANO", "Schiva gli esami · attenzione agli attraversamenti!", 3.0)
+	MissionManager.set_objective(&"drive", "Guida verso Milano: evita gli esami sulla strada. R recupera l'auto.")
+
+
+func _on_road_event(text: String) -> void:
+	if state == State.DRIVING:
+		UI.show_banner(text, "", 1.8)
 
 
 func recover_vehicle() -> void:
@@ -297,7 +338,8 @@ func recover_vehicle() -> void:
 	elif state == State.DRIVING:
 		if on_road:
 			var resume_z: float = clampf(10.0 - _last_progress, -1160.0, 10.0)
-			car.reset_to(Vector3(0, 0, resume_z))
+			var safe: Vector3 = road_events.call("safe_recovery_position", resume_z) if is_instance_valid(road_events) else Vector3(0, 0, resume_z)
+			car.reset_to(safe)
 		else:
 			car.reset_to(Vector3(12, 0, clampf(car.global_position.z, -65.0, 2.0)))
 		car.set_control_enabled(true)
@@ -317,7 +359,7 @@ func _begin_arrival() -> void:
 	car.set_control_enabled(false)
 	UI.set_prompt("")
 	UI.set_drive_status(0, 0, 0)
-	UI.set_subtitle("", "Milano, prossima fermata: Piazza Leonardo. [Transizione provvisoria]")
+	UI.set_subtitle("", "Milano, prossima fermata: Piazza Leonardo.")
 	_shot_camera.global_position = car.global_position + Vector3(-7, 4.5, -6)
 	_shot_camera.look_at(car.global_position + Vector3.UP)
 	_shot_camera.make_current()
@@ -355,4 +397,4 @@ func _transition_to_piazza() -> void:
 	if state != State.COMPLETE or _transition_started:
 		return
 	_transition_started = true
-	SceneRouter.go_to(&"piazza")
+	SceneRouter.go_to_with_splash(&"piazza", &"villa")

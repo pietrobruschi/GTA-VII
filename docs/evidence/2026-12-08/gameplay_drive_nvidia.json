@@ -1,0 +1,12 @@
+{
+  "average_fps": 60.0190589553663,
+  "frames": 2790,
+  "gpu": "NVIDIA GeForce GTX 1650 with Max-Q Design",
+  "p95_ms": 18.504,
+  "p99_ms": 20.914,
+  "render_target": "(1920.0, 1080.0)",
+  "renderer": "forward_plus",
+  "scaling_3d_scale": 1.0,
+  "scope": "Actual forward-driving section of the normal 50-second M01 keyboard playthrough; presented-frame wall time, vsync enabled.",
+  "seconds": 46.485234
+}

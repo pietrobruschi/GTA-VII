@@ -1,0 +1,81 @@
+{
+  "assertions": 134,
+  "display": "X11",
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "failures": 0,
+  "render_measurements": [
+    {
+      "frames": 120,
+      "presented_fps": 59.9794870154407,
+      "scene": "01_menu",
+      "seconds": 2.000684,
+      "viewport": "(1920.0, 1080.0)"
+    },
+    {
+      "frames": 120,
+      "presented_fps": 59.9912712700302,
+      "scene": "02_instructions",
+      "seconds": 2.000291,
+      "viewport": "(1920.0, 1080.0)"
+    },
+    {
+      "frames": 120,
+      "presented_fps": 60.0090613682666,
+      "scene": "03_settings",
+      "seconds": 1.999698,
+      "viewport": "(1920.0, 1080.0)"
+    },
+    {
+      "frames": 120,
+      "presented_fps": 59.9982600504585,
+      "scene": "00_wimbledon",
+      "seconds": 2.000058,
+      "viewport": "(1920.0, 1080.0)"
+    },
+    {
+      "frames": 120,
+      "presented_fps": 60.1539942252166,
+      "scene": "04_village",
+      "seconds": 1.99488,
+      "viewport": "(1920.0, 1080.0)"
+    },
+    {
+      "frames": 120,
+      "presented_fps": 59.9968501653663,
+      "scene": "07_pause",
+      "seconds": 2.000105,
+      "viewport": "(1920.0, 1080.0)"
+    },
+    {
+      "frames": 120,
+      "presented_fps": 60.021367606868,
+      "scene": "08_road",
+      "seconds": 1.999288,
+      "viewport": "(1920.0, 1080.0)"
+    },
+    {
+      "frames": 120,
+      "presented_fps": 59.9700749326086,
+      "scene": "09b_villa",
+      "seconds": 2.000998,
+      "viewport": "(1920.0, 1080.0)"
+    },
+    {
+      "frames": 120,
+      "presented_fps": 59.99964000216,
+      "scene": "10_piazza",
+      "seconds": 2.000012,
+      "viewport": "(1920.0, 1080.0)"
+    }
+  ]
+}

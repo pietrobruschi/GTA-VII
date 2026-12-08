@@ -1,0 +1,73 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+REVISION QA ENGINE: 4.7.2-stable (official); GPU=; renderer=forward_plus; captures=false
+PASS: Curly hair available for graduate
+PASS: Graduate original cat hoodie survives revision
+PASS: Wave sleeve stays outside torso over its complete cycle: graduate
+PASS: Curly hair available for father
+PASS: Father retains a visible racket shirt graphic
+PASS: Wave sleeve stays outside torso over its complete cycle: father
+PASS: Curly hair available for mother
+PASS: Mother blanket wraps front, back and sides
+PASS: Mother has longer shoulder-length curls
+PASS: Wave sleeve stays outside torso over its complete cycle: mother
+PASS: Curly hair available for parent
+PASS: Wave sleeve stays outside torso over its complete cycle: parent
+PASS: Curly hair available for driver
+PASS: Wave sleeve stays outside torso over its complete cycle: driver
+PASS: Curly hair available for pedestrian
+PASS: Wave sleeve stays outside torso over its complete cycle: pedestrian
+WAVE GEOMETRY EVIDENCE: minimum sleeve/torso separation 0.02130m
+PASS: New game displays Wimbledon before the first world
+PASS: Village is not loaded beneath the initial splash
+PASS: Splash blocks gameplay input
+PASS: First transition uses Wimbledon artwork
+PASS: Pause freezes splash countdown
+PASS: Wimbledon ends naturally and removes its overlay
+PASS: Wimbledon default lasts ten unpaused simulation seconds
+PASS: Natural intro loads playable Mission 1
+PASS: Village contains a church in the former shop footprint
+PASS: Village has no fountain geometry
+PASS: Jagged background mountain has its requested name
+PASS: Parents carry separate Padre/Madre labels
+PASS: Fixture reaches real car interaction and theft cinematic
+PASS: Theft visibly pulls the driver out before entering
+PASS: Theft temporarily owns both controls
+PASS: Shove lays the driver on the ground during the cinematic
+PASS: Natural theft finish hands over to driving exactly once
+PASS: Natural finish keeps the driver knockdown outcome
+PASS: Fixture reaches real car interaction and theft cinematic
+PASS: Skipping theft still grants vehicle control
+PASS: Skip applies the same knocked-down driver pose as natural completion
+PASS: Repeated skip cannot duplicate or move the driver outcome
+PASS: Pinned exam, pedestrian and sports-ball encounters instantiate
+PASS: Repeated road configuration is idempotent
+PASS: Swept impact catches tunneling through the car footprint
+PASS: Swept impact rejects a clean bypass
+PASS: Recovery avoids collider Obstacle_exam_01
+PASS: Recovery avoids collider Obstacle_exam_02
+PASS: Recovery avoids collider Obstacle_exam_03
+PASS: Recovery avoids collider Obstacle_exam_04
+PASS: Exam obstacle physically blocks a straight car exactly once
+PASS: Exam obstacle has a drivable bypass
+PASS: Crossing pedestrian hit is detected by actual moving car
+PASS: Impact creates its bounded red particle burst
+PASS: Pedestrian cannot receive duplicate impacts
+PASS: Blood particle burst expires and frees its visual
+PASS: Tennis ball releases into real rigid-body flight
+PASS: Tennis impact launches the ball above the road
+PASS: Pause freezes rigid-body ball flight
+PASS: Volleyball has an independent physical impulse and hit state
+PASS: Volleyball flies visibly above the road
+PASS: Road deletion frees encounter actors and effects
+PASS: Villa artwork appears before loading Piazza
+PASS: Second transition uses the supplied villa artwork
+PASS: Villa default lasts ten unpaused simulation seconds
+PASS: Natural villa transition opens the walkable Piazza
+PASS: A short Space press cannot accidentally skip the splash
+PASS: Holding Space skips once and opens the destination
+PASS: Skip input never propagates into the first gameplay interaction
+PASS: Returning to menu cancels paused transition and releases input
+PASS: Canceled transition cannot load a stale destination later
+PASS: Cancel on splash completion invalidates the already queued scene load
+REVISION QA RESULT: 68 assertions, 0 failures, 4.45s wall time

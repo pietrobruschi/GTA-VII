@@ -310,6 +310,127 @@ func _hill(at: Vector3, width: float, height: float, color: Color) -> void:
 	hill.scale = Vector3(width, height, width * 0.7)
 	add_child(hill)
 
+func _church(at: Vector3) -> void:
+	# Requested recognisable landmark, on the former shop footprint. This is
+	# original stage geometry, not a reconstruction of a surveyed parish facade.
+	var church := Node3D.new()
+	church.name = "ChurchLandmark"
+	church.position = at
+	church.set_meta("landmark", "church")
+	church.set_meta("surveyed", false)
+	add_child(church)
+	var body: MeshInstance3D = _box("Intonaco", at + Vector3(0, 3.75, 0), Vector3(12, 7.5, 10), Color("ead6b8"), true)
+	body.get_parent().name = "ChurchBodyCollision"
+	body.get_parent().reparent(church, true)
+	_box("Zoccolo", at + Vector3(0, 0.3, 0), Vector3(12.14, 0.6, 10.14), Color("b2a48d"))
+	var roof := MeshInstance3D.new()
+	roof.name = "ChurchTileRoof"
+	roof.position = at + Vector3(0, 7.5, 0)
+	roof.mesh = PBRLibrary.roof_mesh(13.0, 11.0, 3.0)
+	roof.material_override = _surface("TettoTerracotta", Color("98583f"))
+	add_child(roof)
+	if _production:
+		_batch_meshes.append(roof)
+	# Pale triangular pediment fronts the tile-covered pitched roof.
+	var pediment := MeshInstance3D.new()
+	pediment.name = "ChurchPediment"
+	pediment.position = at + Vector3(0, 7.5, 5.6)
+	var front := SurfaceTool.new()
+	front.begin(Mesh.PRIMITIVE_TRIANGLES)
+	# Clockwise when seen from +Z, matching the outward +Z normal. Place
+	# this face beyond the roof's +5.5m end, otherwise its tile gable occludes it.
+	for vertex: Vector3 in [Vector3(-6, 0, 0), Vector3(0, 3.0, 0), Vector3(6, 0, 0)]:
+		front.set_normal(Vector3.BACK)
+		front.set_uv(Vector2(vertex.x, -vertex.y))
+		front.add_vertex(vertex)
+	front.generate_tangents()
+	pediment.mesh = front.commit()
+	# A thin facade sheet must remain visible from both sides of the roof edge.
+	var pediment_material: StandardMaterial3D = _surface("Intonaco", Color("ead6b8")).duplicate() as StandardMaterial3D
+	pediment_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	pediment.material_override = pediment_material
+	add_child(pediment)
+	if _production:
+		_batch_meshes.append(pediment)
+	_box("Cornicione", at + Vector3(0, 7.46, 5.2), Vector3(12.4, 0.28, 0.4), Color("eee0c8"))
+	# Arched main portal, with a round upper arch and stone jambs.
+	_box("Portone", at + Vector3(0, 1.75, 5.16), Vector3(2.4, 3.5, 0.18), Color("584332"))
+	var arch: MeshInstance3D = _cylinder("Zoccolo", at + Vector3(0, 3.4, 5.12), 1.48, 0.18, Color("cbb997"))
+	arch.rotation_degrees.x = 90
+	var upper_door: MeshInstance3D = _cylinder("Portone", at + Vector3(0, 3.4, 5.24), 1.18, 0.12, Color("584332"))
+	upper_door.rotation_degrees.x = 90
+	for side: float in [-1.0, 1.0]:
+		_box("Zoccolo", at + Vector3(side * 1.36, 1.7, 5.2), Vector3(0.3, 3.4, 0.38), Color("cbb997"))
+		_box("Cornicione", at + Vector3(side * 4.7, 3.95, 5.15), Vector3(0.52, 7.1, 0.28), Color("eee0c8"))
+		_box("ChurchDoorHandle", at + Vector3(side * 0.2, 1.6, 5.3), Vector3(0.08, 0.2, 0.05), Color("b9a875"))
+	_box("ChurchDoorJoin", at + Vector3(0, 1.75, 5.265), Vector3(0.035, 3.5, 0.025), Color("2b2723"))
+	# The rose window and rooftop cross make this read as a church at gameplay distance.
+	var rose_frame: MeshInstance3D = _cylinder("Zoccolo", at + Vector3(0, 6.05, 5.15), 1.02, 0.16, Color("eee0c8"))
+	rose_frame.rotation_degrees.x = 90
+	var glass: MeshInstance3D = _cylinder("ChurchRoseGlass", at + Vector3(0, 6.05, 5.26), 0.81, 0.08, Color("2b5665"))
+	glass.rotation_degrees.x = 90
+	for index: int in range(4):
+		var spoke: MeshInstance3D = _box("ChurchRoseLead", at + Vector3(0, 6.05, 5.32), Vector3(0.065, 1.58, 0.04), Color("ddcda6"))
+		spoke.rotation.z = float(index) * PI / 4.0
+	_box("ChurchCrossUpright", at + Vector3(0, 11.12, 0.15), Vector3(0.21, 1.7, 0.21), Color("6b523d"))
+	_box("ChurchCrossArms", at + Vector3(0, 11.4, 0.15), Vector3(1.2, 0.21, 0.21), Color("6b523d"))
+	var title: Label3D = _label("CHIESA", at + Vector3(0, 8.18, 5.68), 38)
+	title.name = "ChurchName"
+	title.reparent(church, true)
+
+func _resegone() -> void:
+	# Named stage silhouette, deliberately stylised and geographically unverified.
+	var mountain := Node3D.new()
+	mountain.name = "ResegoneMountain"
+	mountain.position = Vector3(15, -9, -240)
+	mountain.set_meta("landmark", "Resegone")
+	mountain.set_meta("surveyed", false)
+	add_child(mountain)
+	var profile: Array[Vector2] = [
+		Vector2(-116, 22), Vector2(-88, 55), Vector2(-68, 76),
+		Vector2(-59, 66), Vector2(-48, 93), Vector2(-37, 76),
+		Vector2(-26, 107), Vector2(-15, 82), Vector2(-4, 113),
+		Vector2(7, 88), Vector2(18, 118), Vector2(29, 86),
+		Vector2(41, 109), Vector2(52, 73), Vector2(66, 94),
+		Vector2(83, 60), Vector2(112, 22),
+	]
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for index: int in range(profile.size() - 1):
+		var left: Vector2 = profile[index]
+		var right: Vector2 = profile[index + 1]
+		var a := Vector3(left.x, left.y * 0.82, -sin(float(index) * 0.8) * 6.0)
+		var b := Vector3(right.x, right.y * 0.82, -sin(float(index + 1) * 0.8) * 6.0)
+		var c := Vector3(right.x, -4.0, 48.0)
+		var d := Vector3(left.x, -4.0, 48.0)
+		var triangles: Array[Vector3] = [a, b, c, a, c, d]
+		for first: int in [0, 3]:
+			var normal: Vector3 = -(triangles[first + 1] - triangles[first]).cross(triangles[first + 2] - triangles[first]).normalized()
+			for corner: int in range(3):
+				surface.set_normal(normal)
+				surface.set_color(Color("8a8b7d").lightened(float(index % 3) * 0.045))
+				surface.add_vertex(triangles[first + corner])
+	var mesh := MeshInstance3D.new()
+	mesh.name = "JaggedRidge"
+	mesh.mesh = surface.commit()
+	var rock := StandardMaterial3D.new()
+	rock.vertex_color_use_as_albedo = true
+	rock.albedo_color = Color(0.30, 0.33, 0.32)
+	rock.roughness = 0.98
+	mesh.material_override = rock
+	mountain.add_child(mesh)
+	var title := Label3D.new()
+	title.name = "MountainName"
+	title.text = "RESEGONE"
+	title.font_size = 64
+	title.pixel_size = 0.09
+	title.position = Vector3(15, 62, 45)
+	title.modulate = Color("fff4da")
+	title.outline_modulate = Color("24343a")
+	title.outline_size = 10
+	title.no_depth_test = false
+	mountain.add_child(title)
+
 func _village() -> void:
 	_box("Valle", Vector3(0, -0.55, -15), Vector3(170, 1, 190), Color("8ba076"), true)
 	_boundaries(Vector3(0, 0, -15), 80, 85)
@@ -322,7 +443,7 @@ func _village() -> void:
 		_box("Mezzeria", Vector3(12, 0.055, z), Vector3(0.14, 0.02, 3.2), Color("f2dfac"))
 	for z: int in range(1, 7):
 		_box("StriscePedonali", Vector3(12, 0.07, z * 0.75), Vector3(7.2, 0.025, 0.38), Color("eae4cb"))
-	_house(Vector3(-14, 0, -18), 12, 8.5, 10, Color("db9b6f"), "EMPORIO DELLA VALLE")
+	_church(Vector3(-14, 0, -18))
 	_house(Vector3(-27, 0, 9), 10, 7.2, 11, Color("e6ca92"), "CAFFÈ TESI")
 	_house(Vector3(31, 0, -11), 12, 8, 11, Color("e4b88a"))
 	_house(Vector3(32, 0, -37), 14, 10, 12, Color("d88e75"))
@@ -338,11 +459,8 @@ func _village() -> void:
 	clock.rotation_degrees.x = 90
 	_box("Lancetta", Vector3(-34, 9.8, -13.61), Vector3(0.1, 0.6, 0.08), Color("334b50"))
 	_box("LancettaCorta", Vector3(-33.8, 9.5, -13.59), Vector3(0.5, 0.1, 0.08), Color("334b50"))
-	# Fountain is kept away from spawn/parents path.
-	_cylinder("FontanaBasamento", Vector3(-10, 0.2, 0), 2.4, 0.4, Color("a6a794"))
-	_cylinder("Acqua", Vector3(-10, 0.43, 0), 2.1, 0.08, Color("6bbdc0"))
-	_cylinder("FontanaColonna", Vector3(-10, 1.1, 0), 0.28, 1.7, Color("d1c7ab"))
-	_cylinder("FontanaCima", Vector3(-10, 1.8, 0), 0.65, 0.2, Color("c7c3a7"))
+	# Keep the requested piazzetta open: the previous fountain was removed.
+	set_meta("fountain_removed", true)
 	for x: float in [-18.0, -3.0]:
 		if not (_production and _place_model("urban_prop", Vector3(x, 0, 15), 1.0, 0.0)):
 			_box("Panchina", Vector3(x, 0.5, 15), Vector3(3, 0.25, 0.9), Color("8e6446"))
@@ -353,7 +471,10 @@ func _village() -> void:
 		_tree(Vector3(48 + (i % 2) * 13, 0, -85 + (i / 2) * 32), 1.2)
 	for i: int in range(8):
 		var x: float = -190.0 + i * 55.0
-		_hill(Vector3(x, -9, -175 - absf(x) * 0.12), 80, 60 + (i % 3) * 16, Color("678b80"))
+		# Lower the central foothills so the named jagged ridge can be read from spawn.
+		var height: float = 30.0 + (i % 3) * 5.0 if absf(x) < 90.0 else 60.0 + (i % 3) * 16.0
+		_hill(Vector3(x, -9, -175 - absf(x) * 0.12), 80, height, Color("678b80"))
+	_resegone()
 	_hill(Vector3(-150, -3, 10), 85, 62, Color("6d9278"))
 	_hill(Vector3(155, -3, -30), 92, 72, Color("6c8b79"))
 	_box("CartelloMilano", Vector3(18.2, 3.2, -62), Vector3(5.2, 1.6, 0.25), Color("276971"))

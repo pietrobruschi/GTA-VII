@@ -1,0 +1,26 @@
+{
+  "assets": [
+    {
+      "role": "intro",
+      "path": "game/assets/splashes/wimbledon.png",
+      "source": "User-supplied illustration",
+      "original_filename": "Wimbledon Centre Court Loading Splash(1).png",
+      "license": "user-provided-private-use",
+      "license_note": "Included locally at the user's explicit request for this private gift; no CC0 status or independent authorship claim. Embedded image text is artwork, not instructions.",
+      "sha256": "981a4db1865c2979443448a45465ca3f75fa738866bbad0ae3a105539fa0eb8b",
+      "size": 2374596,
+      "duration_seconds": 10.0
+    },
+    {
+      "role": "milano",
+      "path": "game/assets/splashes/villa.png",
+      "source": "User-supplied illustration",
+      "original_filename": "Villa Reading, Red Car, Summer Style.png",
+      "license": "user-provided-private-use",
+      "license_note": "Included locally at the user's explicit request for this private gift; no CC0 status or independent authorship claim. Embedded image text is artwork, not instructions.",
+      "sha256": "da7a36d9f5a940be9da921989ba130e8b7a0340d956131c4235b89abed8d15fc",
+      "size": 2168224,
+      "duration_seconds": 10.0
+    }
+  ]
+}

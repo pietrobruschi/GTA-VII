@@ -30,3 +30,7 @@ All rows are CC0-1.0; exact policy URLs/evidence hashes and per-file integrity a
 | outdoor | [Kloofendal 48d Partly Cloudy (Pure Sky)](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) · polyhaven | Greg Zaal, Jarod Guest | 2048px |
 
 Derived GLBs retain CC0 provenance. Blender baking, scaling, geometry simplification, embedded-texture dimensions, counts and hashes are in `assets_source/model_processing.json`. Texture import/compression settings and a 512px background derivative are recorded in `assets_source/material_generation.json` and `model_runtime_dependencies.json`. Raw downloads/HTTP cache are ignored. Current library credits do not imply endorsement.
+
+## User-supplied splash illustrations — 8 December 2026
+
+`game/assets/splashes/wimbledon.png` and `villa.png` are the two illustrations supplied explicitly for this private game. They are used whole, in the requested order; their embedded text is visual artwork, not instructions. They are separate from the CC0 provider pipeline and are not represented as CC0 or original project art. Source filenames, byte sizes and SHA-256 are in `assets_source/splash_manifest.json`. No personal reference photographs were transmitted to external services.

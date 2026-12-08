@@ -1,0 +1,23 @@
+{
+  "description": "Nomi degli esami provvisori: sostituire solo con quelli forniti dall'utente.",
+  "obstacles": [
+    {"id": "exam_01", "label": "ESAME 01", "x": -2.0, "z": -180.0, "width": 6.0},
+    {"id": "exam_02", "label": "ESAME 02", "x": 2.0, "z": -400.0, "width": 6.0},
+    {"id": "exam_03", "label": "ESAME 03", "x": -2.0, "z": -630.0, "width": 6.0},
+    {"id": "exam_04", "label": "ESAME 04", "x": 2.0, "z": -850.0, "width": 6.0}
+  ],
+  "pedestrians": [
+    {"z": -275.0, "side": -1.0, "speed": 2.15},
+    {"z": -510.0, "side": 1.0, "speed": 2.0},
+    {"z": -740.0, "side": -1.0, "speed": 2.25},
+    {"z": -940.0, "side": 1.0, "speed": 2.1}
+  ],
+  "balls": [
+    {"kind": "tennis", "z": -145.0, "side": 1.0},
+    {"kind": "volleyball", "z": -325.0, "side": -1.0},
+    {"kind": "tennis", "z": -465.0, "side": -1.0},
+    {"kind": "volleyball", "z": -580.0, "side": 1.0},
+    {"kind": "tennis", "z": -695.0, "side": 1.0},
+    {"kind": "volleyball", "z": -905.0, "side": -1.0}
+  ]
+}

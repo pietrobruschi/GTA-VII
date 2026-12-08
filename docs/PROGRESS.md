@@ -1,5 +1,25 @@
 # Implementation evidence
 
+## Mission 1 user corrections — accepted 8 December 2026
+
+Implemented the current user's requested revision on codex/graphics-overhaul. The three independent character/village/road agents and focused QA agent handed over their exclusive files; A0 reviewed, integrated and performed all target-GPU runs serially. The user's pre-existing editor changes in game/project.godot were preserved byte-for-byte (SHA256 832fe994f6097fefaf57a743bcea28bde5fc274baec0499aa2e96e519858be62) and remain outside the implementation commit.
+
+Delivered: corrected outward parent wave (minimum measured sleeve/torso separation 2.13cm); racket shirt for Padre; longer curls and wrapped blanket for Madre; curls on all procedural roles; separate Padre/Madre labels. Removed the fountain and replaced the shop with a recognizable church beside the bell tower; added a jagged, explicitly stylized Resegone with its name. The theft now visibly pulls the driver through the open door, moves around him, shoves him down, then enters; natural finish/skip preserve the same final pose and controls.
+
+The compressed road now has four alternating solid exam obstacles with safe bypass lanes, four crossing pedestrians with once-only swept impacts/knockdowns and short red particle bursts, and six rolling tennis/volleyball balls that launch under real rigid-body impulses when hit. R recovers into a clear lane without advancing progress. Exam names remain ESAME 01–04 in game/data/content/m01_road_events.json, as explicitly requested.
+
+The two supplied illustrations are local runtime assets with separate user-provided provenance/hash records, not CC0 acquisitions or instructions. Wimbledon precedes the first village scene; the villa precedes Piazza. Each defaults to ten unpaused seconds, supports the normal 0.7s hold skip, and can be paused/restarted/cancelled without stale callbacks. Focused timing measurements are saved with their actual values (~10.07s headless / ~10.2s rendered including load/frame boundaries).
+
+Actual verification of the final code: clean editor import, **122 general headless assertions**, **68 focused revision assertions**, **52 PBR assertions**, all source/GLB/illustration hashes, and whitespace checks pass. Focused native1080 GPU detail captures passed **92 assertions**, producing 12 actual images; impacts and camera placements are clearly identified as deterministic QA fixtures. The final complete keyboard playthrough passed **134 assertions / 0 failures / process exit0 / 140.67s wall time**, with a normal 50.017s progression and 1024.1m. Actual key steering avoided all four barriers. It includes menus, the two natural transitions, movement/interactions, skip/pause/recovery/restart, Continue and arrival at Piazza.
+
+GPU: NVIDIA GTX1650 Max-Q 4096MiB, driver580.196.07, Forward+, native1920×1080, medium/native3Dscale1, 2×MSAA, VSync enabled. Final continuous driving sample: **2790 presented frames / 46.485234s / 60.019 FPS**, p95 **18.504ms**, p99 **20.914ms**. This is measured gameplay, not the earlier uncapped stationary benchmark or an implied hardware ceiling. The 6 December host NVIDIA mismatch is resolved in this session. The final graphical log has no script/resource errors or shutdown diagnostics. Runners now use process-clock durations for hold-skip checks and the game's normal scene/material cleanup on exit.
+
+Evidence is committed under docs/evidence/2026-12-08. Real screenshots are artifacts/revision_m01 (details/fixtures) and artifacts/screenshots (full playthrough). The latest church pediment fix is visible in artifacts/screenshots/04_village.png; the focused landmark image precedes that final thin-facade correction. No generated mockups are substituted for game captures. Earlier intermediate graphical attempts remain in ignored logs; only final clean results are acceptance evidence.
+
+Packaging: the updated PCK exported successfully, then ran headlessly from /tmp with only the pack, matching engine and an external verification harness. All ten checks passed: both packed illustrations, village/church, theft outcome, exam JSON, pedestrian/ball construction and Piazza transition. The final source ZIP includes local assets, provenance, regeneration tools and tests, excluding caches/raw inputs/private references.
+
+Remaining content: supplied difficult-exam names; the existing broader hero-model/geographic/M02–M04 work remains separate. These requested scene corrections have no known gameplay blocker. Standalone export templates/actual Windows validation are still unavailable; the included Godot source and engine-run PCK are the runnable delivery format. No publishing or remote writes occurred.
+
 ## Production asset integration — current checkpoint, 6 December 2026
 
 Work is on `codex/graphics-overhaul`, preserving the playable `c884a50` milestone. Actual parallel agents authored acquisition, Blender and benchmark components; A0 took over external-command execution/integration when agent approvals and usage limits prevented further runs. No remote writes or publishing occurred.
