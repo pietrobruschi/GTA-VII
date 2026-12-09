@@ -1,5 +1,11 @@
 # Grand Thesis Auto — persistent agent instructions
 
+## Snow and supplied character voice revision — 9 December 2026
+
+The latest user request authorizes snowfall and restrained ground/road accumulation in the initial Valle Imagna village only, plus the three supplied local recordings. Preserve Mission1/Mission2 gameplay and the existing user project.godot changes. Raw M4A originals remain outside Git; reproducible WAV derivatives and a private-use source/hash manifest are game assets. No voice generation, external upload or licensing assumptions.
+
+Current exclusive delegation: winter_village owns game/world/weather and world_builder.gd; supplied_voice owns game/audio/voice, tools/audio and assets_source/audio/character_voice_manifest.json; road_voice_events owns road_events.gd only. A0 owns UI/mission integration, focused tests, docs, all GPU execution, artifacts and Git. Additive RoadEvents.encounter_completed(kind, actor_id) emits exam_passed/ball_hit/pedestrian_hit once per real event; exam rewards require genuine forward passage, never reset/teleport/reverse farming. UI owns one pausable voice controller, bounded explicit-event queue and idle miao7–11s during exploration/driving. Event speech has precedence over idle; menu/loading/restart clears pending speech. Mission2 correct uses yuppi, WASTED impact uses multi_miao; existing cinematic timing and skip/save behavior remain unchanged.
+
 ## Active Mission 2 milestone — 8 December 2026
 
 Read `docs/MISSION_02_BRIEF.md` in full; it is the user's current detailed implementation request. Preserve Mission 1. Implement entrance activation, classroom recognition of Gabri/Mich/Sam, randomized four-card questions, full WASTED/retry, recruitment/team presentation, a 13s first-person exam and completion/loading to the existing lab entry only. Do not implement Mission 3 quiz/story. All twelve portraits are original supplied files copied unchanged from Downloads: existing cropped PNG variants for Gabri/Mich correct portraits, the original `sam1.jpeg` for Sam, and nine PNG distractors. Explicit paths/hashes/correctness are in `game/data/content/m02_gang.json`; never expose filenames/asset IDs/correctness in the player UI. No generated/reworked portraits. Preserve the pre-existing `game/project.godot` edits outside the implementation commit.

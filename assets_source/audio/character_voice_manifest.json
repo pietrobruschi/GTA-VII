@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "processing_version": 1,
+  "generator": "tools/audio/prepare_character_voice.py",
+  "generator_sha256": "583121af10c386ed874b0492bdd35c462ec91f145ef122c7e7dbce180d81d69d",
+  "recorded_on": "2026-12-09",
+  "notice": "Authorized private-game derivatives of the user's three local recordings. No CC0 claim, downloaded source, synthesized imitation, voice cloning or third-party transmission. Original M4A files remain unchanged outside the repository.",
+  "format": "PCM16 little-endian mono WAV",
+  "sample_rate_hz": 44100,
+  "target_peak_dbfs": -3.0,
+  "fade_in_seconds": 0.005,
+  "fade_out_seconds": 0.01,
+  "processing": "Explicit silent-padding trims; local FFmpeg mono decode/resample; linear 5ms/10ms edge fades; single constant peak normalization gain; PCM16 WAV. No time/pitch changes or compression.",
+  "ffmpeg_version": "ffmpeg version 4.4.2-0ubuntu0.22.04.1 Copyright (c) 2000-2021 the FFmpeg developers",
+  "regeneration": "python3 tools/audio/prepare_character_voice.py --source-dir <local Telegram Desktop directory>",
+  "offline_verification": "python3 tools/audio/prepare_character_voice.py --verify-only",
+  "assets": [
+    {
+      "id": "miao",
+      "kind": "audio",
+      "source": "explicitly-user-supplied-local-recording",
+      "source_filename": "miao .m4a",
+      "source_sha256": "cd5de19899f4484d4a8bd689fc34cdf12de6e6568fab88adca4628dc286d7c36",
+      "source_size": 47524,
+      "source_probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "aac",
+            "sample_rate": "48000",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "1.910000",
+          "size": "47524"
+        }
+      },
+      "license": "user-provided-private-game-use",
+      "authorization": "User explicitly requested these three recordings as character/game event sounds on 9 December 2026.",
+      "path": "game/audio/voice/miao.wav",
+      "sha256": "2f6ae606cdf76ca7074135103c32f05ec78351d908ce5b032d710f886533dcc1",
+      "size": 100358,
+      "samples": 50157,
+      "duration_seconds": 1.1373469387755102,
+      "trim_start_seconds": 0.74,
+      "trim_end_seconds": null,
+      "decoded_peak_before_gain": 0.5388221740722656,
+      "applied_gain_db": 2.3710908024453685,
+      "ffmpeg_filter": "atrim=start=0.740,asetpts=PTS-STARTPTS,aformat=channel_layouts=mono",
+      "measurement": {
+        "peak": 0.7079378643147068,
+        "peak_dbfs": -3.000097173025577,
+        "rms": 0.1736275549379342,
+        "clipped_samples": 0
+      }
+    },
+    {
+      "id": "multi_miao",
+      "kind": "audio",
+      "source": "explicitly-user-supplied-local-recording",
+      "source_filename": "miamiaomiaomiao.m4a",
+      "source_sha256": "d96bb5f6e61db687b512277f824140f922a21e790e690da430b355bfae0dd76e",
+      "source_size": 83849,
+      "source_probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "aac",
+            "sample_rate": "48000",
+            "channels": 1
+          }
+        ],
+        "format": {
+          "duration": "2.944000",
+          "size": "83849"
+        }
+      },
+      "license": "user-provided-private-game-use",
+      "authorization": "User explicitly requested these three recordings as character/game event sounds on 9 December 2026.",
+      "path": "game/audio/voice/multi_miao.wav",
+      "sha256": "020880030aaa80f99368e49277c6153f1d2f0f38c4613300d2829b1f647d081f",
+      "size": 224072,
+      "samples": 112014,
+      "duration_seconds": 2.54,
+      "trim_start_seconds": 0.0,
+      "trim_end_seconds": 2.54,
+      "decoded_peak_before_gain": 0.7258718609809875,
+      "applied_gain_db": -0.2171992189448262,
+      "ffmpeg_filter": "atrim=start=0.000:end=2.540,asetpts=PTS-STARTPTS,aformat=channel_layouts=mono",
+      "measurement": {
+        "peak": 0.7079378643147068,
+        "peak_dbfs": -3.000097173025577,
+        "rms": 0.19697972070892567,
+        "clipped_samples": 0
+      }
+    },
+    {
+      "id": "yuppi",
+      "kind": "audio",
+      "source": "explicitly-user-supplied-local-recording",
+      "source_filename": "yuppi.m4a",
+      "source_sha256": "61674a540321c173ac2a1fea892d6f0175d445445644897c2f31ba95eb365aa0",
+      "source_size": 22756,
+      "source_probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "aac",
+            "sample_rate": "48000",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "0.876000",
+          "size": "22756"
+        }
+      },
+      "license": "user-provided-private-game-use",
+      "authorization": "User explicitly requested these three recordings as character/game event sounds on 9 December 2026.",
+      "path": "game/audio/voice/yuppi.wav",
+      "sha256": "5b57c5abaee0f4671356bb705b918973099d307e9450b668a30925f52e53984f",
+      "size": 75308,
+      "samples": 37632,
+      "duration_seconds": 0.8533333333333334,
+      "trim_start_seconds": 0.0,
+      "trim_end_seconds": null,
+      "decoded_peak_before_gain": 0.9989418387413025,
+      "applied_gain_db": -2.99080406183641,
+      "ffmpeg_filter": "atrim=start=0.000,asetpts=PTS-STARTPTS,aformat=channel_layouts=mono",
+      "measurement": {
+        "peak": 0.7079378643147068,
+        "peak_dbfs": -3.000097173025577,
+        "rms": 0.1726203473743998,
+        "clipped_samples": 0
+      }
+    }
+  ]
+}

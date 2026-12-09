@@ -1,0 +1,114 @@
+{
+  "recorded_on": "2026-12-09",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "tests": [
+    {
+      "procedure": "editor import",
+      "exit_code": 0
+    },
+    {
+      "procedure": "snow contract",
+      "checks": 16,
+      "failures": 0,
+      "exit_code": 0
+    },
+    {
+      "procedure": "road events / actual driving",
+      "checks": 23,
+      "failures": 0,
+      "exit_code": 0
+    },
+    {
+      "procedure": "real-clock voice playback/queue/pause",
+      "checks": 26,
+      "failures": 0,
+      "exit_code": 0
+    },
+    {
+      "procedure": "focused headless integration",
+      "assertions": 25,
+      "failures": 0,
+      "exit_code": 0
+    },
+    {
+      "procedure": "focused NVIDIA graphical integration",
+      "assertions": 34,
+      "failures": 0,
+      "exit_code": 0
+    },
+    {
+      "procedure": "M01 headless regression",
+      "assertions": 122,
+      "failures": 0,
+      "exit_code": 0
+    },
+    {
+      "procedure": "M02 headless regression",
+      "assertions": 145,
+      "failures": 0,
+      "exit_code": 0
+    },
+    {
+      "procedure": "PCK outside repository",
+      "checks": 8,
+      "failures": 0,
+      "exit_code": 0
+    }
+  ],
+  "voice_sources": [
+    {
+      "id": "miao",
+      "source_unchanged": true,
+      "derivative_sha256": "2f6ae606cdf76ca7074135103c32f05ec78351d908ce5b032d710f886533dcc1",
+      "duration_seconds": 1.1373469387755102
+    },
+    {
+      "id": "multi_miao",
+      "source_unchanged": true,
+      "derivative_sha256": "020880030aaa80f99368e49277c6153f1d2f0f38c4613300d2829b1f647d081f",
+      "duration_seconds": 2.54
+    },
+    {
+      "id": "yuppi",
+      "source_unchanged": true,
+      "derivative_sha256": "5b57c5abaee0f4671356bb705b918973099d307e9450b668a30925f52e53984f",
+      "duration_seconds": 0.8533333333333334
+    }
+  ],
+  "user_config_unchanged_sha256": "832fe994f6097fefaf57a743bcea28bde5fc274baec0499aa2e96e519858be62",
+  "gpu": "NVIDIA GeForce GTX1650 Max-Q4096MiB",
+  "driver": "580.196.07",
+  "renderer": "Forward+/Vulkan",
+  "performance": {
+    "frames": 180,
+    "p95_ms": 19.075,
+    "p99_ms": 33.141,
+    "presented_fps": 58.8710109984131,
+    "scope": "Short presented-frame wall time with normal animation and snow; PNG readback excluded; not GPU timestamps or sustained-play ceiling.",
+    "seconds": 3.057532,
+    "view": "snowy_player_spawn",
+    "vsync": 1
+  },
+  "screenshots": [
+    {
+      "path": "artifacts/winter_voice/00_without_snow.png",
+      "sha256": "1d8e433db636f01e580f0f3c7a1e7406f82c920cdeba79648178b2c82d59da04",
+      "dimensions": "1920x1080"
+    },
+    {
+      "path": "artifacts/winter_voice/01_village_snow.png",
+      "sha256": "3a719cbd9c197ebb3147b7e1d6e436ab6c8662b9f4a9849ed1228d8f091ccaf7",
+      "dimensions": "1920x1080"
+    },
+    {
+      "path": "artifacts/winter_voice/02_snowy_road.png",
+      "sha256": "5199c9b1935846b14a684c7ab28c01bd73d85d449a9e45091bad27e4aad7085c",
+      "dimensions": "1920x1080"
+    },
+    {
+      "path": "artifacts/winter_voice/03_wasted_voice.png",
+      "sha256": "b59663cf0c0085b4c0e5065d40846f44ac005ce494854708104f9ede1d5e193b",
+      "dimensions": "1920x1080"
+    }
+  ]
+}

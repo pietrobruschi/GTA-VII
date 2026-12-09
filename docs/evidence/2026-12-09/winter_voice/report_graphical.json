@@ -1,0 +1,52 @@
+{
+  "assertions": 34,
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "failures": 0,
+  "gpu": "NVIDIA GeForce GTX 1650 with Max-Q Design",
+  "graphical": true,
+  "performance": {
+    "frames": 180,
+    "p95_ms": 19.075,
+    "p99_ms": 33.141,
+    "presented_fps": 58.8710109984131,
+    "scope": "Short presented-frame wall time with normal animation and snow; PNG readback excluded; not GPU timestamps or sustained-play ceiling.",
+    "seconds": 3.057532,
+    "view": "snowy_player_spawn",
+    "vsync": 1
+  },
+  "pictures": [
+    {
+      "description": "Same real camera and paused scene, weather hidden for comparison",
+      "file": "00_without_snow.png",
+      "size": "(1920, 1080)"
+    },
+    {
+      "description": "Normal player view: falling flakes and ground accumulation",
+      "file": "01_village_snow.png",
+      "size": "(1920, 1080)"
+    },
+    {
+      "description": "Explicit QA camera: snow on the village road, plaza and sidewalks",
+      "file": "02_snowy_road.png",
+      "size": "(1920, 1080)"
+    },
+    {
+      "description": "Normal WASTED presentation now accompanied by the supplied repeated meow",
+      "file": "03_wasted_voice.png",
+      "size": "(1920, 1080)"
+    }
+  ],
+  "render_target": "(1920.0, 1080.0)",
+  "renderer": "forward_plus",
+  "scope": "Actual village/classroom/voice integration. Road event dispatches and elevated road camera are explicit QA fixtures; separate road test verifies actual driving/impact detection."
+}

@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: Packed supplied voice remap plays: miao
+PASS: Packed supplied voice remap plays: multi_miao
+PASS: Packed supplied voice remap plays: yuppi
+PASS: Packed Mission1 constructs bounded snowfall
+PASS: Packed original accumulation shaders/layers load
+PASS: Packed UI plays the requested supplied event voice
+PASS: Packed classroom keeps all twelve original portraits
+PASS: Packed scene transition clears old voice events
+WINTER PACK RESULT: 8 checks, 0 failures

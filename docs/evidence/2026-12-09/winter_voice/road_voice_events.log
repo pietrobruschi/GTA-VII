@@ -1,0 +1,26 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: All four forward bypasses emit once
+PASS: Exam IDs retain manifest names
+PASS: Repeated crossings cannot repeat earned events
+PASS: Teleport across an exam cannot earn a pass
+PASS: Next physics frame after a recovery cannot award a skipped exam
+PASS: Short recovery into the obstacle span invalidates its approach
+PASS: Reversing does not pass an exam
+PASS: Disabled car cannot pass an exam
+PASS: Long real swept travel preserves a low-FPS bypass
+PASS: Sweeping through the obstacle is not a valid lateral bypass
+PASS: Earlier collision permits a later genuine bypass
+PASS: Approach alone is not a completed pass
+PASS: Center crossing waits for the car tail to clear
+PASS: Complete rear clearance finishes a normal multi-frame bypass
+PASS: Existing pedestrian hit emits its stable typed event
+PASS: Pedestrian impact event remains once-only
+PASS: Existing ball launch emits its stable typed event
+PASS: Ball impact event remains once-only
+PASS: Actual vehicle physics passes exam_01
+PASS: Actual vehicle physics passes exam_02
+PASS: Actual vehicle physics passes exam_03
+PASS: Actual vehicle physics passes exam_04
+PASS: Actual physics/input earns exactly four exam passes
+ROAD VOICE EVENTS RESULT: 23 checks, 0 failures

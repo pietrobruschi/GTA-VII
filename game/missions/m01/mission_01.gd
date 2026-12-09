@@ -309,6 +309,7 @@ func _enter_road() -> void:
 	world.add_child(road_events)
 	road_events.call("configure", car)
 	road_events.connect("event_occurred", _on_road_event)
+	road_events.connect("encounter_completed", _on_road_encounter)
 	_parents.hide()
 	_driver.hide()
 	car.reset_to(Vector3(0, 0, 10))
@@ -326,6 +327,15 @@ func _enter_road() -> void:
 func _on_road_event(text: String) -> void:
 	if state == State.DRIVING:
 		UI.show_banner(text, "", 1.8)
+
+func _on_road_encounter(kind: StringName, _actor_id: String) -> void:
+	if state != State.DRIVING:
+		return
+	match kind:
+		&"exam_passed", &"ball_hit":
+			UI.play_character_celebration()
+		&"pedestrian_hit":
+			UI.play_character_voice(&"multi_miao")
 
 
 func recover_vehicle() -> void:

@@ -77,6 +77,7 @@ func _answer_selected(asset_id: String) -> void:
 		var question: Dictionary = session.call("current_question")
 		panel.call("show_correct", asset_id, str(question.get("display_name", "Compagno")), session.call("recruited"))
 		audio.call("play_success")
+		UI.play_character_voice(&"yuppi")
 		feedback_remaining = CORRECT_SECONDS
 	elif result == &"wrong":
 		state = State.WASTED
@@ -86,6 +87,7 @@ func _answer_selected(asset_id: String) -> void:
 func _on_failure_impact() -> void:
 	if state == State.WASTED:
 		audio.call("play_failure")
+		UI.play_character_voice(&"multi_miao")
 
 func _process(delta: float) -> void:
 	if feedback_remaining <= 0.0:

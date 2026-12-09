@@ -1,5 +1,18 @@
 # Agent task board — integration gate G0/G1
 
+## Village snow and supplied voice — 9 December 2026
+
+Actual parallel tasks on the accepted Mission2 gate3a62926. All agents returned ownership; only A0 runs GPU work and writes Git/shared integration. No agent changed project.godot.
+
+| Exclusive owner/files | Contract/dependencies | Deliverable and actual acceptance |
+| --- | --- | --- |
+| winter_village: world/weather, world_builder.gd, village_snow_test | Preserve geometry/markers/PBR; child VillageSnow; camera-following, pausable, bounded visuals | 1400 flakes in one MultiMesh, five non-colliding snow layers, building masks; village only;16 headless checks passed |
+| supplied_voice: audio/voice, tools/audio, character_voice_manifest | Supplied local M4As; AudioStreamPlayer-compatible say/celebrate/stop_all/chatter API | Three verified WAV derivatives, source/output SHA, reproducible cached preparation, one voice and32-event queue;26 real-clock playback/pause checks passed |
+| road_voice_events: road_events.gd, road_voice_events_test | Preserve existing banners/physics; additive encounter_completed(kind,actor_id) | Genuine forward exam passage and once-only ball/pedestrian events; no recovery/reverse rewards;23 checks passed including real physics through all4 exams |
+| A0: UI/missions, winter_voice tests, docs/build/Git | Reviewed APIs above; keep existing user config unchanged | Recurring/event-specific voices, M02 audio synchronization, pause/menu/route cleanup;25 headless/34 graphical checks; M01/M02 regressions122/145 passed |
+
+Final evidence and artifact verification are recorded in PROGRESS and WINTER_AND_VOICE. The proposed next batch after Mission2 below remains pending; this revision adds no M03 narrative.
+
 ## Mission 2 — implementation batch, 8–9 December 2026
 
 The full user request is preserved in MISSION_02_BRIEF.md. Existing Mission 1 is preserved; only the university destination now activates M02 at its entrance. These are actual delegated tasks with exclusive shared-checkout ownership; A0 performs integration and all GPU work. An interrupted agent run was resumed; no missing work was claimed complete.

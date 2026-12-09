@@ -59,3 +59,14 @@ Latest actual full-playthrough/build evidence is recorded in PROGRESS. The origi
 - [ ] Standalone Linux/Windows executables and actual Windows runtime validation (matching export templates absent).
 
 Latest source archive, measured frame-time distributions, scope limits and exact evidence paths are in PROGRESS and MISSION_02_IMPLEMENTATION.
+
+## Snow and supplied voice — 9 December 2026
+
+- [x] Village-only falling snow plus ground/road/sidewalk patches; no collisions or vehicle-traction changes.
+- [x] Three supplied recordings integrated locally with verified source/output hashes and reproducible WAV processing.
+- [x] Recurring miao, once-only passed-exam/ball celebrations, pedestrian repeated meow and correct/wrong portrait sounds.
+- [x] Real forward-passage checks reject recovery/reverse rewards; bounded one-voice queue preserves nearby events.
+- [x] Pause/resume, menu/loading/restart cleanup and both full headless mission regressions pass.
+- [x] 34 target-GPU assertions and four actual1080p screenshots; independent PCK launch8/8.
+
+Source/raw-asset and standalone-template limits remain documented in WINTER_AND_VOICE and PROGRESS.

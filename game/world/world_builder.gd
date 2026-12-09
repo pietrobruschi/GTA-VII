@@ -7,6 +7,7 @@ var _materials: Dictionary = {}
 var _markers: Node3D
 var _production: bool = false
 var _batch_meshes: Array[MeshInstance3D] = []
+var _snow_buildings: Array[Rect2] = []
 
 func _ready() -> void:
 	_production = world_kind in ["village", "road"] and ResourceLoader.exists("res://assets/materials/asphalt.tres")
@@ -22,6 +23,10 @@ func _ready() -> void:
 		"graduation": _graduation()
 	if _production:
 		_batch_static_visuals()
+	if world_kind == "village":
+		var snow: Node3D = preload("res://world/weather/village_snow.gd").new() as Node3D
+		snow.set("building_footprints", _snow_buildings)
+		add_child(snow)
 
 func _material(color: Color) -> StandardMaterial3D:
 	var key: String = color.to_html()
@@ -255,6 +260,8 @@ func _batch_static_visuals() -> void:
 	_batch_meshes.clear()
 
 func _house(at: Vector3, width: float, height: float, depth: float, color: Color, title: String = "") -> void:
+	if world_kind == "village":
+		_snow_buildings.append(Rect2(Vector2(at.x - width * 0.5 - 0.45, at.z - depth * 0.5 - 0.45), Vector2(width + 0.9, depth + 0.9)))
 	_box("Intonaco", at + Vector3(0, height / 2, 0), Vector3(width, height, depth), color, true)
 	_box("Zoccolo", at + Vector3(0, 0.3, 0), Vector3(width + 0.12, 0.6, depth + 0.12), Color("b2a48d"))
 	if _production:
@@ -311,6 +318,7 @@ func _hill(at: Vector3, width: float, height: float, color: Color) -> void:
 	add_child(hill)
 
 func _church(at: Vector3) -> void:
+	_snow_buildings.append(Rect2(Vector2(at.x - 6.5, at.z - 5.5), Vector2(13.0, 11.0)))
 	# Requested recognisable landmark, on the former shop footprint. This is
 	# original stage geometry, not a reconstruction of a surveyed parish facade.
 	var church := Node3D.new()
@@ -452,6 +460,7 @@ func _village() -> void:
 	_house(Vector3(-42, 0, -36), 11, 7, 10, Color("c1bc95"))
 	_house(Vector3(-47, 0, 33), 14, 8, 12, Color("d8ae89"))
 	# Clock tower silhouette, deliberately fictional and not a surveyed landmark.
+	_snow_buildings.append(Rect2(Vector2(-36.5, -18.5), Vector2(5.0, 5.0)))
 	_box("TorreDellaValle", Vector3(-34, 7.3, -16), Vector3(4.5, 14.6, 4.5), Color("c4aa80"), true)
 	_box("CampanileApertura", Vector3(-34, 12.8, -13.72), Vector3(1.8, 2.3, 0.1), Color("394b4d"))
 	_cylinder("TettoTorre", Vector3(-34, 16, -16), 3.7, 3.2, Color("8c6146"), 0.0)

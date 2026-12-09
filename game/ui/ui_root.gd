@@ -55,9 +55,7 @@ func _ready() -> void:
 	master_volume = clampf(float(_config.get_value("audio", "volume", 0.65)), 0.0, 1.0)
 	GraphicsQuality.set_preset(str(_config.get_value("graphics", "preset", "medium")))
 	_apply_volume()
-	_meow = AudioStreamPlayer.new()
-	_meow.stream = preload("res://audio/synth_audio.gd").make_meow()
-	_meow.volume_db = -8.0
+	_meow = preload("res://audio/voice/protagonist_voice.gd").new()
 	add_child(_meow)
 	_build_hud()
 
@@ -144,6 +142,7 @@ func _title() -> String:
 	return "Grand Thesis Auto"
 
 func show_main_menu() -> void:
+	stop_character_voice()
 	_mission_overlay = false
 	clear_fade()
 	hide_splash()
@@ -435,6 +434,7 @@ func _build_hud() -> void:
 	_skip_label.hide()
 
 func show_hud() -> void:
+	stop_character_voice()
 	set_cinematic_hud(false)
 	_mission_overlay = false
 	clear_fade()
@@ -458,6 +458,7 @@ func show_hud() -> void:
 	block_gameplay_input()
 
 func show_splash(id: StringName, texture: Texture2D, caption: String, duration: float) -> void:
+	stop_character_voice()
 	clear_fade()
 	hide_splash()
 	_page = "game"
@@ -597,15 +598,28 @@ func is_gameplay_input_blocked() -> bool:
 	return is_splash_visible() or _page != "game" or _pause_active or Time.get_ticks_msec() < _block_until or _wait_for_interact_release
 
 func play_meow() -> void:
+	play_character_voice(&"miao")
+
+func play_character_voice(cue: StringName) -> void:
 	if is_instance_valid(_meow):
-		_meow.play()
+		_meow.call("say", cue)
+
+func play_character_celebration() -> void:
+	if is_instance_valid(_meow):
+		_meow.call("celebrate")
+
+func stop_character_voice() -> void:
+	if is_instance_valid(_meow):
+		_meow.call("stop_all")
 
 func _exit_tree() -> void:
 	if is_instance_valid(_meow):
-		_meow.stop()
-		_meow.stream = null
+		stop_character_voice()
 
 func _process(delta: float) -> void:
+	if is_instance_valid(_meow):
+		var chatter: bool = _page == "game" and not get_tree().paused and not _mission_overlay and not is_splash_visible() and not CinematicDirector.is_playing()
+		_meow.call("set_chatter_enabled", chatter)
 	if _wait_for_interact_release and not Input.is_action_pressed("interact"):
 		_wait_for_interact_release = false
 	if not get_tree().paused and _banner_remaining > 0.0:

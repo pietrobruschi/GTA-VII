@@ -1,0 +1,29 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: AudioStreamPlayer compatibility and explicit pausable mode
+PASS: One active character voice
+PASS: Supplied miao imports and has sound duration
+PASS: Supplied miao imports as native mono44.1k audio
+PASS: Supplied multi_miao imports and has sound duration
+PASS: Supplied multi_miao imports as native mono44.1k audio
+PASS: Supplied yuppi imports and has sound duration
+PASS: Supplied yuppi imports as native mono44.1k audio
+PASS: Unknown cues are rejected without playback
+PASS: Explicit miao starts immediately
+PASS: Accepted and started event diagnostics agree
+PASS: All fourteen normal road events fit the bounded queue
+PASS: Queued explicit events do not overlap or truncate the active event
+PASS: Every accepted event is observable before real-clock playback
+PASS: Scene cancellation stops playback and clears pending events
+PASS: Scene cancellation disables incidental chatter
+PASS: Idle interval stays between seven and eleven unpaused seconds
+PASS: Enabled idle timer plays the actual supplied miao
+PASS: Explicit event preempts incidental miao immediately
+PASS: Real audio cursor stays frozen while game is paused
+PASS: Idle timer stays frozen while game is paused
+PASS: An event received during pause waits without playing
+PASS: Real mixer completes queued playback without a stale voice
+PASS: All explicit cues preserve their exact FIFO playback order
+PASS: First road celebration uses miao
+PASS: Next road celebration alternates to yuppi
+CHARACTER VOICE RESULT: 26 checks, 0 failures

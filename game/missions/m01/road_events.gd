@@ -4,6 +4,8 @@ extends Node3D
 ## Human impacts are fictional cartoon knockdowns with a short red particle burst.
 
 signal event_occurred(text: String)
+## Audio/UI consumers receive stable event kinds, never parse the Italian banner.
+signal encounter_completed(kind: StringName, actor_id: String)
 
 const CONTENT_PATH: String = "res://data/content/m01_road_events.json"
 const CAR_HALF_WIDTH: float = 0.9
@@ -15,12 +17,14 @@ var obstacles: Array[StaticBody3D] = []
 var pedestrians: Array[Node3D] = []
 var balls: Array[RigidBody3D] = []
 var obstacle_hits: int = 0
+var exam_passes: int = 0
 var pedestrian_hits: int = 0
 var ball_hits: int = 0
 
 var _car: VehicleController
 var _configured: bool = false
 var _last_car_position: Vector3
+var _travel_since_check: float = 0.0
 var _pedestrian_data: Array[Dictionary] = []
 var _ball_data: Array[Dictionary] = []
 var _blood_bursts: Array[Dictionary] = []
@@ -39,6 +43,7 @@ func configure(car: VehicleController) -> void:
 		return
 	_car = car
 	_last_car_position = car.global_position
+	_car.distance_advanced.connect(_on_car_distance_advanced)
 	_configured = true
 	var content: Dictionary = {}
 	var file: FileAccess = FileAccess.open(CONTENT_PATH, FileAccess.READ)
@@ -85,6 +90,10 @@ func _build_obstacle(entry: Dictionary) -> void:
 	obstacle.set_meta("width", width)
 	obstacle.set_meta("exam_label", str(entry.get("label", "ESAME · SEGNAPOSTO")))
 	obstacle.set_meta("hit", false)
+	obstacle.set_meta("encounter_id", str(entry.get("id", obstacle.name)))
+	obstacle.set_meta("passed", false)
+	obstacle.set_meta("pass_armed", false)
+	obstacle.set_meta("bypass_clear", false)
 	add_child(obstacle)
 	obstacles.append(obstacle)
 	var shape := BoxShape3D.new()
@@ -216,11 +225,59 @@ func _physics_process(delta: float) -> void:
 	var continuous: bool = current_car.distance_to(_last_car_position) < 12.0
 	if _car.control_enabled:
 		_check_obstacles()
+	_check_exam_passes(current_car)
 	for item: Dictionary in _pedestrian_data:
 		_update_pedestrian(item, delta, moving and continuous)
 	for item: Dictionary in _ball_data:
 		_update_ball(item, delta, moving and continuous)
 	_last_car_position = current_car
+	_travel_since_check = 0.0
+
+
+func _on_car_distance_advanced(metres: float) -> void:
+	# This existing vehicle signal measures move_and_slide travel only. reset_to
+	# does not emit it, so even a short recovery jump cannot count as a pass.
+	_travel_since_check += maxf(metres, 0.0)
+
+
+func _check_exam_passes(current_car: Vector3) -> void:
+	var delta: Vector3 = current_car - _last_car_position
+	var planar_distance: float = Vector2(delta.x, delta.z).length()
+	var physics_travel: bool = absf(planar_distance - _travel_since_check) <= 0.025
+	var on_route: bool = absf(current_car.x) < 9.0 and absf(_last_car_position.x) < 9.0 and absf(current_car.y) < 1.0 and absf(_last_car_position.y) < 1.0
+	var valid_path: bool = _car.control_enabled and physics_travel and on_route
+	var forward: bool = valid_path and _car.speed > 1.0 and delta.z < -0.0001
+	for obstacle: StaticBody3D in obstacles:
+		if bool(obstacle.get_meta("passed", false)):
+			continue
+		if not valid_path or delta.z > 0.0001:
+			obstacle.set_meta("pass_armed", false)
+			obstacle.set_meta("bypass_clear", false)
+			continue
+		if not forward:
+			continue
+		# The obstacle is 1.5m deep. Require a real approach and enough clearance
+		# for the entire 3.6m car, including a swept crossing at low frame rates.
+		var center_z: float = obstacle.global_position.z
+		var approach_z: float = center_z + 0.75 + CAR_HALF_LENGTH
+		var clear_z: float = center_z - 0.75 - CAR_HALF_LENGTH
+		if _last_car_position.z >= approach_z:
+			obstacle.set_meta("pass_armed", true)
+			obstacle.set_meta("bypass_clear", false)
+		if not bool(obstacle.get_meta("pass_armed", false)):
+			continue
+		if _last_car_position.z >= center_z and current_car.z < center_z:
+			var ratio: float = (_last_car_position.z - center_z) / -delta.z
+			var crossing_x: float = lerpf(_last_car_position.x, current_car.x, ratio)
+			var lateral_radius: float = CAR_HALF_WIDTH * absf(_car.global_basis.x.x) + CAR_HALF_LENGTH * absf(_car.global_basis.z.x)
+			var safe_width: float = float(obstacle.get_meta("width")) * 0.5 + lateral_radius
+			obstacle.set_meta("bypass_clear", absf(crossing_x - obstacle.global_position.x) >= safe_width - 0.02)
+		if _last_car_position.z > clear_z and current_car.z <= clear_z and bool(obstacle.get_meta("bypass_clear", false)):
+			# An earlier bump does not prohibit a later legitimate drive around it.
+			obstacle.set_meta("passed", true)
+			obstacle.set_meta("pass_armed", false)
+			exam_passes += 1
+			encounter_completed.emit(&"exam_passed", str(obstacle.get_meta("encounter_id")))
 
 
 func _check_obstacles() -> void:
@@ -273,6 +330,7 @@ func _update_pedestrian(item: Dictionary, delta: float, can_hit: bool) -> void:
 		pedestrian_hits += 1
 		_blood_burst(person.global_position + Vector3.UP * 0.9)
 		event_occurred.emit("Attraversamento! Attenzione ai pedoni.")
+		encounter_completed.emit(&"pedestrian_hit", str(person.name))
 
 
 func _update_ball(item: Dictionary, delta: float, can_hit: bool) -> void:
@@ -303,6 +361,7 @@ func _update_ball(item: Dictionary, delta: float, can_hit: bool) -> void:
 		ball.angular_velocity = Vector3(4, 6, 8)
 		ball_hits += 1
 		event_occurred.emit("Palla da tennis!" if str(ball.get_meta("kind")) == "tennis" else "Pallone da pallavolo!")
+		encounter_completed.emit(&"ball_hit", str(ball.name))
 
 
 func _sweep_hits(actor_before: Vector3, actor_after: Vector3, radius: float) -> bool:

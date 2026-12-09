@@ -1,0 +1,39 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.312 - Forward+ - Using Device #1: NVIDIA - NVIDIA GeForce GTX 1650 with Max-Q Design
+
+PASS: Persistent UI uses the supplied-recording voice controller
+PASS: Menu has no speech or pending event voices
+PASS: Imported original voice is playable: miao
+PASS: Imported original voice is playable: multi_miao
+PASS: Imported original voice is playable: yuppi
+PASS: The real Mission1 entry instantiates village snowfall
+PASS: Snow is bounded and covers ground, plaza, road and sidewalks
+PASS: The character spontaneously uses the supplied miao during exploration
+PASS: Ordinary pause freezes falling snow
+PASS: Ordinary pause suspends recorded speech without new cues
+PASS: Snowfall resumes after pause
+PASS: Native1920x1080 capture: 00_without_snow
+PASS: Real viewport saved: 00_without_snow
+PASS: Native1920x1080 capture: 01_village_snow
+PASS: Real viewport saved: 01_village_snow
+SNOW PERFORMANCE: {"frames":180,"p95_ms":19.075,"p99_ms":33.141,"presented_fps":58.8710109984131,"scope":"Short presented-frame wall time with normal animation and snow; PNG readback excluded; not GPU timestamps or sustained-play ceiling.","seconds":3.057532,"view":"snowy_player_spawn","vsync":1}
+PASS: Native1920x1080 capture: 02_snowy_road
+PASS: Real viewport saved: 02_snowy_road
+PASS: Village weather is removed on entering the Milan connector
+PASS: Real road events are connected to mission voice playback
+PASS: Exam and ball celebrations alternate to two supplied miao cues
+PASS: Exam and ball celebrations alternate to two supplied yuppi cues
+PASS: A pedestrian impact requests the supplied repeated meow
+PASS: Close road encounters preserve five voices without overlap
+PASS: Real graphical audio playback drains every road-event recording
+PASS: Classroom intro clears old road speech and disables idle chatter
+PASS: Classroom has no inherited village weather
+PASS: A correct portrait plays one supplied yuppi despite repeated input
+PASS: Supplied voice preserves the normal correct-answer state
+PASS: WASTED's synchronized impact plays the supplied repeated meow
+PASS: Wrong portrait retains the full WASTED presentation
+PASS: Native1920x1080 capture: 03_wasted_voice
+PASS: Real viewport saved: 03_wasted_voice
+PASS: Recorded failure sound preserves automatic full retry
+PASS: Returning to menu cancels speech, queued cues and chatter
+WINTER VOICE RESULT: 34 assertions, 0 failures, 36.72s wall time
