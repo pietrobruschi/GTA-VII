@@ -1,16 +1,17 @@
 # Release and acceptance gates
 
 - [x] Import: no parser/resource errors.
-- [x] Smoke runner exits zero only if all assertions pass (116/0; wall-clock watchdog).
+- [x] Smoke runner exits zero only if all assertions pass (122/0 latest Mission1 regression; wall-clock watchdog).
 - [x] Keyboard menu -> instructions -> village -> greeting -> car -> controllable drive -> arrival -> Piazza.
 - [x] Arrows and WASD, contextual E/Enter, sprint, keyboard camera.
 - [x] Pause/resume, checkpoint restart, cinematic skip, repeated input and car recovery.
 - [x] Floor, world barriers and collision camera visually inspected.
 - [x] Checkpoint reload; corrupt/missing saves safe; no network/personal reference dependency.
-- [x] Real rendered screenshots and actual test hardware/results recorded (126/0 graphical checks).
+- [x] Real rendered screenshots and actual test hardware/results recorded (134/0 latest Mission1 graphical regression; Mission2 below).
 - [ ] Desktop templates match exact engine; Linux and Windows exported artifacts run offline outside repository.
 - [x] Include attribution/control README; no raw references or generated caches in source package. Audit full engine third-party licenses when distributing standalone executables.
-- [ ] M02 portrait/exam and M03 quiz/duel/companion implemented and tested in sequence (future gate).
+- [x] M02 portrait/exam implemented and tested from the existing entrance through the laboratory transition.
+- [ ] M03 quiz/duel/companion implemented and tested in sequence (future gate).
 - [ ] M04 brief received and implemented; current stub never described as finished.
 - [ ] Replace approved personal content; freeze features; record remaining defects.
 - [ ] Trailer from stable game, 30–60s, reproducible local capture, private delivery (future gate).
@@ -25,7 +26,7 @@ Production material gate:
 - [x] CPU Blender preparation/baking, optimized GLBs and reduced-resolution distant LODs.
 - [x] Real matched NVIDIA1080p before/after screenshots, frame-time/draw/geometry/memory reports.
 - [x] Existing mission progression and controls pass fresh headless and graphical assertions.
-- [ ] Fresh NVIDIA full-playthrough replay after resolving host driver/library mismatch.
+- [x] Fresh NVIDIA full-playthrough replay after resolving host driver/library mismatch (8–9 December,134 assertions).
 - [ ] Clean Compatibility shutdown (texture diagnostics currently reproduced).
 - [ ] Final hero characters, car, geographic reconstruction and mature vegetation/art direction.
 
@@ -42,3 +43,19 @@ Production material gate:
 - [ ] Replace four exam placeholder labels with names explicitly supplied by the user.
 
 Latest actual full-playthrough/build evidence is recorded in PROGRESS. The original missing-template/Windows limitations remain independent of these scene corrections.
+
+## Mission 2 — 9 December 2026
+
+- [x] Existing university entrance interaction, movement lock, fade, customized loading screen and twelve-texture preload.
+- [x] Twelve original supplied portraits integrated unchanged, explicit naming/format variations and SHA256 provenance.
+- [x] Three four-card questions, per-question/per-attempt randomization, position-only labels, keyboard/mouse/number controls and held-input protection.
+- [x] Correct/recruitment feedback; WASTED audiovisual effect, full retry/reset and unlimited attempts.
+- [x] Gang presentation and a real13s first-person exam with hands, pen, fictional papers, recruited neighbor, copying and meows.
+- [x] Natural/skip equivalence, MISSION PASSED, idempotent completion, save compatibility and transition to the separate IL ROBOT entry.
+- [x] 145 headless and169 measured target-GPU assertions, plus433 catalog/session,22 stage and48 audio checks.
+- [x] Mission1 regression122 headless/134 graphical assertions; no critical runtime errors in final logs.
+- [x] Twelve native1920×1080 viewport screenshots and82.6s actual720p/30 H.264/AAC recording; full MP4 decode validated.
+- [x] Updated PCK exported and independently exercised outside the repository:16 checks, zero failures.
+- [ ] Standalone Linux/Windows executables and actual Windows runtime validation (matching export templates absent).
+
+Latest source archive, measured frame-time distributions, scope limits and exact evidence paths are in PROGRESS and MISSION_02_IMPLEMENTATION.

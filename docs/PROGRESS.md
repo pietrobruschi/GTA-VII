@@ -1,5 +1,37 @@
 # Implementation evidence
 
+## Mission 2 — accepted 9 December 2026
+
+Implemented the full request preserved in MISSION_02_BRIEF.md on codex/graphics-overhaul, following Mission1 checkpoint794b015. Three actual parallel agents supplied logic, UI and the classroom/exam, then separate audio and QA assignments; A0 reviewed and integrated the shared flow, all target-GPU execution and packaging. Responsibilities, contracts and acceptance are recorded in AGENT_TASKS. No remote write or publishing occurred.
+
+The normal flow now continues through the existing Politecnico entrance: interaction lock, fade, customized loading/preload, L'ULTIMO ESAME introduction, three independently shuffled questions, recruitment feedback, full WASTED/retry, gang presentation, a13s in-engine first-person exam, MISSION PASSED and a saved transition to the separate IL ROBOT lab entry. All12 supplied portrait files are integrated byte-for-byte, with explicit cropped-filename variations and the original sam1.jpeg; no replacement images or edits. The UI never exposes source filenames/correctness. The examination has red sleeves, hands and pen, fictional control-engineering papers, an adjacent recruited friend's completed work, progressive copying, a professor glance and original meows. Original synthesized success/failure/team/passed/ambience audio introduces no external dependency.
+
+Verification on the final implementation:
+
+| Actual procedure | Result |
+| --- | --- |
+| Editor import | Exit0, no parser/resource errors |
+| Mission2 headless integration | 145 assertions,0 failures, exit0; all9 distractors, consecutive retries, input latches, pause/focus/restart, legacy/corrupt/new saves, natural13s and equivalent skip |
+| Catalog/session | 433 checks,0 failures, exit0; seeded positions, correct answer in every slot and invalid/duplicate/missing/hash cases |
+| First-person stage | 22 checks,0 failures, exit0; seated eye displacement0.081m;913 static source meshes merged into51 batches |
+| Original audio | 48 checks,0 failures, exit0; PCM, non-clipping, playback, pause and teardown |
+| Native/compact display layout | Both1920px/4-column and1280px/2-column cases passed with the existing stretched1280-unit canvas |
+| Measured native1080 GTX1650 Mission2 run | 169 assertions,0 failures, exit0;111.67s wall time, natural exam13.011s |
+| Fixed30 movie run | 169 assertions,0 failures, exit0;2478 recorded frames,82.6s; excluded from performance claims |
+| Mission1 regression | 122 headless and134 graphical assertions,0 failures, exit0; unchanged50.017s/1024.1m driving requirement and all4 barriers avoided |
+| Exported PCK outside repository | 16 checks,0 failures, exit0; only pack/engine/external harness, all12 texture remaps and completion/checkpoint/lab verified |
+| Provenance/media integrity | All12 runtime portraits match their original Downloads files and manifest SHA/size; audio generator hash matches; all12 screenshots1920×1080; MP4 fully decodes without errors |
+
+Measured hardware: NVIDIA GTX1650 Max-Q4096MiB, driver580.196.07, Forward+/Vulkan, native1920×1080, medium2×MSAA, scale1, VSync enabled. Recognition:91 presented frames/1.515138s, **60.06FPS**, p95/p9917.393/20.197ms. Natural exam:749 frames/12.351885s, **60.64FPS**, p95/p9917.397/18.842ms. These are short presented-frame wall-time distributions including CPU/driver/compositor; PNG readback pauses are excluded. They are not GPU timestamps, an uncapped maximum or a long-session guarantee. The fixed-step recording is separate from this measurement.
+
+Evidence is committed under docs/evidence/2026-12-09/m02: original logs, independent measured/movie reports, screenshot/media/source hashes and verification.json. The12 final viewports are under artifacts/m02, including the requested introduction, question, correct answer, WASTED, gang, four first-person phases and passed screen. The final images were refreshed during the movie run; the separate report_graphical.json preserves the measured run. Entrance placement in QA is an explicit last-metres spawn fixture; actual interaction, feedback, exam and loading use production behavior. A0 visually inspected the real captures. The MP4 is a real engine recording with audio, not generated imagery.
+
+Delivered local artifacts: artifacts/GrandThesisAuto-source.zip (updated runnable source, portraits, tools/provenance/docs; excludes raw references/caches/exports), exports/pack/GrandThesisAuto.pck (112,479,792bytes; successful export and independent runtime test), artifacts/m02/Mission02.mp4 (H.2641280×720/30fps, AAC stereo48kHz,82.6s,16,675,586bytes). Video resolution is the actual MovieMaker base resolution; native1080 screenshots are separate. Reproduction and launch commands are in README and MISSION_02_IMPLEMENTATION.
+
+The pre-existing user project.godot remains byte-for-byte intact (SHA256832fe994f6097fefaf57a743bcea28bde5fc274baec0499aa2e96e519858be62), excluded from the implementation commit. The source archive includes the current working configuration so it runs with the verified settings.
+
+No critical runtime blocker is known for Mission2. Remaining limitations: stylized generic student/lecturer bodies; an original inspired classroom rather than surveyed Politecnico geometry; Mission3 entry only, with quiz/robot/companion intentionally deferred; Mission4 brief outstanding. Matching standalone export templates and actual Windows runtime validation remain unavailable. This milestone delivers runnable source and an engine-run PCK, not a claimed Windows executable or a finished whole game.
+
 ## Mission 1 user corrections — accepted 8 December 2026
 
 Implemented the current user's requested revision on codex/graphics-overhaul. The three independent character/village/road agents and focused QA agent handed over their exclusive files; A0 reviewed, integrated and performed all target-GPU runs serially. The user's pre-existing editor changes in game/project.godot were preserved byte-for-byte (SHA256 832fe994f6097fefaf57a743bcea28bde5fc274baec0499aa2e96e519858be62) and remain outside the implementation commit.

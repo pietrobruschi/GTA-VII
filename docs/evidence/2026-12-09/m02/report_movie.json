@@ -1,0 +1,112 @@
+{
+  "assertions": 169,
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "failures": 0,
+  "gpu": "NVIDIA GeForce GTX 1650 with Max-Q Design",
+  "graphical": true,
+  "movie": true,
+  "natural_exam_seconds": 13.0333333333326,
+  "performance": [],
+  "pictures": [
+    {
+      "description": "Actual entrance loading transition",
+      "dimensions": "(1920, 1080)",
+      "entrance_spawn_fixture": true,
+      "file": "00_entrance_loading.png",
+      "render_frame": 48
+    },
+    {
+      "description": "Mission title and Italian introduction in the real classroom",
+      "dimensions": "(1920, 1080)",
+      "entrance_spawn_fixture": false,
+      "file": "01_introduction.png",
+      "render_frame": 77
+    },
+    {
+      "description": "Randomized Gabri recognition question with current-position numbers",
+      "dimensions": "(1920, 1080)",
+      "entrance_spawn_fixture": false,
+      "file": "02_gabri_question.png",
+      "render_frame": 83
+    },
+    {
+      "description": "Actual failure overlay: wrong card, grayscale, vignette and centered red text",
+      "dimensions": "(1920, 1080)",
+      "entrance_spawn_fixture": false,
+      "file": "04_wasted.png",
+      "render_frame": 266
+    },
+    {
+      "description": "Actual gold/green recruitment feedback and filled gang slot",
+      "dimensions": "(1920, 1080)",
+      "entrance_spawn_fixture": false,
+      "file": "03_correct_answer.png",
+      "render_frame": 1495
+    },
+    {
+      "description": "Three supplied correct portraits and gang-complete presentation",
+      "dimensions": "(1920, 1080)",
+      "entrance_spawn_fixture": false,
+      "file": "05_gang_complete.png",
+      "render_frame": 1621
+    },
+    {
+      "description": "First-person examination begins: sleeves, hands, pen, professor and desk",
+      "dimensions": "(1920, 1080)",
+      "entrance_spawn_fixture": false,
+      "file": "06a_exam_begin.png",
+      "render_frame": 1731
+    },
+    {
+      "description": "First-person look down at the mostly empty paper",
+      "dimensions": "(1920, 1080)",
+      "entrance_spawn_fixture": false,
+      "file": "06b_exam_struggle.png",
+      "render_frame": 1823
+    },
+    {
+      "description": "First-person sideways glance at the recruited friend's completed equations",
+      "dimensions": "(1920, 1080)",
+      "entrance_spawn_fixture": false,
+      "file": "06c_exam_friend.png",
+      "render_frame": 1930
+    },
+    {
+      "description": "First-person animated copying with equations appearing on the own paper",
+      "dimensions": "(1920, 1080)",
+      "entrance_spawn_fixture": false,
+      "file": "06d_exam_copy.png",
+      "render_frame": 2022
+    },
+    {
+      "description": "Actual Mission2 passed banner and recruitment statistics",
+      "dimensions": "(1920, 1080)",
+      "entrance_spawn_fixture": false,
+      "file": "07_mission_passed.png",
+      "render_frame": 2095
+    },
+    {
+      "description": "Actual Il Robot loading transition, without implementing the quiz",
+      "dimensions": "(1920, 1080)",
+      "entrance_spawn_fixture": false,
+      "file": "08_lab_loading.png",
+      "render_frame": 2222
+    }
+  ],
+  "render_target": "(1920.0, 1080.0)",
+  "renderer": "forward_plus",
+  "scaling_3d_scale": 1.0,
+  "scope": "Actual keyboard/mouse Mission 2 integration. Entrance last-metres spawn is a QA fixture; real interactions, attempt timings, 13s first-person exam and loading routes execute normally. Movie mode uses fixed30 simulation and is not a performance result.",
+  "supporting_test": "tools/assets/test_m02_catalog.gd separately covers seeded permutations, all four correctness positions, every invalid manifest and atomic catalog failure.",
+  "vsync_mode": 1
+}

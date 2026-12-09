@@ -37,10 +37,14 @@ var _meow: AudioStreamPlayer
 var _skip_label: Label
 var _config: ConfigFile = ConfigFile.new()
 var _splash: Control
+var _mission_overlay: bool = false
+var _resume_focus: WeakRef
+var _fade: ColorRect
+var _exploration_panels: Array[Control] = []
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	layer = 10
+	layer = 30
 	_root = Control.new()
 	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -140,6 +144,8 @@ func _title() -> String:
 	return "Grand Thesis Auto"
 
 func show_main_menu() -> void:
+	_mission_overlay = false
+	clear_fade()
 	hide_splash()
 	get_tree().paused = false
 	_page = "menu"
@@ -343,6 +349,7 @@ func _build_hud() -> void:
 	objective_panel.custom_minimum_size = Vector2(495, 92)
 	objective_panel.add_theme_stylebox_override("panel", _box(Color(0.075,0.17,0.2,0.93), 10, Color(0.57,0.74,0.67,.5)))
 	_hud.add_child(objective_panel)
+	_exploration_panels.append(objective_panel)
 	var objective_box: VBoxContainer = VBoxContainer.new()
 	objective_box.add_theme_constant_override("separation", 4)
 	objective_panel.add_child(objective_box)
@@ -353,6 +360,7 @@ func _build_hud() -> void:
 	objective_box.add_child(_objective)
 	var navigation_panel := PanelContainer.new()
 	_hud.add_child(navigation_panel)
+	_exploration_panels.append(navigation_panel)
 	_anchor_rect(navigation_panel, Control.PRESET_TOP_RIGHT, Rect2(-270,20,250,80))
 	navigation_panel.add_theme_stylebox_override("panel", _box(Color(.075,.17,.2,.93), 10))
 	var navigation: HBoxContainer = HBoxContainer.new()
@@ -427,6 +435,9 @@ func _build_hud() -> void:
 	_skip_label.hide()
 
 func show_hud() -> void:
+	set_cinematic_hud(false)
+	_mission_overlay = false
+	clear_fade()
 	hide_splash()
 	get_tree().paused = false
 	_page = "game"
@@ -447,6 +458,7 @@ func show_hud() -> void:
 	block_gameplay_input()
 
 func show_splash(id: StringName, texture: Texture2D, caption: String, duration: float) -> void:
+	clear_fade()
 	hide_splash()
 	_page = "game"
 	_hud.hide()
@@ -460,12 +472,41 @@ func hide_splash() -> void:
 		_splash.hide()
 		_splash.queue_free()
 	_splash = null
-	if is_instance_valid(_hud) and _page == "game":
+	if is_instance_valid(_hud) and _page == "game" and not _mission_overlay:
 		_hud.show()
 	block_gameplay_input()
 
 func is_splash_visible() -> bool:
 	return is_instance_valid(_splash) and _splash.visible
+
+func set_mission_overlay(active: bool) -> void:
+	_mission_overlay = active
+	_hud.visible = not active and not is_splash_visible()
+	block_gameplay_input()
+
+func set_cinematic_hud(active: bool) -> void:
+	for control: Control in _exploration_panels:
+		control.visible = not active
+	if is_instance_valid(_prompt):
+		_prompt.visible = not active
+
+func fade_to_black(seconds: float = 0.6) -> void:
+	clear_fade()
+	_fade = ColorRect.new()
+	_fade.name = "SceneFade"
+	_fade.process_mode = Node.PROCESS_MODE_PAUSABLE
+	_fade.color = Color(0, 0, 0, 0)
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fade.z_index = 100
+	_root.add_child(_fade)
+	_fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_fade.create_tween().tween_property(_fade, "color:a", 1.0, seconds)
+
+func clear_fade() -> void:
+	if is_instance_valid(_fade):
+		_fade.hide()
+		_fade.queue_free()
+	_fade = null
 
 func set_objective(text: String) -> void:
 	_objective.text = text
@@ -503,8 +544,11 @@ func show_pause() -> void:
 	if _page != "game" or _pause_active:
 		return
 	_pause_active = true
+	var previous_focus: Control = get_viewport().gui_get_focus_owner()
+	_resume_focus = weakref(previous_focus) if previous_focus != null else null
 	get_tree().paused = true
 	_modal = _full_control(_root)
+	_modal.z_index = 200
 	var dim: ColorRect = ColorRect.new()
 	dim.color = Color(.025,.075,.10,.78)
 	_modal.add_child(dim)
@@ -534,7 +578,16 @@ func hide_pause() -> void:
 	if is_instance_valid(_modal):
 		_modal.queue_free()
 	_modal = null
+	_restore_mission_focus.call_deferred()
 	block_gameplay_input()
+
+func _restore_mission_focus() -> void:
+	if _resume_focus == null:
+		return
+	var control: Control = _resume_focus.get_ref() as Control
+	_resume_focus = null
+	if is_instance_valid(control) and control.is_inside_tree() and control.is_visible_in_tree():
+		control.grab_focus()
 
 func block_gameplay_input(seconds: float = 0.25) -> void:
 	_block_until = Time.get_ticks_msec() + int(maxf(seconds,0.0)*1000.0)

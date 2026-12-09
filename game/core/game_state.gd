@@ -8,6 +8,7 @@ var checkpoint: StringName = &"village"
 var friend_ids: Array[String] = []
 var quiz_progress: int = 0
 var companion_unlocked: bool = false
+var completed_missions: Array[String] = []
 var last_save_error: String = ""
 
 func reset_progress() -> void:
@@ -17,13 +18,18 @@ func reset_progress() -> void:
 	friend_ids.clear()
 	quiz_progress = 0
 	companion_unlocked = false
+	completed_missions.clear()
+
+func mark_mission_completed(id: StringName) -> void:
+	if str(id) not in completed_missions:
+		completed_missions.append(str(id))
 
 func save_checkpoint() -> bool:
 	var file: FileAccess = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file == null:
 		last_save_error = "Checkpoint non scrivibile: %s" % FileAccess.get_open_error()
 		return false
-	file.store_string(JSON.stringify({"version": SAVE_VERSION, "mission_id": str(mission_id), "objective_id": str(objective_id), "checkpoint": str(checkpoint), "friend_ids": friend_ids, "quiz_progress": quiz_progress, "companion_unlocked": companion_unlocked}))
+	file.store_string(JSON.stringify({"version": SAVE_VERSION, "mission_id": str(mission_id), "objective_id": str(objective_id), "checkpoint": str(checkpoint), "friend_ids": friend_ids, "quiz_progress": quiz_progress, "companion_unlocked": companion_unlocked, "completed_missions": completed_missions}))
 	last_save_error = ""
 	return true
 
@@ -43,7 +49,7 @@ func load_checkpoint() -> bool:
 	if not data is Dictionary or data.get("version") != SAVE_VERSION:
 		return false
 	var location: String = str(data.get("checkpoint", ""))
-	if location not in ["village", "piazza", "lab", "graduation"]:
+	if location not in ["village", "piazza", "classroom", "lab", "graduation"]:
 		return false
 	# Validate the complete payload before changing any live state.
 	var friends: Variant = data.get("friend_ids", [])
@@ -55,6 +61,13 @@ func load_checkpoint() -> bool:
 	for value: Variant in friends:
 		if not value is String:
 			return false
+	# Optional v1 extension: old checkpoints without this key remain valid.
+	var finished: Variant = data.get("completed_missions", [])
+	if not finished is Array:
+		return false
+	for value: Variant in finished:
+		if not value is String or value not in ["m01", "m02", "m03", "m04"]:
+			return false
 	checkpoint = StringName(location)
 	mission_id = StringName(str(data.get("mission_id", "m01")))
 	objective_id = StringName(str(data.get("objective_id", "greeting")))
@@ -63,4 +76,8 @@ func load_checkpoint() -> bool:
 		friend_ids.append(value)
 	quiz_progress = clampi(int(progress), 0, 3)
 	companion_unlocked = bool(data.get("companion_unlocked", false))
+	completed_missions.clear()
+	for value: String in finished:
+		if value not in completed_missions:
+			completed_missions.append(value)
 	return true

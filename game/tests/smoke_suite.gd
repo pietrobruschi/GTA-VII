@@ -534,7 +534,7 @@ func test_mission() -> void:
 		await frames(1)
 	await frames(25)
 	check(get_tree().current_scene.scene_file_path == "res://core/piazza_arrival.tscn", "Mission completion loads separate Piazza world")
-	check(GameState.mission_id == &"m02_pending", "University endpoint correctly marks Mission 2 pending")
+	check(GameState.mission_id == &"m02", "University arrival offers the real Mission 2 entrance")
 	await capture("10_piazza")
 	MissionManager.mission_completed.disconnect(_on_mission_complete)
 	var previous_scene: Node = get_tree().current_scene

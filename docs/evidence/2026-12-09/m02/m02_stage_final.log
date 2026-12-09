@@ -1,0 +1,26 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: Classroom opens on the fixed overview
+PASS: Overview does not start the exam
+PASS: Static desks/props reduce over fivefold into bounded material batches
+PASS: Two inexpensive unshadowed daylight fills
+PASS: Exam activates the seated first-person camera
+PASS: The neighbour is a recruited friend
+PASS: Own paper starts mostly empty
+PASS: Every shot stays at seated eye level with only a small head lean
+PASS: Struggle shot faces the empty exam sheet
+PASS: Own answer sheet projects inside the first-person frame
+PASS: Head turn faces the recruited neighbour's completed sheet
+PASS: Neighbour's completed sheet projects inside the turned-head frame
+PASS: Writing progressively fills the own answer sheet
+PASS: Writing hand and attached pen move through the copy phase
+PASS: Skip/finalization applies the fully written final paper
+PASS: Repeated exam finalization cannot duplicate the satisfied meow
+PASS: Reset restores overview and empty paper
+PASS: Pause freezes cinematic motion
+PASS: Unpausing resumes the exam
+PASS: Natural stage motion clamps at the thirteen-second contract
+PASS: Natural exam requests exactly the confused and satisfied meows
+PASS: Natural completion does not duplicate its already-played end cue
+EXAM STAGE EVIDENCE: max seated-eye displacement=0.0810m; source static meshes=913; static batches=51; mesh nodes=134
+EXAM STAGE RESULT: 22 checks, 0 failures

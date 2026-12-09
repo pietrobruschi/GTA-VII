@@ -4,6 +4,7 @@ signal scene_loaded(id: StringName)
 const SCENES: Dictionary = {
 	&"village": "res://missions/m01/mission_01.tscn",
 	&"piazza": "res://core/piazza_arrival.tscn",
+	&"classroom": "res://missions/m02/mission_02.tscn",
 	&"lab": "res://core/lab_preview.tscn",
 	&"graduation": "res://missions/m04/mission_04.tscn",
 }
@@ -44,6 +45,8 @@ func quit_game(exit_code: int = 0) -> void:
 	await get_tree().process_frame
 	PBRLibrary.clear_cache()
 	CharacterArt.clear_cache()
+	var preload_script: Script = load("res://missions/m02/m02_resources.gd")
+	preload_script.call("clear_cache")
 	await get_tree().process_frame
 	if DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
@@ -76,7 +79,12 @@ func go_to_with_splash(scene_id: StringName, splash_id: StringName) -> void:
 	get_tree().paused = false
 	UI.show_hud()
 	var texture: Texture2D = load(SPLASH_IMAGES[splash_id]) as Texture2D
-	UI.show_splash(splash_id, texture, "La partenza" if splash_id == &"wimbledon" else "Milano · Piazza Leonardo", SPLASH_SECONDS)
+	var caption: String = "La partenza" if splash_id == &"wimbledon" else "Milano · Piazza Leonardo"
+	if scene_id == &"classroom":
+		caption = "L'ultimo esame · Raduna la gang"
+	elif scene_id == &"lab":
+		caption = "Il robot · Laboratorio di ricerca"
+	UI.show_splash(splash_id, texture, caption, SPLASH_SECONDS)
 	CinematicDirector.play(_splash_cinematic, SPLASH_SECONDS)
 
 func _on_splash_finished(id: StringName) -> void:

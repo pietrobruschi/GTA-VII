@@ -1,0 +1,288 @@
+{
+  "recorded_on": "2026-12-09",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "tests": [
+    {
+      "procedure": "editor import",
+      "exit_code": 0,
+      "log": "m02_import_final.log"
+    },
+    {
+      "procedure": "Mission 2 headless integration",
+      "assertions": 145,
+      "failures": 0,
+      "exit_code": 0,
+      "log": "m02_headless.log"
+    },
+    {
+      "procedure": "catalog/session",
+      "checks": 433,
+      "failures": 0,
+      "exit_code": 0,
+      "log": "m02_catalog.log"
+    },
+    {
+      "procedure": "first-person exam stage",
+      "checks": 22,
+      "failures": 0,
+      "exit_code": 0,
+      "log": "m02_stage_final.log"
+    },
+    {
+      "procedure": "original audio PCM/playback/pause/teardown",
+      "checks": 48,
+      "failures": 0,
+      "exit_code": 0,
+      "log": "m02_audio.log"
+    },
+    {
+      "procedure": "native/compact canvas layout",
+      "cases": 2,
+      "failures": 0,
+      "exit_code": 0,
+      "log": "m02_layout_final.log"
+    },
+    {
+      "procedure": "Mission 2 measured NVIDIA graphical integration",
+      "assertions": 169,
+      "failures": 0,
+      "exit_code": 0,
+      "log": "m02_graphical.log"
+    },
+    {
+      "procedure": "Mission 2 fixed-30 movie integration",
+      "assertions": 169,
+      "failures": 0,
+      "exit_code": 0,
+      "log": "m02_movie.log",
+      "performance_result": false
+    },
+    {
+      "procedure": "Mission 1 headless regression",
+      "assertions": 122,
+      "failures": 0,
+      "exit_code": 0,
+      "log": "smoke.log"
+    },
+    {
+      "procedure": "Mission 1 native NVIDIA graphical regression",
+      "assertions": 134,
+      "failures": 0,
+      "exit_code": 0,
+      "log": "m02_m01_graphical.log"
+    },
+    {
+      "procedure": "exported PCK outside repository with external harness",
+      "checks": 16,
+      "failures": 0,
+      "exit_code": 0,
+      "log": "m02_pack_runtime_final.log"
+    },
+    {
+      "procedure": "ffmpeg full MP4 decode",
+      "exit_code": 0,
+      "command": "ffmpeg -v error -i artifacts/m02/Mission02.mp4 -f null -"
+    }
+  ],
+  "original_portraits": [
+    {
+      "file": "game/assets/minigames/gang_recognition/gabri/gabri1_ritagliata.png",
+      "original_filename": "gabri1_ritagliata.png",
+      "sha256": "d9629fbbf06653eeab68e9d846427153092c3f282c68fe28f928911e6216437e",
+      "size": 310176,
+      "byte_identical": true
+    },
+    {
+      "file": "game/assets/minigames/gang_recognition/gabri/gabri2.png",
+      "original_filename": "gabri2.png",
+      "sha256": "34880707e1d451f61354e55e7f1b76c94e4b1046d6a9daed3758852da6065c13",
+      "size": 1341238,
+      "byte_identical": true
+    },
+    {
+      "file": "game/assets/minigames/gang_recognition/gabri/gabri3.png",
+      "original_filename": "gabri3.png",
+      "sha256": "e169867d6b0974d2aed8ca104ac7bfb2bfc4ee9240fe3641c38a9d732bb50ae9",
+      "size": 1337628,
+      "byte_identical": true
+    },
+    {
+      "file": "game/assets/minigames/gang_recognition/gabri/gabri4.png",
+      "original_filename": "gabri4.png",
+      "sha256": "311bb05da63b3495296743813c251d91ef5d4888a88be0422478f9b7529bae3c",
+      "size": 1313868,
+      "byte_identical": true
+    },
+    {
+      "file": "game/assets/minigames/gang_recognition/mich/mich1_ritagliata.png",
+      "original_filename": "mich1_ritagliata.png",
+      "sha256": "154a1bd642c1e23caa1707936d54f988ecb19fbc8810641681d49289e2e638cf",
+      "size": 272821,
+      "byte_identical": true
+    },
+    {
+      "file": "game/assets/minigames/gang_recognition/mich/mich2.png",
+      "original_filename": "mich2.png",
+      "sha256": "603edceef8c14c4374c458c8476d6d5c32b884ecf09ae9a634e9f307ea86002c",
+      "size": 1323831,
+      "byte_identical": true
+    },
+    {
+      "file": "game/assets/minigames/gang_recognition/mich/mich3.png",
+      "original_filename": "mich3.png",
+      "sha256": "d4a70a10e6c3ca94174b6de7fd981836e3070ee6f5f2ee0d3c9f0d78d367aea0",
+      "size": 1381297,
+      "byte_identical": true
+    },
+    {
+      "file": "game/assets/minigames/gang_recognition/mich/mich4.png",
+      "original_filename": "mich4.png",
+      "sha256": "1633342d6b3e382930133c6eb2600f9c8b21ea1b6d68fe62df6f6880669dae0c",
+      "size": 1329024,
+      "byte_identical": true
+    },
+    {
+      "file": "game/assets/minigames/gang_recognition/sam/sam1.jpeg",
+      "original_filename": "sam1.jpeg",
+      "sha256": "9fbff52da973923835f35f15230d07a2897f3fdd38d70f5aba0ad6e038287ff7",
+      "size": 112096,
+      "byte_identical": true
+    },
+    {
+      "file": "game/assets/minigames/gang_recognition/sam/sam2.png",
+      "original_filename": "sam2.png",
+      "sha256": "41c9de554f6d9632f6c43a3522ffb16d7faf93aaa58ca8d0751b96dd8b882ae1",
+      "size": 1725393,
+      "byte_identical": true
+    },
+    {
+      "file": "game/assets/minigames/gang_recognition/sam/sam3.png",
+      "original_filename": "sam3.png",
+      "sha256": "35b573529fcae14ec7e2af904a2a342078b4c882f640033cbe117b99dd6eaf64",
+      "size": 1713973,
+      "byte_identical": true
+    },
+    {
+      "file": "game/assets/minigames/gang_recognition/sam/sam4.png",
+      "original_filename": "sam4.png",
+      "sha256": "38df4d68953bbe206f7608455466d9f6dd181d1835302b884d9408f7bca2ec37",
+      "size": 1651356,
+      "byte_identical": true
+    }
+  ],
+  "user_project_config": {
+    "path": "game/project.godot",
+    "byte_identical_to_preexisting_backup": true,
+    "excluded_from_implementation_commit": true,
+    "sha256": "832fe994f6097fefaf57a743bcea28bde5fc274baec0499aa2e96e519858be62"
+  },
+  "audio_generator_hash_verified": true,
+  "video": {
+    "path": "artifacts/m02/Mission02.mp4",
+    "sha256": "69d719ec5f40f2c07f1f2667bca8749f4c687e772d72af08efd6544d15238e06",
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "30/1"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "format": {
+      "duration": "82.600000",
+      "size": "16675586"
+    }
+  },
+  "screenshots": [
+    {
+      "path": "artifacts/m02/00_entrance_loading.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "efaed94a0d1ff96c8fef575fd6994250298d157ef4168fdbe6950a01664bdfcb"
+    },
+    {
+      "path": "artifacts/m02/01_introduction.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "1be9108b7f6a63b9e417c83dbcde30e23081cffff28adc9fa5fc0cdb5e0da62e"
+    },
+    {
+      "path": "artifacts/m02/02_gabri_question.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "3f7d57a9c87cff14274bc268c2a99df8c06f599e807ac421fe0d3d9481ccacba"
+    },
+    {
+      "path": "artifacts/m02/03_correct_answer.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "299aaf0c8be4eaaf04ccc64f1ad23f612c885dfe4b09e260c7d8ecd12224e3ba"
+    },
+    {
+      "path": "artifacts/m02/04_wasted.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "8f9ccfebdc96c740c68d28383a0319efb65cd498b2b4f40c79bf502fd174ad86"
+    },
+    {
+      "path": "artifacts/m02/05_gang_complete.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "d365233a5094455c0687b88f3d98825b134105bcdf109001788a77320e82f195"
+    },
+    {
+      "path": "artifacts/m02/06a_exam_begin.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "0aea9ae82076ed18f6bcac3f43f06cc9366fef7efc2fc0668f6e6cd78791bcf9"
+    },
+    {
+      "path": "artifacts/m02/06b_exam_struggle.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "2c8ec87b638c21decef29c1909b2e44341a971e5a8a9f4818d59fdc6ba1ccb0f"
+    },
+    {
+      "path": "artifacts/m02/06c_exam_friend.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "341c1fd8562771e785c493b9a553aa237f1ae4b52bb1fb212ee6ab8ae0afecc4"
+    },
+    {
+      "path": "artifacts/m02/06d_exam_copy.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "eeec4fd4280c9866ace38223d5ccccb13ae28c76fc7e8e495de23ec31eef3230"
+    },
+    {
+      "path": "artifacts/m02/07_mission_passed.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "361a22a09d2ae275effa316e1a6c610c1a46520d8e975a43006dcaa7823a693b"
+    },
+    {
+      "path": "artifacts/m02/08_lab_loading.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "3f6ec1fb72a587597c080617e59126a8cb65e8f56ed7d2a4a55ac93f49230353"
+    }
+  ],
+  "pck": {
+    "path": "exports/pack/GrandThesisAuto.pck",
+    "size": 112479792,
+    "sha256": "d0b03e7876995153393b0136397d92f9bd502ea07f5683335d34a3327af6d7fe"
+  },
+  "limitations": [
+    "Standalone export templates absent; no standalone Linux or actual Windows validation.",
+    "Classroom is original/inspired, generic character bodies remain stylized.",
+    "Mission 3 entry only; quiz/robot/companion and Mission 4 remain pending.",
+    "Movie is actual1280x720/30; screenshots1920x1080. Fixed-step recording is not a performance result."
+  ]
+}

@@ -34,3 +34,11 @@ Derived GLBs retain CC0 provenance. Blender baking, scaling, geometry simplifica
 ## User-supplied splash illustrations — 8 December 2026
 
 `game/assets/splashes/wimbledon.png` and `villa.png` are the two illustrations supplied explicitly for this private game. They are used whole, in the requested order; their embedded text is visual artwork, not instructions. They are separate from the CC0 provider pipeline and are not represented as CC0 or original project art. Source filenames, byte sizes and SHA-256 are in `assets_source/splash_manifest.json`. No personal reference photographs were transmitted to external services.
+
+## Mission 2 supplied portraits and original sound — 9 December 2026
+
+The twelve recognition portraits were explicitly requested by the user for this private gift. They were copied byte-for-byte, with source filenames/SHA-256/sizes in game/data/content/m02_gang.json. Gabri/Mich use the pre-existing *_ritagliata.png variants for their correct image; Sam uses the original sam1.jpeg unchanged. The other nine are the supplied PNG distractors. No replacement portrait, image edit, face identification or external upload was performed. These private supplied assets are separate from the CC0 provider material pipeline and are not represented as CC0 or original project portraits.
+
+The classroom meshes, exam-paper content, WASTED shader and presentation are original code/native geometry. Furniture reuses the already documented CC0 wood/metal/plaster/concrete textures. Generic students and lecturer are procedural figures, with no claimed real likeness. The neighbour's desk uses an aspect-preserved supplied recruited portrait.
+
+All default M02 sound effects and the classroom loop are original local PCM synthesis. The provenance/generator hash and measured sample statistics are in assets_source/audio/m02_manifest.json. No GTA audio, sampled copyrighted music, private voice messages or paid services were used. An explicitly assigned authorized AudioStream may replace the failure cue; no automatic private-audio discovery occurs.

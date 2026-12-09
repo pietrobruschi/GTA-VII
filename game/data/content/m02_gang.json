@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "license": "user-provided-private-use",
+  "note": "Images copied byte-for-byte; pre-existing cropped PNG variants and the original Sam JPEG are explicitly mapped. No generated replacement portraits. UI must never expose filenames/asset identifiers/correctness.",
+  "questions": [
+    {
+      "id": "gabri",
+      "display_name": "Gabri",
+      "images": [
+        {
+          "id": "gabri_1",
+          "path": "res://assets/minigames/gang_recognition/gabri/gabri1_ritagliata.png",
+          "correct": true,
+          "original_filename": "gabri1_ritagliata.png",
+          "sha256": "d9629fbbf06653eeab68e9d846427153092c3f282c68fe28f928911e6216437e",
+          "size": 310176
+        },
+        {
+          "id": "gabri_2",
+          "path": "res://assets/minigames/gang_recognition/gabri/gabri2.png",
+          "correct": false,
+          "original_filename": "gabri2.png",
+          "sha256": "34880707e1d451f61354e55e7f1b76c94e4b1046d6a9daed3758852da6065c13",
+          "size": 1341238
+        },
+        {
+          "id": "gabri_3",
+          "path": "res://assets/minigames/gang_recognition/gabri/gabri3.png",
+          "correct": false,
+          "original_filename": "gabri3.png",
+          "sha256": "e169867d6b0974d2aed8ca104ac7bfb2bfc4ee9240fe3641c38a9d732bb50ae9",
+          "size": 1337628
+        },
+        {
+          "id": "gabri_4",
+          "path": "res://assets/minigames/gang_recognition/gabri/gabri4.png",
+          "correct": false,
+          "original_filename": "gabri4.png",
+          "sha256": "311bb05da63b3495296743813c251d91ef5d4888a88be0422478f9b7529bae3c",
+          "size": 1313868
+        }
+      ]
+    },
+    {
+      "id": "mich",
+      "display_name": "Mich",
+      "images": [
+        {
+          "id": "mich_1",
+          "path": "res://assets/minigames/gang_recognition/mich/mich1_ritagliata.png",
+          "correct": true,
+          "original_filename": "mich1_ritagliata.png",
+          "sha256": "154a1bd642c1e23caa1707936d54f988ecb19fbc8810641681d49289e2e638cf",
+          "size": 272821
+        },
+        {
+          "id": "mich_2",
+          "path": "res://assets/minigames/gang_recognition/mich/mich2.png",
+          "correct": false,
+          "original_filename": "mich2.png",
+          "sha256": "603edceef8c14c4374c458c8476d6d5c32b884ecf09ae9a634e9f307ea86002c",
+          "size": 1323831
+        },
+        {
+          "id": "mich_3",
+          "path": "res://assets/minigames/gang_recognition/mich/mich3.png",
+          "correct": false,
+          "original_filename": "mich3.png",
+          "sha256": "d4a70a10e6c3ca94174b6de7fd981836e3070ee6f5f2ee0d3c9f0d78d367aea0",
+          "size": 1381297
+        },
+        {
+          "id": "mich_4",
+          "path": "res://assets/minigames/gang_recognition/mich/mich4.png",
+          "correct": false,
+          "original_filename": "mich4.png",
+          "sha256": "1633342d6b3e382930133c6eb2600f9c8b21ea1b6d68fe62df6f6880669dae0c",
+          "size": 1329024
+        }
+      ]
+    },
+    {
+      "id": "sam",
+      "display_name": "Sam",
+      "images": [
+        {
+          "id": "sam_1",
+          "path": "res://assets/minigames/gang_recognition/sam/sam1.jpeg",
+          "correct": true,
+          "original_filename": "sam1.jpeg",
+          "sha256": "9fbff52da973923835f35f15230d07a2897f3fdd38d70f5aba0ad6e038287ff7",
+          "size": 112096
+        },
+        {
+          "id": "sam_2",
+          "path": "res://assets/minigames/gang_recognition/sam/sam2.png",
+          "correct": false,
+          "original_filename": "sam2.png",
+          "sha256": "41c9de554f6d9632f6c43a3522ffb16d7faf93aaa58ca8d0751b96dd8b882ae1",
+          "size": 1725393
+        },
+        {
+          "id": "sam_3",
+          "path": "res://assets/minigames/gang_recognition/sam/sam3.png",
+          "correct": false,
+          "original_filename": "sam3.png",
+          "sha256": "35b573529fcae14ec7e2af904a2a342078b4c882f640033cbe117b99dd6eaf64",
+          "size": 1713973
+        },
+        {
+          "id": "sam_4",
+          "path": "res://assets/minigames/gang_recognition/sam/sam4.png",
+          "correct": false,
+          "original_filename": "sam4.png",
+          "sha256": "38df4d68953bbe206f7608455466d9f6dd181d1835302b884d9408f7bca2ec37",
+          "size": 1651356
+        }
+      ]
+    }
+  ]
+}

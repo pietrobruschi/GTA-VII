@@ -1,0 +1,51 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: Five original streams generated
+PASS: success PCM16 mono / 22050 Hz
+PASS: success nonempty duration within the cue brief
+PASS: success bounded unclipped peak
+PASS: success signal energy / DC offset
+PASS: success zero-valued faded boundaries
+PASS: success is a one-shot cue
+PASS: failure PCM16 mono / 22050 Hz
+PASS: failure nonempty duration within the cue brief
+PASS: failure bounded unclipped peak
+PASS: failure signal energy / DC offset
+PASS: failure zero-valued faded boundaries
+PASS: failure is a one-shot cue
+PASS: team PCM16 mono / 22050 Hz
+PASS: team nonempty duration within the cue brief
+PASS: team bounded unclipped peak
+PASS: team signal energy / DC offset
+PASS: team zero-valued faded boundaries
+PASS: team is a one-shot cue
+PASS: passed PCM16 mono / 22050 Hz
+PASS: passed nonempty duration within the cue brief
+PASS: passed bounded unclipped peak
+PASS: passed signal energy / DC offset
+PASS: passed zero-valued faded boundaries
+PASS: passed is a one-shot cue
+PASS: ambience PCM16 mono / 22050 Hz
+PASS: ambience nonempty duration within the cue brief
+PASS: ambience bounded unclipped peak
+PASS: ambience signal energy / DC offset
+PASS: ambience zero-valued faded boundaries
+PASS: Ambience has a full bounded seamless loop
+PASS: Existing master volume controls both players
+PASS: Playback voice count stays bounded
+PASS: success public method starts its expected cue
+PASS: failure public method starts its expected cue
+PASS: team public method starts its expected cue
+PASS: passed public method starts its expected cue
+PASS: Ambience starts
+PASS: Repeated ambience start reuses its player
+PASS: Scene pause automatically pauses mission audio
+PASS: Paused ambience playback clock stays frozen
+PASS: Resume continues ambience playback
+PASS: stop_ambience halts its loop
+PASS: Explicit authorized override is supported without filesystem searching
+PASS: stop_all stops and releases live stream references
+PASS: Playback can restart after stop_all
+PASS: No master bus mutation
+PASS: Tree teardown frees audio node and both players
+M02 AUDIO RESULT: 48 checks, 0 failures

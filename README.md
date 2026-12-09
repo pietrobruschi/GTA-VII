@@ -1,6 +1,6 @@
 # Grand Thesis Auto — Graduation Edition
 
-Private Godot graduation parody. The primary specification is [CODEX_MASTER_PROMPT.md](CODEX_MASTER_PROMPT.md); agent contracts are in [AGENTS.md](AGENTS.md). Mission 1 now uses acquired CC0 PBR environment materials, HDRI and prepared models. Mission 1 now also includes recognizable procedural parent details, a church and labeled Resegone, an explicit cartoon car theft, exam obstacles, crossing pedestrians and hittable sports balls. Two supplied illustrations provide 10-second transitions. Characters/car and geographic geometry remain stylized and provisional. Missions 2–4 and personal content are pending. The original playable milestone is preserved at `c884a50`; production integration is on `codex/graphics-overhaul`.
+Private Godot graduation parody. The primary specification is [CODEX_MASTER_PROMPT.md](CODEX_MASTER_PROMPT.md); agent contracts are in [AGENTS.md](AGENTS.md). Mission 1 now uses acquired CC0 PBR environment materials, HDRI and prepared models. Mission 1 now also includes recognizable procedural parent details, a church and labeled Resegone, an explicit cartoon car theft, exam obstacles, crossing pedestrians and hittable sports balls. Two supplied illustrations provide 10-second transitions. Characters/car and geographic geometry remain stylized and provisional. Mission 2 is playable through recognition of Gabri/Mich/Sam, WASTED/retry, the first-person last exam and the Mission 3 laboratory entry. Missions 3–4 and their personal content remain pending. The original playable milestone is preserved at `c884a50`; production integration is on `codex/graphics-overhaul`.
 
 Godot project root: `game/`. Engine verified here: **Godot 4.7.2 stable official (`ed1daf0bf`)**, standard GDScript build, **Forward+** renderer by default. No addons, package installation, accounts, network, Blender or paid services are required to play. Assets are included locally. Export templates must match **4.7.2.stable** exactly. Get the standard engine and matching templates from the [official Godot archive](https://godotengine.org/download/archive/); earlier/later engine versions are unverified.
 
@@ -34,7 +34,7 @@ $GodotExe = "C:\Tools\Godot\Godot_v4.7.2-stable_win64.exe"
 & $GodotExe --path game
 ```
 
-Choose **Gioca**, read the controls and view the Wimbledon transition (10 seconds, hold Space to skip). Greet the parents, approach the car and interact to start the staged theft. Drive to the village exit, then follow the fictional connector to Milan. The default journey needs 50 seconds of forward driving and actual distance; the car remains under player control. Steer around the exam barriers, watch the crossings and try hitting the rolling tennis/volleyball balls. R recovers into a clear bypass lane without losing progress. The villa illustration appears for 10 seconds before Piazza Leo. The university arrival is this prototype's endpoint; explore the plaza, pause, or begin again from the menu.
+Choose **Gioca**, read the controls and view the Wimbledon transition (10 seconds, hold Space to skip). Greet the parents, approach the car and interact to start the staged theft. Drive to the village exit, then follow the fictional connector to Milan. The default journey needs 50 seconds of forward driving and actual distance; the car remains under player control. Steer around the exam barriers, watch the crossings and try hitting the rolling tennis/volleyball balls. R recovers into a clear bypass lane without losing progress. The villa illustration appears for 10 seconds before Piazza Leo. At Piazza Leo, reach the Politecnico entrance and press E/Enter. Mission 2 loads the classroom: identify Gabri, Mich and Sam among four independently shuffled portraits each. Wrong choices trigger WASTED and reset only the attempt. Recruit all three, watch or skip the 13-second first-person examination, then reach the laboratory. The laboratory is the current endpoint; Mission 3 gameplay is pending.
 
 | Action | Keys |
 | --- | --- |
@@ -46,8 +46,9 @@ Choose **Gioca**, read the controls and view the Wimbledon transition (10 second
 | Pause / menu back | Esc |
 | Recover car | R |
 | Skip cinematic | Hold Space for 0.7s |
+| Portrait selection | Arrows / WASD, Enter, number keys 1–4, or mouse |
 
-All menus support keyboard focus. Progress and settings stay in the local Godot `user://` folder. Checkpoint restart safely replays the current mission boundary. Raw reference photographs/video are absent and ignored by Git; no real likenesses are used. Every placeholder remains labeled.
+All menus support keyboard focus. Progress and settings stay in the local Godot `user://` folder. Checkpoint restart safely replays the current mission boundary. Raw reference photographs/video stay outside Git. The twelve explicitly supplied Mission 2 portraits and two splash illustrations are included as approved private-game assets, unchanged. Procedural people and location geometry remain stylized; unprovided content stays labeled.
 
 Verification:
 
@@ -72,7 +73,22 @@ GTA_LOCAL_STATE_DIR=/tmp/gta-revision-capture bash tools/run_nvidia.sh --renderi
 
 The second command captures 12 real native-1080p viewports in `artifacts/revision_m01/`. Its report explicitly identifies staged impact/camera fixtures. Full keyboard playthrough screenshots remain under `artifacts/screenshots/`. Edit exam placeholder names only in `game/data/content/m01_road_events.json`; the supplied illustrations and their hashes are listed separately in `assets_source/splash_manifest.json`.
 
-The fixed-FPS headless runner advances the full 50 seconds of gameplay simulation quickly; it is not a performance measurement. It checks real physics and key events, wrong/corrupt save input, repeated interactions, camera/world collision, pause, skip, recovery, restart and the complete Mission 1 transition. Missions 2/3 mechanics are future work, so their minigames are not claimed tested. On Windows the same smoke command works with `& $GodotExe`.
+The fixed-FPS headless runner advances the full 50 seconds of gameplay simulation quickly; it is not a performance measurement. It checks real physics and key events, wrong/corrupt save input, repeated interactions, camera/world collision, pause, skip, recovery, restart and the complete Mission 1 transition. Mission 2 has its own integration suite below. Mission 3 quiz/robot mechanics are not implemented or claimed tested. On Windows the same smoke command works with `& $GodotExe`.
+
+Mission 2 can be launched directly for development testing:
+
+```bash
+bash tools/run_nvidia.sh -- --dev-scene=classroom
+```
+
+Use `-- --dev-scene=piazza` to test the real entrance interaction. The twelve original portraits are mapped explicitly in `game/data/content/m02_gang.json`: existing cropped PNG variants for Gabri/Mich, the unchanged Sam JPEG and nine PNG distractors. No replacement portrait was generated or edited. Filenames/correctness are never displayed by the interface.
+
+```bash
+GTA_LOCAL_STATE_DIR=/tmp/gta-m02-check bash tools/qa/m02.sh headless
+GTA_LOCAL_STATE_DIR=/tmp/gta-m02-capture bash tools/run_nvidia.sh --rendering-method forward_plus --rendering-driver vulkan --script res://tests/m02_test.gd -- --m02-capture
+```
+
+Real screenshots and measured frame reports are in `artifacts/m02/`; the entrance's last-metres spawn is an explicit QA fixture. Normal attempts, feedback, exam and transitions use production timings. The optional `bash tools/qa/m02.sh movie` records a real in-engine AVI at fixed30 simulation; it is a recording mode, not a performance benchmark. See [the Mission 2 implementation report](docs/MISSION_02_IMPLEMENTATION.md) for reproduction, test scope and limitations.
 
 Reproduce or verify the production assets (Python standard library; Blender **5.3.0** only for model regeneration):
 
@@ -94,7 +110,7 @@ bash tools/qa/compare_images.sh
 
 The benchmark checks GPU identity, native render size and camera transforms. It preserves existing evidence. The comparisons use real captured viewports; original is left, upgraded is right. Stored measurements include frame-time percentiles, draw calls, geometry and memory, with renderer differences and limitations disclosed.
 
-Graphical verification and ten actual viewport screenshots (requires a display, no fixed FPS):
+Mission 1 graphical verification and twelve actual viewport screenshots (requires a display, no fixed FPS):
 
 ```bash
 GTA_LOCAL_STATE_DIR=/tmp/gta-capture bash tools/qa/capture.sh
@@ -120,7 +136,7 @@ bash tools/build/export.sh
 
 On Windows, set `$env:GODOT_BIN = $GodotExe`, then `powershell -ExecutionPolicy Bypass -File tools/build/export.ps1`. Desktop outputs are `exports/linux/GrandThesisAuto.x86_64` and `exports/windows/GrandThesisAuto.exe` with their `.pck` files. The build helper explicitly fails when required templates are absent. No standalone executable has been validated at this gate; templates are missing in this environment.
 
-Development builds also accept `-- --dev-scene=village` (or `piazza`, `lab`, `graduation`) for scene selection; `-- --dev-fast` shortens the road solely for iteration. Both switches are guarded by `OS.is_debug_build()` and do not change release gameplay.
+Development builds also accept `-- --dev-scene=village` (or `piazza`, `classroom`, `lab`, `graduation`) for scene selection; `-- --dev-fast` shortens the road solely for iteration. Both switches are guarded by `OS.is_debug_build()` and do not change release gameplay.
 
 Runtime evidence and build status are recorded in [docs/PROGRESS.md](docs/PROGRESS.md) and [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md). Generated exports and screenshots stay ignored by Git.
 

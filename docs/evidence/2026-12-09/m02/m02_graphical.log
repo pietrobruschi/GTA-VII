@@ -1,0 +1,174 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.312 - Forward+ - Using Device #1: NVIDIA - NVIDIA GeForce GTX 1650 with Max-Q Design
+
+M02 QA ENGINE: 4.7.2-stable (official); GPU=NVIDIA GeForce GTX 1650 with Max-Q Design; renderer=forward_plus; graphical=true; movie=false
+PASS: Legacy v1 checkpoint remains valid without completed_missions
+PASS: New save restores recruited gang and idempotent completion flags
+PASS: Corrupt completion data is rejected without partial state changes
+PASS: Corrupt completion data is rejected without partial state changes
+PASS: Corrupt completion data is rejected without partial state changes
+PASS: Missing required portrait prevents production-ready catalog
+PASS: Missing-asset diagnostic reports the exact filename
+PASS: Missing image cannot expose a partial playable catalog
+PASS: Existing walkable Piazza exposes its university entrance interaction
+PASS: Keyboard walking reaches the entrance from a last-metres spawn fixture
+PASS: Entrance E locks movement and repeated interaction before fading
+PASS: Entrance transition ignores movement input
+PASS: University entrance displays an existing customized loading screen
+PASS: Native1920x1080 capture: 00_entrance_loading
+PASS: Actual gameplay viewport saved: 00_entrance_loading
+PASS: Playable Mission 2 classroom and panel are available
+PASS: Classroom begins at the Mission 2 introduction checkpoint
+PASS: All twelve unchanged supplied portraits preload before recognition
+PASS: Classroom ambience starts locally
+PASS: Native1920x1080 capture: 01_introduction
+PASS: Actual gameplay viewport saved: 01_introduction
+PASS: Intro Enter starts the first recognition question
+PASS: Native1920x1080 capture: 02_gabri_question
+PASS: Actual gameplay viewport saved: 02_gabri_question
+PASS: Visible interface exposes no filenames, asset IDs or correctness identifiers
+PASS: Native1920 interface displays one row of four images
+PASS: Right arrow moves visible selection
+PASS: Escape pauses the recognition interface
+PASS: Paused UI does not move portrait selection
+PASS: Resume restores focus to the selected portrait
+PASS: 1280px interface switches to responsive2x2 cards
+PASS: WASD navigation moves by grid rows
+PASS: Enter confirms the selected correct portrait
+PASS: Held/repeated Enter cannot answer the next question
+PASS: Releasing Enter rearms the next question
+PASS: Requested correct/distractor choice exists in the randomized layout
+PASS: Actual mouse click can select a distractor and trigger WASTED
+PASS: Failure after recruitment returns directly to Gabri with empty gang
+PASS: Requested correct/distractor choice exists in the randomized layout
+PASS: Distractor 1 on question1 fails immediately and locks input
+PASS: WASTED audiovisual impact is synchronized once despite repeated selections
+PASS: Native1920x1080 capture: 04_wasted
+PASS: Actual gameplay viewport saved: 04_wasted
+PASS: Pause freezes both WASTED effects and retry countdown
+PASS: WASTED automatically starts a new unlimited attempt
+PASS: Retry resets all recruitment and increments exactly one attempt
+PASS: Retry removes grayscale and failure overlay before input resumes
+PASS: Retry never reveals correct-answer IDs or filenames
+PASS: Requested correct/distractor choice exists in the randomized layout
+PASS: Distractor 2 on question1 fails immediately and locks input
+PASS: WASTED audiovisual impact is synchronized once despite repeated selections
+PASS: WASTED automatically starts a new unlimited attempt
+PASS: Retry resets all recruitment and increments exactly one attempt
+PASS: Retry removes grayscale and failure overlay before input resumes
+PASS: Retry never reveals correct-answer IDs or filenames
+PASS: Requested correct/distractor choice exists in the randomized layout
+PASS: Distractor 3 on question1 fails immediately and locks input
+PASS: WASTED audiovisual impact is synchronized once despite repeated selections
+PASS: WASTED automatically starts a new unlimited attempt
+PASS: Retry resets all recruitment and increments exactly one attempt
+PASS: Retry removes grayscale and failure overlay before input resumes
+PASS: Retry never reveals correct-answer IDs or filenames
+PASS: Requested correct/distractor choice exists in the randomized layout
+PASS: Requested correct/distractor choice exists in the randomized layout
+PASS: Distractor 1 on question2 fails immediately and locks input
+PASS: WASTED audiovisual impact is synchronized once despite repeated selections
+PASS: WASTED automatically starts a new unlimited attempt
+PASS: Retry resets all recruitment and increments exactly one attempt
+PASS: Retry removes grayscale and failure overlay before input resumes
+PASS: Retry never reveals correct-answer IDs or filenames
+PASS: Requested correct/distractor choice exists in the randomized layout
+PASS: Requested correct/distractor choice exists in the randomized layout
+PASS: Distractor 2 on question2 fails immediately and locks input
+PASS: WASTED audiovisual impact is synchronized once despite repeated selections
+PASS: WASTED automatically starts a new unlimited attempt
+PASS: Retry resets all recruitment and increments exactly one attempt
+PASS: Retry removes grayscale and failure overlay before input resumes
+PASS: Retry never reveals correct-answer IDs or filenames
+PASS: Requested correct/distractor choice exists in the randomized layout
+PASS: Requested correct/distractor choice exists in the randomized layout
+PASS: Distractor 3 on question2 fails immediately and locks input
+PASS: WASTED audiovisual impact is synchronized once despite repeated selections
+PASS: WASTED automatically starts a new unlimited attempt
+PASS: Retry resets all recruitment and increments exactly one attempt
+PASS: Retry removes grayscale and failure overlay before input resumes
+PASS: Retry never reveals correct-answer IDs or filenames
+PASS: Requested correct/distractor choice exists in the randomized layout
+PASS: Requested correct/distractor choice exists in the randomized layout
+PASS: Requested correct/distractor choice exists in the randomized layout
+PASS: Distractor 1 on question3 fails immediately and locks input
+PASS: WASTED audiovisual impact is synchronized once despite repeated selections
+PASS: WASTED automatically starts a new unlimited attempt
+PASS: Retry resets all recruitment and increments exactly one attempt
+PASS: Retry removes grayscale and failure overlay before input resumes
+PASS: Retry never reveals correct-answer IDs or filenames
+PASS: Requested correct/distractor choice exists in the randomized layout
+PASS: Requested correct/distractor choice exists in the randomized layout
+PASS: Requested correct/distractor choice exists in the randomized layout
+PASS: Distractor 2 on question3 fails immediately and locks input
+PASS: WASTED audiovisual impact is synchronized once despite repeated selections
+PASS: WASTED automatically starts a new unlimited attempt
+PASS: Retry resets all recruitment and increments exactly one attempt
+PASS: Retry removes grayscale and failure overlay before input resumes
+PASS: Retry never reveals correct-answer IDs or filenames
+PASS: Requested correct/distractor choice exists in the randomized layout
+PASS: Requested correct/distractor choice exists in the randomized layout
+PASS: Requested correct/distractor choice exists in the randomized layout
+PASS: Distractor 3 on question3 fails immediately and locks input
+PASS: WASTED audiovisual impact is synchronized once despite repeated selections
+PASS: WASTED automatically starts a new unlimited attempt
+PASS: Retry resets all recruitment and increments exactly one attempt
+PASS: Retry removes grayscale and failure overlay before input resumes
+PASS: Retry never reveals correct-answer IDs or filenames
+PASS: Independent new attempts vary the visible layout for gabri
+PASS: Independent new attempts vary the visible layout for mich
+PASS: Independent new attempts vary the visible layout for sam
+PASS: Requested correct/distractor choice exists in the randomized layout
+PASS: Playable Mission 2 classroom and panel are available
+PASS: Checkpoint restart reconstructs Mission2 intro without replaying Mission1
+PASS: Requested correct/distractor choice exists in the randomized layout
+PASS: Correct answer recruits the next friend exactly once
+PASS: Recruitment counter and slots update immediately
+PASS: Native1920x1080 capture: 03_correct_answer
+PASS: Actual gameplay viewport saved: 03_correct_answer
+PASS: Correct feedback advances without a confirmation screen
+PASS: Requested correct/distractor choice exists in the randomized layout
+PASS: Correct answer recruits the next friend exactly once
+PASS: Recruitment counter and slots update immediately
+PASS: Correct feedback advances without a confirmation screen
+PASS: Requested correct/distractor choice exists in the randomized layout
+PASS: Correct answer recruits the next friend exactly once
+PASS: Recruitment counter and slots update immediately
+PASS: Three correct choices present the complete gang
+PASS: Native1920x1080 capture: 05_gang_complete
+PASS: Actual gameplay viewport saved: 05_gang_complete
+PASS: Gabri, Mich and Sam are all recruited in the required order
+PASS: Team presentation automatically starts the examination cinematic
+PASS: Exam begins from the protagonist's seated first-person camera
+PASS: Native1920x1080 capture: 06a_exam_begin
+PASS: Actual gameplay viewport saved: 06a_exam_begin
+PASS: Struggle shot shows the initially unanswered paper
+PASS: Native1920x1080 capture: 06b_exam_struggle
+PASS: Actual gameplay viewport saved: 06b_exam_struggle
+PASS: First-person head turn looks at a recruited friend's completed paper
+PASS: Native1920x1080 capture: 06c_exam_friend
+PASS: Actual gameplay viewport saved: 06c_exam_friend
+PASS: Copy phase progressively writes the own examination paper
+PASS: Native1920x1080 capture: 06d_exam_copy
+PASS: Actual gameplay viewport saved: 06d_exam_copy
+PASS: Natural thirteen-second exam reaches MISSION PASSED
+PASS: Natural cinematic keeps its production13s duration and fully written final paper
+PASS: Mission completion is deferred until the passed presentation ends
+PASS: Native1920x1080 capture: 07_mission_passed
+PASS: Actual gameplay viewport saved: 07_mission_passed
+PASS: Passed presentation automatically marks mission complete
+PASS: Mission2 completion and laboratory checkpoint persist exactly once
+PASS: Repeated completion cannot emit duplicate mission success
+PASS: Mission2 departure fade opens the customized Mission3 loading screen
+PASS: Native1920x1080 capture: 08_lab_loading
+PASS: Actual gameplay viewport saved: 08_lab_loading
+PASS: Laboratory entry receives completed Mission2 and the recruited gang
+PASS: Restarting from disk retains Mission2 completion and the Mission3 boundary
+PASS: Playable Mission 2 classroom and panel are available
+PASS: Requested correct/distractor choice exists in the randomized layout
+PASS: Requested correct/distractor choice exists in the randomized layout
+PASS: Requested correct/distractor choice exists in the randomized layout
+PASS: Holding Space skips the examination into the passed presentation
+PASS: Exam skip applies the same fully written final pose as natural completion
+PASS: Rapid skips complete one mission run and preserve idempotent saved completion
+M02 QA RESULT: 169 assertions, 0 failures, 111.67s wall time

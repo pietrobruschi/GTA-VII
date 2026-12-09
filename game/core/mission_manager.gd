@@ -17,5 +17,6 @@ func complete_mission(id: StringName) -> bool:
 	if completed.get(id, false):
 		return false
 	completed[id] = true
+	GameState.mark_mission_completed(id)
 	mission_completed.emit(id)
 	return true

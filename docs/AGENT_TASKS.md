@@ -1,5 +1,31 @@
 # Agent task board — integration gate G0/G1
 
+## Mission 2 — implementation batch, 8–9 December 2026
+
+The full user request is preserved in MISSION_02_BRIEF.md. Existing Mission 1 is preserved; only the university destination now activates M02 at its entrance. These are actual delegated tasks with exclusive shared-checkout ownership; A0 performs integration and all GPU work. An interrupted agent run was resumed; no missing work was claimed complete.
+
+| Owner / exclusive files | Dependencies and interface | Deliverable / acceptance | Actual handoff |
+| --- | --- | --- | --- |
+| B m02_logic: gang_catalog.gd, gang_session.gd, catalog test | Explicit twelve-original manifest; no presentation dependency | Atomic image/config validation; private RNG; per-question shuffles; underlying-ID correctness; retry/recruitment locks | 433 actual engine checks passed |
+| C m02_presentation: game/ui/m02 | GangPanel signals/methods in AGENTS; A0 owns timing/audio | Responsive four cards /2×2, aspect preservation, slots, keyboard/mouse/latches, correct/team feedback and screen-wide WASTED | 17 isolated UI checks passed; integrated QA below |
+| D m02_exam_stage: game/cinematics/m02 | Fixed ExamStage API; root owns 13s completion/skip/routing | Rich daylit classroom; rounded PBR furniture, papers, red sleeves/hands/pen, four first-person phases, progressive copying and meow cues | 22 actual engine checks passed; eye displacement<=0.081m; 913 static meshes merged to51 batches |
+| E m02_logic second assignment: game/audio/m02, audio manifest | Mission-local player API, existing master bus | Original success/failure/team/passed/ambience PCM, pause, bounded voices, safe stop, explicit optional authorized override | 48 actual playback/PCM checks passed; no borrowed game audio |
+| F m02_presentation second assignment: new m02 tests/launcher | Production interfaces only; no implementation changes | Entrance/key/mouse path; all9 wrong choices; input/pause/retry; natural exam/skip; save compatibility; native1080 screenshots/report/movie mode | 145 headless and169 measured graphical assertions passed; A0 owns final captures/packaging |
+| A0 lead: mission02, plaza activation, resources, router/UI/save, manifest/portraits, docs/Git | All handoffs above; keep existing user project.godot unchanged | Entry fade/loading/preload; complete mission state machine; checkpoint/completion persistence; M03 lab entry only; regress M01, visual review and offline pack | M01 regression122 headless/134 full graphical assertions passed; final evidence in PROGRESS |
+
+Next scope remains Mission 3 quiz/robot/companion after its brief and content, followed by Mission 4. Do not relaunch the historical M02 plan below; it was superseded by this twelve-portrait request and is now implemented.
+
+### Next batch after the Mission 2 gate (proposed, not launched)
+
+| Responsibility / exclusive ownership | Dependencies and interface | Deliverable and acceptance criteria |
+| --- | --- | --- |
+| A0 lead: core/shared content/docs/config | Preserve the accepted M01/M02 routes and saved friend IDs; review the next user brief | Freeze M03 interfaces and content ownership; integrate without changing the existing exam. Missing personal questions use explicitly labeled fixtures |
+| Robot agent: game/characters/robot, designated assets_source/characters | Authorized robot reference if available; CompanionController.follow(target)/stop; world CompanionSpawn | Original articulated robot variants and following with obstacle/catch-up safety; independently tested state restoration and scene teardown |
+| M03 logic agent: game/missions/m03, designated m03 content | Frozen robot/door/UI APIs; exactly3 validated questions; shared state read-only until lead integration | Door, retryable quiz, activation, deterministic non-graphic duel and completion; skip applies final state once; no fabricated personal facts |
+| QA/release agent: designated game/tests/m03*, tools/qa and build helpers | Reviewed interfaces; A0 allocates GPU; matching export templates when available | Regress M01/M02; natural/skip/pause/restart/companion tests through M04 stub; real screenshots and separate standalone offline/Windows status |
+
+Do not treat these planned assignments as completed or started. Mission4 story/content requires its own brief; geographic/hero-art production remains separate.
+
 ## Mission 1 corrections — 8 December 2026
 
 Actual parallel assignments on the existing production branch, with exclusive shared-checkout ownership. A0 preserves the pre-existing editor changes to project.godot outside its commit and serializes all GPU runs.
@@ -40,7 +66,7 @@ All agents read the full master specification and persistent contracts. Actual o
 
 Each handoff must list changed files, exact API, verification commands/results, assumptions and blockers. A4 owns only `game/vehicles/` and `game/missions/m01/`. A8 owns only `game/tests/`, `tools/qa/`, `tools/build/`. Geography tooling is exclusively A2; content and root docs A0. Subagents report actual evidence, never assume runtime success.
 
-## Next controlled batch (not launched)
+## Historical next-batch plan (M02 superseded above)
 
 Freeze this gate and obtain visual feedback before detailed final models. Missing personal inputs must still use labeled fixtures. A0 remains sole writer of scene routing/config and integrates the next scene IDs after acceptance.
 

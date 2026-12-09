@@ -24,7 +24,8 @@ func _ready() -> void:
 		MissionManager.set_objective(&"prototype_endpoint", "Piazza Leonardo · esplora il blocco. Missione 2 in sviluppo.")
 		UI.show_banner("BENVENUTO A MILANO", "Prima vertical slice completata · Missione 2 in sviluppo", 5.0)
 	else:
-		MissionManager.set_objective(&"prototype_endpoint", "Laboratorio · anteprima. Missione 3 in sviluppo.")
+		MissionManager.set_objective(&"robot_entry", "Il robot · Esplora il laboratorio. La prossima missione è in preparazione.")
+		UI.show_banner("03 / IL ROBOT", "Laboratorio di ricerca · Missione in preparazione", 5.0)
 	var goal := Interactable.new()
 	goal.name = "PrototypeEndpoint"
 	goal.prompt_text = "E / Invio · Stato del prototipo"
@@ -37,4 +38,4 @@ func _process(_delta: float) -> void:
 		UI.set_navigation(world.get_node("Markers/Objective").global_position, player.global_position, player.get_camera().global_rotation.y)
 
 func _show_status(_actor: Node3D) -> void:
-	UI.set_subtitle("PROTOTIPO", "Missioni 2–4 in sviluppo. Esc: menu o ricomincia la partenza. Nessun contenuto personale definitivo.")
+	UI.set_subtitle("IL ROBOT", "Sei arrivato al laboratorio. La Missione 3 è in preparazione. Esc: pausa e checkpoint.")
