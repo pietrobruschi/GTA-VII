@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: Pack exposes the real university entrance
+PASS: Packed entrance activates and disables movement
+PASS: Pack displays its local classroom loading artwork
+PASS: Pack loads the Mission2 classroom
+PASS: All twelve portrait remaps preload from the PCK
+PASS: Pack has no missing-image or integrity diagnostics
+PASS: Packed recognition recruits friend 1
+PASS: Packed recognition recruits friend 2
+PASS: Packed recognition recruits friend 3
+PASS: Packed mission presents the complete gang
+PASS: Packed classroom starts the first-person examination
+PASS: Packed exam skip applies written answers and passed presentation
+PASS: Pack persists Mission2 completion exactly once
+PASS: Pack displays the Politecnico loading illustration
+PASS: Pack reaches the playable Mission3 entry
+PASS: Exported checkpoint restores the recruited gang and laboratory
+PASS: All three packed quiz answers advance to the duel
+PASS: Packed duel unlocks the companion
+PASS: Pack displays the boss and robot illustration
+PASS: Packed finale restores the follower
+M02–M03 PACK RESULT: 20 checks, 0 failures

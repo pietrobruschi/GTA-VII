@@ -1,5 +1,17 @@
 # Implementation evidence
 
+## Mission 3 — accepted 12 December 2026
+
+Implemented the user's lab mission after checkpoint d1db1d0 on codex/graphics-overhaul. The Politecnico shirt image opens the lab and the boss-with-robot image follows its exit. Both supplied PNGs match their originals byte for byte. The nearby robot starts the three-question minigame. Every listed option advances, with the supplied equation and word-count placeholders retained in m03_quiz.json.
+
+The original robot meshes use the light housing, face display, articulated dark joints and ribbed body from the local video reference. An original circular equipment interface precedes a staged pulse at the second robot. Natural completion and skip both unlock the follower once. Player control resumes for the walk to the lab exit. The robot respawns and follows in the temporary graduation space, including after a checkpoint restart.
+
+Actual parallel work covered the lab, robot and panel in exclusive paths. A0 completed integration and validation after interrupted agent runs. Final verification passed with process exit0 and zero failures:29 Mission3 headless assertions,34 graphical assertions,8 companion physics checks,125 Mission1 regression assertions and145 Mission2 regression assertions. All nine answer positions are covered through three full quiz runs. Follower tests include wall/corner routing, stop, pause, supported catch-up, disabled state and teardown. The lab floor/clearance checks also passed. The exported PCK ran from /tmp and passed20 checks covering Mission2 through Mission3 and the next-space follower.
+
+Ten actual1280×720 PNG captures are saved under artifacts/m03. A0 inspected the questions, robot view, selector, pulse and following. The final graduation HUD capture was refreshed after correcting its objective setup. This session used Intel ADL GT2/Mesa23.2.1/OpenGL Compatibility. The host NVIDIA driver is unavailable. No new frame-rate claim is made. Evidence and normalized logs are in docs/evidence/2026-12-12/m03.
+
+The source ZIP and engine-run PCK are updated locally. The two thesis placeholders, stylized models, temporary Mission4 and standalone-template/Windows validation limits are recorded in MISSION_03_IMPLEMENTATION. The user's existing project.godot remains byte-for-byte unchanged, SHA256832fe994f6097fefaf57a743bcea28bde5fc274baec0499aa2e96e519858be62, and is excluded from the implementation commit. All work stays local.
+
 ## Village snow and supplied character recordings — accepted 9 December 2026
 
 Implemented the latest request after Mission2 checkpoint3a62926. Three actual parallel agents owned village weather, supplied-audio preparation/controller and typed road encounters; A0 reviewed and integrated UI/mission hooks, all GPU work, packaging and documentation. Exclusive scopes/contracts/handoffs are in AGENT_TASKS. User project.godot remains byte-for-byte unchanged (SHA256832fe994f6097fefaf57a743bcea28bde5fc274baec0499aa2e96e519858be62), excluded from this implementation commit. No remote writes or external audio transfer occurred.

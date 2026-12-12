@@ -1,6 +1,6 @@
 # Grand Thesis Auto — Graduation Edition
 
-Private Godot graduation parody. The primary specification is [CODEX_MASTER_PROMPT.md](CODEX_MASTER_PROMPT.md); agent contracts are in [AGENTS.md](AGENTS.md). Mission 1 now uses acquired CC0 PBR environment materials, HDRI and prepared models. Mission 1 now also includes recognizable procedural parent details, a church and labeled Resegone, an explicit cartoon car theft, exam obstacles, crossing pedestrians and hittable sports balls. Two supplied illustrations provide 10-second transitions. Characters/car and geographic geometry remain stylized and provisional. Mission 2 is playable through recognition of Gabri/Mich/Sam, WASTED/retry, the first-person last exam and the Mission 3 laboratory entry. Missions 3–4 and their personal content remain pending. The original playable milestone is preserved at `c884a50`; production integration is on `codex/graphics-overhaul`.
+Private Godot graduation parody. The primary specification is [CODEX_MASTER_PROMPT.md](CODEX_MASTER_PROMPT.md); agent contracts are in [AGENTS.md](AGENTS.md). Mission 1 now uses acquired CC0 PBR environment materials, HDRI and prepared models. Mission 1 now also includes recognizable procedural parent details, a church and labeled Resegone, an explicit cartoon car theft, exam obstacles, crossing pedestrians and hittable sports balls. The supplied illustrations provide 10-second transitions. Characters/car and geographic geometry remain stylized and provisional. Mission 2 is playable through recognition of Gabri/Mich/Sam, WASTED/retry, the first-person last exam and the Mission 3 laboratory entry. Mission 3 adds the robotics lab, three questions and a persistent robot companion. Mission 4 is a temporary final space. The original playable milestone is preserved at `c884a50`; production integration is on `codex/graphics-overhaul`.
 
 Latest revision,9 December: the initial village has falling snow and ground/road accumulation. The three supplied recordings are integrated locally: recurring miao during exploration/driving, alternating miao/yuppi for passed road exams and ball hits, repeated meows for pedestrian impacts, yuppi for correct portraits and repeated meows for WASTED. Voice playback pauses with the game and queues close events. See [winter/audio implementation and tests](docs/WINTER_AND_VOICE.md).
 
@@ -36,7 +36,7 @@ $GodotExe = "C:\Tools\Godot\Godot_v4.7.2-stable_win64.exe"
 & $GodotExe --path game
 ```
 
-Choose **Gioca**, read the controls and view the Wimbledon transition (10 seconds, hold Space to skip). Greet the parents, approach the car and interact to start the staged theft. Drive to the village exit, then follow the fictional connector to Milan. The default journey needs 50 seconds of forward driving and actual distance; the car remains under player control. Steer around the exam barriers, watch the crossings and try hitting the rolling tennis/volleyball balls. R recovers into a clear bypass lane without losing progress. The villa illustration appears for 10 seconds before Piazza Leo. At Piazza Leo, reach the Politecnico entrance and press E/Enter. Mission 2 loads the classroom: identify Gabri, Mich and Sam among four independently shuffled portraits each. Wrong choices trigger WASTED and reset only the attempt. Recruit all three, watch or skip the 13-second first-person examination, then reach the laboratory. The laboratory is the current endpoint; Mission 3 gameplay is pending.
+Choose **Gioca**, read the controls and view the Wimbledon transition (10 seconds, hold Space to skip). Greet the parents, approach the car and interact to start the staged theft. Drive to the village exit, then follow the fictional connector to Milan. The default journey needs 50 seconds of forward driving and actual distance; the car remains under player control. Steer around the exam barriers, watch the crossings and try hitting the rolling tennis/volleyball balls. R recovers into a clear bypass lane without losing progress. The villa illustration appears for 10 seconds before Piazza Leo. At Piazza Leo, reach the Politecnico entrance and press E/Enter. Mission 2 loads the classroom: identify Gabri, Mich and Sam among four independently shuffled portraits each. Wrong choices trigger WASTED and reset only the attempt. Recruit all three, watch or skip the 13-second first-person examination, then reach the laboratory. The Politecnico shirt illustration introduces the lab. Walk to the nearest robot and press E or Enter. Any answer advances each of the three questions. After the staged duel, walk to the marked exit with the companion. The boss-and-robot illustration leads to the temporary graduation space, where the companion continues to follow.
 
 | Action | Keys |
 | --- | --- |
@@ -50,7 +50,7 @@ Choose **Gioca**, read the controls and view the Wimbledon transition (10 second
 | Skip cinematic | Hold Space for 0.7s |
 | Portrait selection | Arrows / WASD, Enter, number keys 1–4, or mouse |
 
-All menus support keyboard focus. Progress and settings stay in the local Godot `user://` folder. Checkpoint restart safely replays the current mission boundary. Raw reference photographs/video stay outside Git. The twelve explicitly supplied Mission 2 portraits and two splash illustrations are included as approved private-game assets, unchanged. Procedural people and location geometry remain stylized; unprovided content stays labeled.
+All menus support keyboard focus. Progress and settings stay in the local Godot `user://` folder. Checkpoint restart safely replays the current mission boundary. Raw reference photographs/video stay outside Git. The twelve explicitly supplied Mission 2 portraits and four splash illustrations are included as approved private-game assets, unchanged. Procedural people and location geometry remain stylized; unprovided content stays labeled.
 
 Verification:
 
@@ -75,7 +75,7 @@ GTA_LOCAL_STATE_DIR=/tmp/gta-revision-capture bash tools/run_nvidia.sh --renderi
 
 The second command captures 12 real native-1080p viewports in `artifacts/revision_m01/`. Its report explicitly identifies staged impact/camera fixtures. Full keyboard playthrough screenshots remain under `artifacts/screenshots/`. Edit exam placeholder names only in `game/data/content/m01_road_events.json`; the supplied illustrations and their hashes are listed separately in `assets_source/splash_manifest.json`.
 
-The fixed-FPS headless runner advances the full 50 seconds of gameplay simulation quickly; it is not a performance measurement. It checks real physics and key events, wrong/corrupt save input, repeated interactions, camera/world collision, pause, skip, recovery, restart and the complete Mission 1 transition. Mission 2 has its own integration suite below. Mission 3 quiz/robot mechanics are not implemented or claimed tested. On Windows the same smoke command works with `& $GodotExe`.
+The fixed-FPS headless runner advances the full 50 seconds of gameplay simulation quickly; it is not a performance measurement. It checks real physics and key events, wrong/corrupt save input, repeated interactions, camera/world collision, pause, skip, recovery, restart and the complete Mission 1 transition. Mission 2 has its own integration suite below. On Windows the same smoke command works with `& $GodotExe`.
 
 Mission 2 can be launched directly for development testing:
 
@@ -91,6 +91,15 @@ GTA_LOCAL_STATE_DIR=/tmp/gta-m02-capture bash tools/run_nvidia.sh --rendering-me
 ```
 
 Real screenshots and measured frame reports are in `artifacts/m02/`; the entrance's last-metres spawn is an explicit QA fixture. Normal attempts, feedback, exam and transitions use production timings. The optional `bash tools/qa/m02.sh movie` records a real in-engine AVI at fixed30 simulation; it is a recording mode, not a performance benchmark. See [the Mission 2 implementation report](docs/MISSION_02_IMPLEMENTATION.md) for reproduction, test scope and limitations.
+
+For Mission 3, open the lab directly or run the integration test from the repository root.
+
+```bash
+bash tools/godot.sh -- --dev-scene=lab
+GTA_LOCAL_STATE_DIR=/tmp/gta-m03-check bash tools/godot.sh --headless --fixed-fps 60 --script res://tests/m03_test.gd
+```
+
+The equation and thesis word count are editable placeholders in `game/data/content/m03_quiz.json`. Quiz controls include arrows, WASD, Enter, 1–3 and mouse. Hold Space to skip the duel or a loading illustration.
 
 Reproduce or verify the production assets (Python standard library; Blender **5.3.0** only for model regeneration):
 

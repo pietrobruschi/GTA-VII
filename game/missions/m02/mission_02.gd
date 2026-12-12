@@ -140,7 +140,7 @@ func _on_cinematic_finished(id: StringName) -> void:
 	elif id == &"m02_passed" and state == State.MISSION_PASSED:
 		_complete_mission()
 	elif id == &"m02_departure_fade" and state == State.TRANSITION:
-		SceneRouter.go_to_with_splash(&"lab", &"wimbledon")
+		SceneRouter.go_to_with_splash(&"lab", &"politecnico")
 
 func _complete_mission() -> void:
 	if completed or _leaving:
@@ -150,7 +150,7 @@ func _complete_mission() -> void:
 	state = State.TRANSITION
 	MissionManager.complete_mission(&"m02")
 	GameState.friend_ids.assign(session.get("friend_ids"))
-	GameState.mission_id = &"m03_pending"
+	GameState.mission_id = &"m03"
 	GameState.objective_id = &"robot_entry"
 	GameState.checkpoint = &"lab"
 	GameState.save_checkpoint()

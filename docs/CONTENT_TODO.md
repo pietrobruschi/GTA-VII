@@ -1,11 +1,11 @@
 # Content integration checklist
 
-No original personal photo/video references are in this checkout. The two splash illustrations explicitly supplied on 8 December are included as approved game artwork; hashes and intended private use are recorded in `assets_source/splash_manifest.json`. Father/mother details follow the user's directions without inferring facial identities. Gameplay work proceeds with original anonymous geometry and explicitly provisional dialogue. `game/data/content/people.json`, `project.json`, and `quiz.json` separate content from mechanics. Quiz contains exactly three labeled generic placeholders; M03 is not implemented in this milestone. Mission2 now integrates the twelve explicitly supplied Gabri/Mich/Sam portraits unchanged; its classroom lecturer/students remain generic, without invented personal identities.
+The supplied loading illustrations and their intended private use are recorded in `assets_source/splash_manifest.json`. Raw personal reference files stay outside Git. Mission 2 uses the twelve supplied portraits. Mission 3 uses the supplied quiz in `m03_quiz.json` and stylized models informed by the local robot video. The classroom lecturer and students use generic models.
 
 - [ ] Confirm protagonist name/nickname and exact photo role mapping; no automatic face identification.
 - [ ] Confirm parents and friends, distribution consent, and three friend portrait IDs plus fictional decoys.
 - [ ] Transfer approved references privately to `references/private/`; raw files stay ignored. Only approved game-ready derivatives may ship.
-- [ ] Supply exactly three university-life questions, options and correct answer IDs; replace every placeholder.
+- [ ] Supply the thesis equation and word count for the two placeholders in `game/data/content/m03_quiz.json`. The user supplied all other Mission 3 text and requested that every answer advance.
 - [ ] Specify professor's role and approve any appearance/dialogue. Current version has none.
 - [ ] Supply village/plaza facade and laboratory references; current locations are unverified fictionalized blockouts.
 - [ ] Supply the four difficult exam names for `game/data/content/m01_road_events.json`; current labels are ESAME 01–04, never invented biographical facts.

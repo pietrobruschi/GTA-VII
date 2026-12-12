@@ -452,11 +452,11 @@ func test_natural_completion() -> void:
 	var start_loading: float = _game_time
 	while not UI.is_splash_visible() and _game_time - start_loading < 2.0:
 		await get_tree().process_frame
-	check(UI.is_splash_visible(), "Mission2 departure fade opens the customized Mission3 loading screen")
-	await capture("08_lab_loading", "Actual Il Robot loading transition, without implementing the quiz")
+	check(UI.is_splash_visible() and CinematicDirector.get("_active_id") == &"splash_politecnico", "Mission2 departure opens the Politecnico illustration")
+	await capture("08_lab_loading", "Politecnico illustration before the robotics lab")
 	CinematicDirector.skip()
 	await _wait_route()
-	check(get_tree().current_scene.scene_file_path == "res://core/lab_preview.tscn" and GameState.friend_ids == ["gabri", "mich", "sam"], "Laboratory entry receives completed Mission2 and the recruited gang")
+	check(get_tree().current_scene.scene_file_path == "res://missions/m03/mission_03.tscn" and GameState.friend_ids == ["gabri", "mich", "sam"], "Mission3 receives completed Mission2 and the recruited gang")
 	check(GameState.load_checkpoint() and GameState.checkpoint == &"lab" and GameState.completed_missions.has("m02"), "Restarting from disk retains Mission2 completion and the Mission3 boundary")
 
 func test_skipped_exam() -> void:

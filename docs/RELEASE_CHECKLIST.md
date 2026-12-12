@@ -11,7 +11,7 @@
 - [ ] Desktop templates match exact engine; Linux and Windows exported artifacts run offline outside repository.
 - [x] Include attribution/control README; no raw references or generated caches in source package. Audit full engine third-party licenses when distributing standalone executables.
 - [x] M02 portrait/exam implemented and tested from the existing entrance through the laboratory transition.
-- [ ] M03 quiz/duel/companion implemented and tested in sequence (future gate).
+- [x] M03 quiz, staged duel and persistent companion implemented and tested through the next scene.
 - [ ] M04 brief received and implemented; current stub never described as finished.
 - [ ] Replace approved personal content; freeze features; record remaining defects.
 - [ ] Trailer from stable game, 30–60s, reproducible local capture, private delivery (future gate).
@@ -70,3 +70,12 @@ Latest source archive, measured frame-time distributions, scope limits and exact
 - [x] 34 target-GPU assertions and four actual1080p screenshots; independent PCK launch8/8.
 
 Source/raw-asset and standalone-template limits remain documented in WINTER_AND_VOICE and PROGRESS.
+
+## Mission 3 — 12 December 2026
+
+- [x] Supplied Politecnico and boss-with-robot illustrations with local provenance.
+- [x] Three supplied questions, every answer accepted, two visible thesis placeholders.
+- [x] Near-robot interaction, keyboard/mouse quiz, repeated-input lock and pause.
+- [x] Original equipment selector, equipped pulse, robot shutdown and deterministic skip.
+- [x] Companion follows around obstacles and persists into the temporary final space.
+- [x] Final import, headless integration, earlier-mission regressions and real graphical captures.

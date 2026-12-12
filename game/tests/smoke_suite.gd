@@ -171,7 +171,7 @@ func test_inputs_and_resources() -> void:
 			var event := InputEventKey.new()
 			event.physical_keycode = code
 			check(InputMap.action_has_event(record[0], event), "%s accepts physical key %s" % [record[0], OS.get_keycode_string(code)])
-	for path: String in ["res://player/player.tscn", "res://vehicles/car.tscn", "res://missions/m01/mission_01.tscn", "res://core/piazza_arrival.tscn", "res://core/lab_preview.tscn", "res://missions/m04/mission_04.tscn"]:
+	for path: String in ["res://player/player.tscn", "res://vehicles/car.tscn", "res://missions/m01/mission_01.tscn", "res://core/piazza_arrival.tscn", "res://missions/m03/mission_03.tscn", "res://missions/m04/mission_04.tscn"]:
 		check(ResourceLoader.exists(path), "Scene resource available: " + path)
 	var quiz: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/content/quiz.json"))
 	check(quiz is Dictionary and quiz.questions.size() == 3, "Editable quiz reserves exactly three labeled placeholders")
@@ -572,9 +572,9 @@ func test_pending_entries() -> void:
 	check(ResourceLoader.exists("res://missions/m04/mission_04.tscn"), "Mission 4 has real pending scene entry")
 	SceneRouter.go_to(&"lab")
 	await frames(20)
-	check(GameState.mission_id == &"m03_pending" and get_tree().current_scene.get("player") != null, "Laboratory preview has playable entry and honest pending status")
+	check(GameState.mission_id == &"m03" and get_tree().current_scene.get("player") != null, "Laboratory has playable Mission3 entry")
 	GameState.companion_unlocked = true
 	SceneRouter.go_to(&"graduation")
 	await frames(20)
 	check(GameState.mission_id == &"m04_pending", "Graduation scene does not claim unspecified mission completed")
-	check(get_tree().current_scene.get_node_or_null("CompanionSpawnReserved") != null, "Graduation preserves companion-unlocked spawn reservation")
+	check(get_tree().current_scene.get_node_or_null("RobotCompanion") != null, "Graduation restores the unlocked robot companion")

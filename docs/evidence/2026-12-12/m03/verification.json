@@ -1,0 +1,157 @@
+{
+  "recorded_on": "2026-12-12",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "tests": [
+    {
+      "name": "import",
+      "exit_code": 0
+    },
+    {
+      "name": "m03_headless",
+      "assertions": 29,
+      "failures": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "m03_graphical",
+      "assertions": 34,
+      "failures": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "follower",
+      "assertions": 8,
+      "failures": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "m01_regression",
+      "assertions": 125,
+      "failures": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "m02_regression",
+      "assertions": 145,
+      "failures": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "pack_runtime",
+      "assertions": 20,
+      "failures": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "finale_display",
+      "passed": true,
+      "exit_code": 0
+    }
+  ],
+  "graphics": {
+    "gpu": "Intel ADL GT2",
+    "driver": "Mesa23.2.1",
+    "renderer": "OpenGL Compatibility",
+    "screenshots": "1280x720",
+    "nvidia_driver_available": false,
+    "performance_measurement": null
+  },
+  "screenshots": [
+    {
+      "path": "artifacts/m03/01_politecnico.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "c7abfc95b452daea45caa90895af1a28433295e2af0bf5221fee78c27de71ea3"
+    },
+    {
+      "path": "artifacts/m03/02_lab.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "59c163c81f8d0c460d0b12352eb19a5d894b121a2bfab194f8bf36da04e408ba"
+    },
+    {
+      "path": "artifacts/m03/03_quiz.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "598b4441a7609e4f99fc73f5028e281d7918d003150d0a7c2367a9d64f79e7a9"
+    },
+    {
+      "path": "artifacts/m03/03b_question_claude.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "bcb112ea435f5ed36d210e498ff518a47f7ef10f05005f299c726bdc62e01270"
+    },
+    {
+      "path": "artifacts/m03/03c_question_grades.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "d66c98c359e2da655abb3b3216465c73591d22e34430897ad8a39a11aab6dec9"
+    },
+    {
+      "path": "artifacts/m03/04_scanner.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "984e6c8aa50a57cc43ea88ac1edf03b7a3e787f62c1fe8b943dcf82c7a7e2a25"
+    },
+    {
+      "path": "artifacts/m03/05_pulse.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "90b171a4051e6c65b405e0b50f622543513c68b45662bd9ab014cd0b32ae8852"
+    },
+    {
+      "path": "artifacts/m03/06_companion.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "8964273c0bae0a6b8c0b877ba71bbc2de285f05d1ffb836f876419725a05f4b8"
+    },
+    {
+      "path": "artifacts/m03/07_boss.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "c02faf971d70f17aefae4878502acb1d2964d4e2bb494539dbd4c3afeb19b62d"
+    },
+    {
+      "path": "artifacts/m03/08_graduation.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "5c5e12268303b9bf8a97b493f1fe33e2092035ba5e9cf27d75f1d788eb40abf2"
+    }
+  ],
+  "illustrations": [
+    {
+      "path": "game/assets/splashes/politecnico.png",
+      "sha256": "3fc28a9a6a0cd8de2bbb1791c48d211aaf31313a23e94f131c72c2121399190a",
+      "unchanged_original": true
+    },
+    {
+      "path": "game/assets/splashes/robot_boss.png",
+      "sha256": "22b26f826800d4aa351d935b269a55dc0067664635a515ae6618291d83a476fb",
+      "unchanged_original": true
+    }
+  ],
+  "preexisting_config_preserved_sha256": "832fe994f6097fefaf57a743bcea28bde5fc274baec0499aa2e96e519858be62",
+  "quiz_content": "Three supplied questions. Every choice advances. Equation and thesis word count remain explicit placeholders.",
+  "scope": "Real production scenes and keyboard play through lab approach, quiz, natural duel, following, exit, next-space following and checkpoint restoration. Alternate answer orders and skip checked headlessly. Follower physics uses a dedicated wall/corner fixture.",
+  "log_formatting": "Committed text logs have trailing whitespace removed. Raw engine logs remain in /tmp."
+}

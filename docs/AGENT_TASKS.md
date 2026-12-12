@@ -1,5 +1,16 @@
 # Agent task board — integration gate G0/G1
 
+## Mission 3 — 12 December 2026
+
+| Owner | Files and interface | Acceptance |
+| --- | --- | --- |
+| m03_lab | `game/world/lab/` and lab markers | Corridor and two accessible robot bays. Direct `RobotNear`, `RobotFar`, `Exit` and spawn markers. |
+| m03_robot | `game/characters/robot/` with pose, equipment and follow APIs | Two distinct articulated robots based on the supplied reference. Collision-aware following, including across scene loads. |
+| m03_panel | `game/ui/m03/` with `answer_selected` and display methods | Readable keyboard and mouse quiz. Original radial scanner for the staged duel. |
+| A0 | `game/missions/m03/`, shared routes, M02/M04 integration, quiz content, art imports and QA | Both requested loading images. All nine answer positions accepted, skip and normal completion, persistent escort and final verification. |
+
+Agents work in separate paths in the shared checkout. A0 runs graphical validation and integrates the handoffs.
+
 ## Village snow and supplied voice — 9 December 2026
 
 Actual parallel tasks on the accepted Mission2 gate3a62926. All agents returned ownership; only A0 runs GPU work and writes Git/shared integration. No agent changed project.godot.

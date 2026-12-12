@@ -5,7 +5,7 @@ const SCENES: Dictionary = {
 	&"village": "res://missions/m01/mission_01.tscn",
 	&"piazza": "res://core/piazza_arrival.tscn",
 	&"classroom": "res://missions/m02/mission_02.tscn",
-	&"lab": "res://core/lab_preview.tscn",
+	&"lab": "res://missions/m03/mission_03.tscn",
 	&"graduation": "res://missions/m04/mission_04.tscn",
 }
 var spawn_id: StringName = &"default"
@@ -15,6 +15,8 @@ const SPLASH_SECONDS: float = 10.0
 const SPLASH_IMAGES: Dictionary = {
 	&"wimbledon": "res://assets/splashes/wimbledon.png",
 	&"villa": "res://assets/splashes/villa.png",
+	&"politecnico": "res://assets/splashes/politecnico.png",
+	&"robot_boss": "res://assets/splashes/robot_boss.png",
 }
 var _splash_scene: StringName = &""
 var _splash_cinematic: StringName = &""
@@ -84,6 +86,8 @@ func go_to_with_splash(scene_id: StringName, splash_id: StringName) -> void:
 		caption = "L'ultimo esame · Raduna la gang"
 	elif scene_id == &"lab":
 		caption = "Il robot · Laboratorio di ricerca"
+	elif splash_id == &"robot_boss":
+		caption = "La laurea · Insieme al robottino"
 	UI.show_splash(splash_id, texture, caption, SPLASH_SECONDS)
 	CinematicDirector.play(_splash_cinematic, SPLASH_SECONDS)
 

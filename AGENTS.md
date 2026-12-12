@@ -1,5 +1,13 @@
 # Grand Thesis Auto — persistent agent instructions
 
+## Mission 3 — 12 December 2026
+
+The current user brief supersedes the earlier lab placeholder. The `lab` route now leads to playable Mission 3. Use the supplied Politecnico shirt illustration at entry and the boss-with-robot illustration on departure. Use the three supplied questions in `game/data/content/m03_quiz.json`. Every listed answer advances the quiz. Keep the two explicit thesis placeholders until the user supplies their content.
+
+The original staged duel involves only the two robots and uses a fictional pulse emitter and original equipment selector. Completing or skipping the duel restores player control and unlocks the survivor exactly once. Reopening the completed lab resumes the escort. Leaving through the marked exit saves `graduation`. Mission 4 remains the temporary space with the same working follower.
+
+Mission 3 ownership during implementation: m03_robot owns `game/characters/robot/`, m03_lab owns `game/world/lab/`, m03_panel owns `game/ui/m03/`. A0 owns the mission, duel timeline, content, routes, Mission 4 integration and final verification. Preserve pre-existing `game/project.godot` edits.
+
 ## Snow and supplied character voice revision — 9 December 2026
 
 The latest user request authorizes snowfall and restrained ground/road accumulation in the initial Valle Imagna village only, plus the three supplied local recordings. Preserve Mission1/Mission2 gameplay and the existing user project.godot changes. Raw M4A originals remain outside Git; reproducible WAV derivatives and a private-use source/hash manifest are game assets. No voice generation, external upload or licensing assumptions.
@@ -20,7 +28,7 @@ The user's current corrections authorize father/mother visual features, curly ha
 
 Current parallel ownership: `revision_characters` exclusively `game/characters/character_art.gd`; `revision_village` exclusively `game/world/world_builder.gd` and village resources; `revision_road` exclusively new `game/missions/m01/road_events.gd`, optional `road_events/` helpers and `game/data/content/m01_road_events.json`. A0 owns Mission 1 integration, routing/UI/splashes, tests, docs and Git. No agent edits another owner's files or runs graphical QA without A0. Keep road event API `configure(car)`, `safe_recovery_position(z)`, `get_clear_lane_x(z)`, arrays `obstacles/pedestrians/balls`, hit counters and `event_occurred(text)`. Preserve the user's pre-existing editor changes to `game/project.godot`; do not include them in the implementation commit.
 
-Read `CODEX_MASTER_PROMPT.md` in full before implementation. It is the primary implementation specification; this file records working contracts, not a replacement brief. Current milestone: playable Missions 1–2 and the separated Mission 3 entry; later story/robot content remains pending. All player-facing text is Italian. Never invent personal identities or claim placeholders are final.
+Read `CODEX_MASTER_PROMPT.md` in full before implementation. It is the primary implementation specification; this file records working contracts, not a replacement brief. Current milestone: playable Missions 1–3 and a temporary Mission 4 space with the persistent companion. All player-facing text is Italian. Never invent personal identities or claim placeholders are final.
 
 ## Active production revision — 29 November 2026
 

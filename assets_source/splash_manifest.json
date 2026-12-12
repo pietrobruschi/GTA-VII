@@ -21,6 +21,28 @@
       "sha256": "da7a36d9f5a940be9da921989ba130e8b7a0340d956131c4235b89abed8d15fc",
       "size": 2168224,
       "duration_seconds": 10.0
+    },
+    {
+      "role": "robot_lab",
+      "path": "game/assets/splashes/politecnico.png",
+      "source": "User-supplied illustration",
+      "original_filename": "Los Angeles Sunset_ Tattoos and Trouble.png",
+      "license": "user-provided-private-use",
+      "license_note": "Included at the user’s request for the private game. Embedded text belongs to the illustration.",
+      "sha256": "3fc28a9a6a0cd8de2bbb1791c48d211aaf31313a23e94f131c72c2121399190a",
+      "size": 2340252,
+      "duration_seconds": 10.0
+    },
+    {
+      "role": "robot_companion",
+      "path": "game/assets/splashes/robot_boss.png",
+      "source": "User-supplied illustration",
+      "original_filename": "Mafia Boss and Robot Sidekick at Sunset.png",
+      "license": "user-provided-private-use",
+      "license_note": "Included at the user’s request for the private game. Embedded text belongs to the illustration.",
+      "sha256": "22b26f826800d4aa351d935b269a55dc0067664635a515ae6618291d83a476fb",
+      "size": 2551477,
+      "duration_seconds": 10.0
     }
   ]
 }

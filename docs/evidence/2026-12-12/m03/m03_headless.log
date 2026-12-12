@@ -1,0 +1,34 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: Politecnico illustration opens before the lab
+PASS: Lab is the playable Mission 3 checkpoint
+PASS: Walk to the near robot before quiz or exit
+PASS: Mission 2 gang remains in progress state
+WALK EVIDENCE player=(0.0, 0.009126, -2.938024) target=(-1.65, 0.0, -4.4)
+PASS: Keyboard walking reaches the robot through the lab entrance
+PASS: Enter starts the quiz and suspends walking
+PASS: Opening Enter does not select an answer
+PASS: Out-of-range selections leave the question open
+PASS: Option one is accepted
+PASS: Repeated events cannot advance past feedback
+PASS: Option two is accepted
+PASS: Option three is accepted
+PASS: All three answers trigger the scripted duel
+PASS: Pause freezes duel and director
+PASS: Natural duel fires once and returns player control
+PASS: Duel completes Mission 3 and unlocks the companion once
+PASS: Lab checkpoint retains the unlocked companion
+WALK EVIDENCE player=(0.0, 0.009126, -11.39724) target=(0.0, 0.0, -13.5)
+PASS: Player can walk to the exit after the duel
+PASS: Robot follows actual player movement toward the exit
+PASS: Exit uses the boss and robot illustration
+PASS: Final space respawns the same companion
+PASS: Companion persists to the next saved checkpoint
+PASS: Checkpoint restart restores the follower
+PASS: Restored follower moves with player in the next 3D space
+PASS: Re-entering the completed lab resumes escort without duplicate completion
+PASS: Answer combination [2, 0, 1] also enters the duel
+PASS: Duel skip applies the same escort state exactly once
+PASS: Answer combination [1, 2, 0] also enters the duel
+PASS: Duel skip applies the same escort state exactly once
+M03 RESULT: 29 assertions, 0 failures

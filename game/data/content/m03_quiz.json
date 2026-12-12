@@ -1,0 +1,28 @@
+{
+  "questions": [
+    {
+      "prompt": "Quante parole ci sono nella tua tesi?",
+      "answers": [
+        "[INSERIRE EQUAZIONE]",
+        "Ho verificato più volte per essere sicuro, circa [INSERIRE NUMERO]",
+        "Più di quante ne abbia lette il relatore."
+      ]
+    },
+    {
+      "prompt": "Quante ore hai passato durante la magistrale a studiare con il tuo assistente digitale conosciuto come Claude?",
+      "answers": [
+        "«Verso infinito e oltre», cit.",
+        "Non ci è concesso usare IA al PoliMi. Siamo persone serie.",
+        "Come supporto morale in momenti difficili."
+      ]
+    },
+    {
+      "prompt": "Quanti 30 hai preso?",
+      "answers": [
+        "Abbastanza per prender la lode.",
+        "Boh chi lo sa, mica li conto.",
+        "Ne ho dovuti restituire una decina per fare spazio."
+      ]
+    }
+  ]
+}
