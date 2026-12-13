@@ -569,12 +569,12 @@ func _on_mission_complete(id: StringName) -> void:
 		_completed += 1
 
 func test_pending_entries() -> void:
-	check(ResourceLoader.exists("res://missions/m04/mission_04.tscn"), "Mission 4 has real pending scene entry")
+	check(ResourceLoader.exists("res://missions/m04/mission_04.tscn"), "Mission 4 discussion scene is available")
 	SceneRouter.go_to(&"lab")
 	await frames(20)
 	check(GameState.mission_id == &"m03" and get_tree().current_scene.get("player") != null, "Laboratory has playable Mission3 entry")
 	GameState.companion_unlocked = true
 	SceneRouter.go_to(&"graduation")
 	await frames(20)
-	check(GameState.mission_id == &"m04_pending", "Graduation scene does not claim unspecified mission completed")
+	check(GameState.mission_id == &"m04", "Graduation enters the thesis discussion mission")
 	check(get_tree().current_scene.get_node_or_null("RobotCompanion") != null, "Graduation restores the unlocked robot companion")

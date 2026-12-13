@@ -215,7 +215,7 @@ func show_instructions(start_after: bool = false) -> void:
 	_key_row(right, "R", "Rimetti l'auto sulla strada")
 	_key_row(right, "FRECCE  +  INVIO", "Scegli ritratti, risposte e pulsanti")
 	_key_row(right, "ESC    ·    SPAZIO 0,7 s", "Pausa · tieni premuto per saltare scene")
-	var notice: Label = _label("Schiva gli esami sulla strada e fai attenzione agli attraversamenti. Le palle possono volare se colpite.\nSegui l'obiettivo; dalla pausa puoi ricominciare il checkpoint. Esami e dialoghi sono provvisori.", 16, MINT)
+	var notice: Label = _label("Schiva gli esami sulla strada e fai attenzione agli attraversamenti. Le palle possono volare se colpite.\nNella corsa finale salta con Spazio / ↑ / W / clic e raccogli i tre oggetti. Dalla pausa puoi ricominciare il checkpoint.", 16, MINT)
 	notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	panel.add_child(notice)
 	var buttons: HBoxContainer = HBoxContainer.new()

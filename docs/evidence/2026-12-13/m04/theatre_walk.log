@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: Player starts on back landing at y3
+PASS: Actual forward walking reaches the cattedra approach
+PASS: Central ramp descends smoothly to the front floor
+PASS: Existing companion follows down the ramp
+THEATRE WALK POSITIONS player=(0.0, 0.009021, -9.779628) robot=(0.0, 0.000827, -8.1235)
+PASS: Player can walk back uphill to the entrance
+UPHILL POSITIONS player=(0.0, 3.009022, 12.35205) robot=(0.0, 2.953669, 10.69047)
+UPHILL SETTLED player=(0.0, 3.009022, 12.35205) robot=(0.0, 2.953752, 10.69725)
+PASS: Companion safe catch-up reaches the back landing
+PASS: Three generic commission figures present
+THEATRE WALK RESULT: 7 checks, 0 failures

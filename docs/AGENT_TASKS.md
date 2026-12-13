@@ -1,5 +1,26 @@
 # Agent task board — integration gate G0/G1
 
+## Mission 4 — thesis discussion
+
+| Owner | Exclusive paths and contract | Acceptance |
+| --- | --- | --- |
+| m04_theatre | `game/world/graduation/` | Tiered lecture theatre, continuous central walk route, commission and cattedra. Exact marker floors and safe companion access. |
+| m04_runner | `thesis_runner.gd` and `game/ui/m04/runner_art.gd` | Original 2D paired runner. Three named generic human obstacles, three collectible celebration items, pergamena finish, keyboard/mouse jump, pause and retry. |
+| m04_ending | `game/ui/m04/ending_panel.gd` and owned helpers | Timed video placeholder, local video integration point, congratulations and keyboard-operable replay/menu. |
+| A0 | M04 root, content, shared integration, tests, docs, GPU and Git | Cattedra interaction, runner-to-ending flow, completed-game persistence, direct replay, earlier-mission regressions and actual screenshots. |
+
+These are actual parallel assignments in separate shared-checkout paths. A0 reviews and integrates all handoffs.
+
+Handoffs are complete. A0 accepted 27 headless and 28 graphical Mission 4 assertions plus the earlier-mission regressions and 24 exported-pack checks. Exact evidence is in `docs/evidence/2026-12-13/m04`.
+
+The next batch is pending user content and environment availability; it has not started:
+
+| Responsibility / owned paths | Dependency and interface | Deliverable / acceptance |
+| --- | --- | --- |
+| Final portraits: `game/ui/m04/runner_art.gd` and approved image derivatives | User supplies Relatore, Controrelatore and Madre photos; retain course collision dimensions and labels | Recognizable figures without changed jump timing; repeat runner and graphical checks |
+| Final video: approved local video asset and `game/data/content/m04_finale.json` | User supplies clip; `EndingPanel.show_ending(video_path)` remains stable | Verified local Theora derivative, provenance and aspect ratio; natural/skip/pause/Continue checks |
+| A0 release QA: tests, build helpers, docs and artifacts | Working target NVIDIA driver and matching export templates; Windows host for Windows validation | Repeat full target-GPU journey, measure actual performance, validate standalone packages and preserve private assets |
+
 ## Mission 3 — 12 December 2026
 
 | Owner | Files and interface | Acceptance |

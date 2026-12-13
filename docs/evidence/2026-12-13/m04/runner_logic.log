@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: Intro is explicit
+PASS: Start resets current attempt
+PASS: Three recommended jumps reach the pergamena
+PASS: Each jump collects its intended reward
+PASS: Both runners clear each named person
+PASS: Not jumping fails at the first person
+PASS: Retry clears just the minigame attempt
+PASS: Low-render-rate simulation preserves obstacle/pickup events
+PASS: Close tears down the panel
+RUNNER AGENT RESULT: 9 checks, 0 failures

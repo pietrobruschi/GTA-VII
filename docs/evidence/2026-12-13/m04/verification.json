@@ -1,0 +1,145 @@
+{
+  "recorded_on": "2026-12-13",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "tests": [
+    {
+      "name": "m04_headless",
+      "checks": 27,
+      "failures": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "m04_graphical",
+      "checks": 28,
+      "failures": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "m01_regression",
+      "checks": 126,
+      "failures": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "m02_regression",
+      "checks": 145,
+      "failures": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "m03_regression",
+      "checks": 29,
+      "failures": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "robot_regression",
+      "checks": 8,
+      "failures": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "theatre_walk",
+      "checks": 7,
+      "failures": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "runner_logic",
+      "checks": 9,
+      "failures": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "ending_panel",
+      "checks": 12,
+      "failures": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "ending_video",
+      "checks": 6,
+      "failures": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "pack_runtime",
+      "checks": 24,
+      "failures": 0,
+      "exit_code": 0
+    }
+  ],
+  "import_exit_code": 0,
+  "graphics": {
+    "gpu": "Intel ADL GT2",
+    "driver": "Mesa23.2.1",
+    "renderer": "OpenGL Compatibility",
+    "screenshots": "1280x720",
+    "performance_measurement": null
+  },
+  "screenshots": [
+    {
+      "path": "artifacts/m04/01_lecture_theatre.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "049454dc8655820219183012f80a6c4c684806b8588d9928c74062086932da8d"
+    },
+    {
+      "path": "artifacts/m04/02_commission.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "caa1c1d9739904b40b1d53f0abb10085277b75af226ca802466d16ddf23ac863"
+    },
+    {
+      "path": "artifacts/m04/03_runner_intro.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "f46259b1d3b02c28e1369b9b663336eee1afdfddf1dfbea7afcd0c046a98648b"
+    },
+    {
+      "path": "artifacts/m04/04_retry.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "8752ba6b1ac997dc24841a13f0a640056286c622adf814b98b1cc0f350e90d00"
+    },
+    {
+      "path": "artifacts/m04/05_jump_and_crown.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "c5698bd34a9c16f570316b598c55be26cca9158f9328c516dd373fdee67d1877"
+    },
+    {
+      "path": "artifacts/m04/06_video_placeholder.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "2d3e2adb20b2b58e40fc12147df24c1849bf968163a19ff05ba736c9834fc6f9"
+    },
+    {
+      "path": "artifacts/m04/07_congratulations.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "3a48bfaf4855c4a5d5a8cecf0868f961f17f890d5b751aeb1b877f08a8d85a82"
+    }
+  ],
+  "preexisting_config_preserved_sha256": "832fe994f6097fefaf57a743bcea28bde5fc274baec0499aa2e96e519858be62",
+  "pending_content": [
+    "User images for Relatore, Controrelatore, Madre",
+    "User final video"
+  ],
+  "scope": "Real production theatre, keyboard approach, paired runner jumps, required items, retry, placeholder, congratulations and saved completed game. Headless elevated-item fixture checks a missed collectible independently of collision. Companion ramp return, scene teardown and supported catch-up are exercised. The local synthetic Theora playback fixture is excluded from delivery.",
+  "log_formatting": "Committed text logs have trailing whitespace removed. Raw engine logs remain in /tmp."
+}

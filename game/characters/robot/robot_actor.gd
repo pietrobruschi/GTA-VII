@@ -216,7 +216,9 @@ func _find_goal(target_position: Vector3, distance: float) -> Vector3:
 
 
 func _path_clear(point: Vector3) -> bool:
-	var motion: Vector3 = _planar(point - global_position)
+	# Follow the target's elevation when checking ramps. A flat sweep would
+	# mistake the rising floor for an obstacle before move_and_slide can climb it.
+	var motion: Vector3 = point - global_position
 	# The small lift keeps the body sweep from counting its own floor contact.
 	var start := Transform3D(global_basis, global_position + Vector3.UP * 0.04)
 	return not test_move(start, motion)

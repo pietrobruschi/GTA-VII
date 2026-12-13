@@ -83,9 +83,30 @@ func _run() -> void:
 	cinema.call("skip")
 	await frames(25)
 	check(current_scene.get("companion") != null and state.get("checkpoint") == &"graduation", "Packed finale restores the follower")
+	var finale: Node = current_scene
+	var desk: Node3D = finale.get("desk")
+	player = finale.get("player")
+	player.call("teleport_to", desk.global_position + Vector3(0, 0, 1.4))
+	desk.call("interact", player)
+	finale.call("_start_runner")
+	var runner: Control = finale.get("runner")
+	var jumped: Dictionary = {}
+	for tick: int in range(2200):
+		if int(finale.get("state")) != 1 or runner.get("mode") != &"running":
+			break
+		for obstacle: Dictionary in runner.get("obstacles"):
+			if not jumped.has(obstacle.id) and float(runner.get("distance")) >= float(obstacle.x) - 90.0:
+				jumped[obstacle.id] = true
+				runner.call("jump")
+		await physics_frame
+	check(jumped.size() == 3 and (runner.get("collected_ids") as Array).size() == 3, "Packed runner clears three figures and collects all celebration items")
+	check(int(finale.get("state")) == 2 and (state.get("completed_missions") as Array).has("m04"), "Packed pergamena completes the last mission")
+	await frames(430)
+	check(int(finale.get("state")) == 3 and state.get("mission_id") == &"complete", "Packed final placeholder reaches congratulations")
+	check(state.call("load_checkpoint") and state.get("objective_id") == &"congratulations", "Packed completed ending restores from disk")
 	var meow: AudioStreamPlayer = ui.get("_meow") as AudioStreamPlayer
 	meow.stop()
 	meow.stream = null
 	OS.delay_msec(75)
-	print("M02–M03 PACK RESULT: %d checks, %d failures" % [checks, failures])
+	print("M02–M04 PACK RESULT: %d checks, %d failures" % [checks, failures])
 	router.call("quit_game", 0 if failures == 0 else 1)

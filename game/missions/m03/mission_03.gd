@@ -199,8 +199,8 @@ func _depart(actor: Node3D) -> void:
 	player.set_control_enabled(false)
 	companion.call("stop")
 	GameState.checkpoint = &"graduation"
-	GameState.mission_id = &"m04_pending"
-	GameState.objective_id = &"brief_pending"
+	GameState.mission_id = &"m04"
+	GameState.objective_id = &"discussion"
 	GameState.save_checkpoint()
 	UI.fade_to_black(0.65)
 	CinematicDirector.play(DEPARTURE_CUE, 0.65)

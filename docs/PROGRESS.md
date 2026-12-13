@@ -1,5 +1,17 @@
 # Implementation evidence
 
+## Mission 4 — accepted 13 December 2026
+
+Implemented the final thesis-discussion brief after Mission 3 checkpoint `5e9c6e5` on `codex/graphics-overhaul`. Three parallel agents owned the tiered theatre, paired runner and ending panel; A0 integrated the mission, persistence, content, shared companion correction and verification. The existing user `project.godot` is unchanged byte for byte and excluded from the implementation commit.
+
+The protagonist and persistent robot descend the central aisle to the commission desk. Six seating tiers contain 48 desks/chairs. Interacting starts an original 2D runner: jump over Relatore, Controrelatore and Madre, collect Corona, Bottiglia and Festoni, then reach the pergamena. Both characters jump together. Collisions or missed items allow unlimited course retries. The normal course lasts about 24 seconds. Completion saves the finished game, plays the six-second animated video placeholder and displays congratulations. Continue restores the ending; replay restarts only the runner. The companion now follows uphill as well as downhill without treating a ramp as a wall.
+
+Final verification passed with process exit 0 and zero failures: clean editor import, 27 Mission 4 headless assertions, 28 graphical assertions, 126 Mission 1 regression assertions, 145 Mission 2 regression assertions, 29 Mission 3 regression assertions, eight companion regression checks, seven real theatre traversal checks, nine runner checks, 12 ending-panel checks and six actual local Theora playback checks. The exported PCK passed 24 checks from outside the repository, covering Mission 2 through the completed Mission 4 ending. The synthetic video fixture is not included in the delivery.
+
+Seven real 1280×720 viewport captures are under `artifacts/m04`; A0 inspected the theatre, paired jump, placeholder and congratulations. Actual graphics hardware was Intel ADL GT2/Mesa 23.2.1 using OpenGL Compatibility. No fresh NVIDIA or frame-rate result is claimed. Normalized logs, capture hashes, configuration hash and procedure counts are in `docs/evidence/2026-12-13/m04`.
+
+The source ZIP and engine-run PCK are refreshed locally. Generic figures await the user's three reference photos; the final video remains an explicit placeholder configured through `m04_finale.json`. Matching standalone export templates and Windows runtime validation remain unavailable. No critical gameplay blocker is known for this final mission. No publishing or remote writes occurred. Reproduction and content integration points are in `MISSION_04_IMPLEMENTATION.md`.
+
 ## Mission 3 — accepted 12 December 2026
 
 Implemented the user's lab mission after checkpoint d1db1d0 on codex/graphics-overhaul. The Politecnico shirt image opens the lab and the boss-with-robot image follows its exit. Both supplied PNGs match their originals byte for byte. The nearby robot starts the three-question minigame. Every listed option advances, with the supplied equation and word-count placeholders retained in m03_quiz.json.

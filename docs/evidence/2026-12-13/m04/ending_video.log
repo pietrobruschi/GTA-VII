@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: Explicit local Theora clip opens video mode
+PASS: Local VideoStream resource is attached
+PASS: Video keeps its original aspect ratio
+PASS: Pause freezes the local video cursor
+PASS: Local video finishes through the same once-only signal
+PASS: Completion releases video stream
+ENDING VIDEO RESULT: 6 checks, 0 failures

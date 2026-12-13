@@ -52,3 +52,7 @@ Village snowfall, accumulation/noise shaders and weather geometry are original p
 ## Mission 3 assets — 12 December 2026
 
 The Politecnico shirt and boss-with-robot loading illustrations are the two newest files supplied for the private game. The originals are copied byte for byte. `assets_source/splash_manifest.json` records filenames, hashes and intended use. The artwork contains its own lettering. The equipment selector, pulse effects, sound synthesis, laboratory geometry and robot meshes are project work. The robot silhouette is based on the user's local reference video. The source video remains outside the game and repository.
+
+## Mission 4 assets
+
+The lecture theatre, commission figures, two-dimensional runner characters, three role-based obstacles, celebration items, pergamena and animated video placeholder are original project geometry and CanvasItem drawings. The theatre reuses the documented CC0 plaster/concrete/wood materials. Generic figures await the user's later image files. The final video remains a labeled placeholder. A local synthetic Theora clip was used to verify playback and is excluded from delivery.

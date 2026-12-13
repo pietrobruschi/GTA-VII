@@ -12,7 +12,7 @@
 - [x] Include attribution/control README; no raw references or generated caches in source package. Audit full engine third-party licenses when distributing standalone executables.
 - [x] M02 portrait/exam implemented and tested from the existing entrance through the laboratory transition.
 - [x] M03 quiz, staged duel and persistent companion implemented and tested through the next scene.
-- [ ] M04 brief received and implemented; current stub never described as finished.
+- [x] M04 discussion brief implemented through the final runner, video placeholder and congratulations.
 - [ ] Replace approved personal content; freeze features; record remaining defects.
 - [ ] Trailer from stable game, 30–60s, reproducible local capture, private delivery (future gate).
 
@@ -79,3 +79,14 @@ Source/raw-asset and standalone-template limits remain documented in WINTER_AND_
 - [x] Original equipment selector, equipped pulse, robot shutdown and deterministic skip.
 - [x] Companion follows around obstacles and persists into the temporary final space.
 - [x] Final import, headless integration, earlier-mission regressions and real graphical captures.
+
+## Mission 4 — final discussion
+
+- [x] Tiered lecture theatre, commission and walkable cattedra approach with companion.
+- [x] Original paired2D runner with three named human obstacles, three celebration items and pergamena.
+- [x] Keyboard/mouse jumps, pause, collision failure, missed-object failure and direct retry.
+- [x] Final video placeholder, local Theora playback support, congratulations and runner replay.
+- [x] Completed-game save/Continue and safe scene teardown.
+- [x] Real graphical captures and independent exported-pack progression checks.
+- [ ] Replace the generic obstacle figures with the user's future photos.
+- [ ] Integrate the user's final video when supplied.

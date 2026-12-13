@@ -1,5 +1,11 @@
 # Grand Thesis Auto — persistent agent instructions
 
+## Mission 4 — final discussion brief
+
+The current user brief replaces the temporary graduation space. A tiered lecture theatre contains an accessible route from the graduate and companion to the commission's desk. Its interaction starts an original 2D runner with the red-hoodie graduate and robot jumping together. Clear exactly three generic people labeled Relatore, Controrelatore, Madre and collect Corona, Bottiglia, Festoni, then reach the pergamena. Failures retry this minigame. The final video uses a labeled placeholder until supplied, then congratulations end the game.
+
+Exclusive ownership: m04_theatre owns `game/world/graduation/`; m04_runner owns `game/missions/m04/thesis_runner.gd` and `game/ui/m04/runner_art.gd`; m04_ending owns `game/ui/m04/ending_panel.gd` and its helpers. A0 owns mission root/state/content, checkpoint/end-game behavior, shared compatibility, tests, docs, GPU verification and Git. Preserve existing project.godot edits. Future portraits and video integrate through content and art paths. Use original artwork and the runner genre as inspiration.
+
 ## Mission 3 — 12 December 2026
 
 The current user brief supersedes the earlier lab placeholder. The `lab` route now leads to playable Mission 3. Use the supplied Politecnico shirt illustration at entry and the boss-with-robot illustration on departure. Use the three supplied questions in `game/data/content/m03_quiz.json`. Every listed answer advances the quiz. Keep the two explicit thesis placeholders until the user supplies their content.
@@ -28,7 +34,7 @@ The user's current corrections authorize father/mother visual features, curly ha
 
 Current parallel ownership: `revision_characters` exclusively `game/characters/character_art.gd`; `revision_village` exclusively `game/world/world_builder.gd` and village resources; `revision_road` exclusively new `game/missions/m01/road_events.gd`, optional `road_events/` helpers and `game/data/content/m01_road_events.json`. A0 owns Mission 1 integration, routing/UI/splashes, tests, docs and Git. No agent edits another owner's files or runs graphical QA without A0. Keep road event API `configure(car)`, `safe_recovery_position(z)`, `get_clear_lane_x(z)`, arrays `obstacles/pedestrians/balls`, hit counters and `event_occurred(text)`. Preserve the user's pre-existing editor changes to `game/project.godot`; do not include them in the implementation commit.
 
-Read `CODEX_MASTER_PROMPT.md` in full before implementation. It is the primary implementation specification; this file records working contracts, not a replacement brief. Current milestone: playable Missions 1–3 and a temporary Mission 4 space with the persistent companion. All player-facing text is Italian. Never invent personal identities or claim placeholders are final.
+Read `CODEX_MASTER_PROMPT.md` in full before implementation. It is the primary implementation specification; this file records working contracts, not a replacement brief. Current milestone: playable Missions 1–4 with the final runner, video placeholder and congratulations. Final portraits/video remain pending user files. All player-facing text is Italian. Never invent personal identities or claim placeholders are final.
 
 ## Active production revision — 29 November 2026
 

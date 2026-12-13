@@ -10,7 +10,8 @@ The supplied loading illustrations and their intended private use are recorded i
 - [ ] Supply village/plaza facade and laboratory references; current locations are unverified fictionalized blockouts.
 - [ ] Supply the four difficult exam names for `game/data/content/m01_road_events.json`; current labels are ESAME 01–04, never invented biographical facts.
 - [ ] Confirm car preference, title, dialogue and final credit wording.
-- [ ] Define Mission 4; implement via m04 scene and `GameState.companion_unlocked`, with entry and companion spawn markers. Preserve earlier mission interfaces.
+- [ ] Supply the Relatore, Controrelatore and Madre images for the final runner. Current figures are generic.
+- [ ] Supply the final video. The ending currently uses an animated placeholder. `game/data/content/m04_finale.json` holds its future local video path and congratulations text.
 - [ ] Review visual direction before detailed final models.
 - [ ] Audit release for placeholder labels, missing consent, personal metadata and private source files.
 

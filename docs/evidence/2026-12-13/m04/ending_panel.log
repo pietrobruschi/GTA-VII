@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: Missing video opens animated placeholder
+PASS: Placeholder duration is six seconds
+PASS: Pause freezes placeholder time
+PASS: Natural completion emits once
+PASS: Repeated completion cannot duplicate event
+PASS: Congratulations presentation is available
+PASS: Final title is Italian
+PASS: Configured final message is preserved
+PASS: Final menu receives keyboard focus
+PASS: Held opening Space does not skip placeholder
+PASS: Released and re-held Space skips once after threshold
+PASS: Cancellation does not finalize
+ENDING PANEL RESULT: 12 checks, 0 failures
