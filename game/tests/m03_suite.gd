@@ -86,10 +86,17 @@ func run_suite() -> void:
 	await frames(20)
 	check(is_equal_approx(before, float(duel.get("elapsed"))), "Pause freezes duel and director")
 	UI.hide_pause()
-	while float(duel.get("elapsed")) < 4.70 and int(lab.get("state")) == DUEL:
+	var duel_constants: Dictionary = (duel.get_script() as Script).get_script_constant_map()
+	while float(duel.get("elapsed")) < float(duel_constants.EQUIP_AT) + 1.5 and int(lab.get("state")) == DUEL:
+		await get_tree().process_frame
+	await picture("04b_aim")
+	while float(duel.get("elapsed")) < float(duel_constants.PULSE_AT) + 0.1 and int(lab.get("state")) == DUEL:
 		await get_tree().process_frame
 	await picture("05_pulse")
-	await seconds(2.8)
+	while float(duel.get("elapsed")) < float(duel_constants.SHUTDOWN_AT) + 1.2 and int(lab.get("state")) == DUEL:
+		await get_tree().process_frame
+	await picture("05b_tiago_shutdown")
+	await seconds(float(duel_constants.DURATION) - float(duel.get("elapsed")) + 0.3)
 	check(int(lab.get("state")) == ESCORT and bool(duel.get("pulse_fired")), "Natural duel fires once and returns player control")
 	check(GameState.companion_unlocked and GameState.quiz_progress == 3 and completion_count == 1, "Duel completes Mission 3 and unlocks the companion once")
 	check(GameState.load_checkpoint() and GameState.checkpoint == &"lab" and GameState.completed_missions.has("m03"), "Lab checkpoint retains the unlocked companion")
@@ -192,7 +199,10 @@ func walk_to(trigger: Interactable, player: PlayerController) -> void:
 func picture(name: String) -> void:
 	if not capture:
 		return
-	await RenderingServer.frame_post_draw
+	await get_tree().process_frame
+	# A desktop compositor can occlude the QA window. Render the real viewport
+	# explicitly instead of waiting indefinitely for a presented frame.
+	RenderingServer.force_draw(false)
 	var output: String = ProjectSettings.globalize_path("res://../artifacts/m03")
 	DirAccess.make_dir_recursive_absolute(output)
 	var image: Image = get_viewport().get_texture().get_image()
@@ -218,5 +228,8 @@ func _finish() -> void:
 			file.store_buffer(_saved)
 	elif GameState.has_checkpoint():
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(GameState.SAVE_PATH))
+	# Accelerated simulation can finish before the real audio mixer releases
+	# the last yuppi/activation playback; allow its queued stop to settle.
+	OS.delay_msec(100)
 	print("M03 RESULT: %d assertions, %d failures" % [assertions, failures])
 	SceneRouter.quit_game(0 if failures == 0 else 1)

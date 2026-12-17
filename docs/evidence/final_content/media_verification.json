@@ -1,0 +1,16 @@
+{
+  "assets_verified": 7,
+  "video_frames_decoded": 589,
+  "video_seconds": 19.665854,
+  "video_resolution": [
+    1280,
+    720
+  ],
+  "video_fps": 30,
+  "fade_seconds": 2,
+  "first_frame_luminance": 0,
+  "last_frame_luminance": 0,
+  "drumroll_seconds": 2,
+  "drumroll_peak": 24500,
+  "source_video_verified": true
+}

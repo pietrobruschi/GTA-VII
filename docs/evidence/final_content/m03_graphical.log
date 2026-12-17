@@ -1,0 +1,44 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+libGL error: glx: failed to create dri3 screen
+libGL error: failed to load driver: nouveau
+OpenGL API 4.6 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4 - Compatibility - Using Device: Intel - Mesa Intel(R) Graphics (ADL GT2)
+
+PASS: Politecnico illustration opens before the lab
+PASS: Captured 01_politecnico
+PASS: Lab is the playable Mission 3 checkpoint
+PASS: Walk to the near robot before quiz or exit
+PASS: Mission 2 gang remains in progress state
+WALK EVIDENCE player=(0.0, 0.009126, -2.938024) target=(-1.65, 0.0, -4.4)
+PASS: Keyboard walking reaches the robot through the lab entrance
+PASS: Captured 02_lab
+PASS: Enter starts the quiz and suspends walking
+PASS: Opening Enter does not select an answer
+PASS: Out-of-range selections leave the question open
+PASS: Captured 03_quiz
+PASS: Option one is accepted
+PASS: Repeated events cannot advance past feedback
+PASS: Captured 03b_question_claude
+PASS: Option two is accepted
+PASS: Captured 03c_question_grades
+PASS: Option three is accepted
+PASS: All three answers trigger the scripted duel
+PASS: Captured 04_scanner
+PASS: Pause freezes duel and director
+PASS: Captured 04b_aim
+PASS: Captured 05_pulse
+PASS: Captured 05b_tiago_shutdown
+PASS: Natural duel fires once and returns player control
+PASS: Duel completes Mission 3 and unlocks the companion once
+PASS: Lab checkpoint retains the unlocked companion
+WALK EVIDENCE player=(0.0, 0.009126, -11.41279) target=(0.0, 0.0, -13.5)
+PASS: Player can walk to the exit after the duel
+PASS: Robot follows actual player movement toward the exit
+PASS: Captured 06_companion
+PASS: Exit uses the boss and robot illustration
+PASS: Captured 07_boss
+PASS: Final space respawns the same companion
+PASS: Companion persists to the next saved checkpoint
+PASS: Checkpoint restart restores the follower
+PASS: Restored follower moves with player in the next 3D space
+PASS: Captured 08_graduation
+M03 RESULT: 36 assertions, 0 failures

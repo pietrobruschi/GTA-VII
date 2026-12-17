@@ -1,0 +1,40 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+libGL error: glx: failed to create dri3 screen
+libGL error: failed to load driver: nouveau
+OpenGL API 4.6 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4 - Compatibility - Using Device: Intel - Mesa Intel(R) Graphics (ADL GT2)
+
+PASS: Graduation starts the final discussion mission
+PASS: Graduate and robot start away from the commission
+PASS: Captured 01_lecture_theatre
+PASS: Real keyboard walking descends the aisle and reaches the cattedra
+PASS: Companion descends toward the commission with the graduate
+PASS: Captured 02_commission
+PASS: Cattedra interaction opens the runner introduction
+PASS: Held opening Enter does not immediately start the runner
+PASS: Captured 03_runner_intro
+PASS: Keyboard confirmation starts the paired runner
+PASS: Pause freezes runner movement and jump physics
+PASS: Not jumping hits the first human obstacle without completing the game
+PASS: Captured 04_retry
+PASS: Retry starts only this minigame with clear collection progress
+PASS: Captured 05_jump_and_crown
+PASS: Captured 05b_ferrarini_and_bottle
+PASS: Captured 05c_madre_and_confetti
+PASS: Real jump inputs are issued for all three labeled figures
+PASS: Relatore, Controrelatore and Madre are all cleared
+PASS: Corona, Bottiglia and Festoni are all collected
+PASS: Pergamena completes Mission4 once and starts the final video
+PASS: Original drumroll precedes the supplied graduation video
+PASS: Captured 06a_drumroll
+PASS: Pause freezes the finale drumroll
+PASS: The supplied local video plays after the drumroll
+PASS: Captured 06_video_finale
+PASS: Pause freezes the supplied video playback
+PASS: Supplied graduation video ends naturally on congratulations
+PASS: Completed game and companion persist in the checkpoint
+PASS: Captured 07_congratulations
+PASS: Repeated finish signals cannot complete the game twice
+PASS: Continue or checkpoint restart restores the completed ending
+PASS: Final replay returns to the runner without replaying earlier missions
+PASS: Returning to the main menu retains finished progress
+M04 RESULT: 34 assertions, 0 failures

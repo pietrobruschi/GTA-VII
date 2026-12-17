@@ -1,5 +1,24 @@
 # Agent task board — integration gate G0/G1
 
+## Final supplied-content revision
+
+| Actual owner | Exclusive files, dependency and interface | Deliverable / acceptance |
+| --- | --- | --- |
+| final_road | M01 mission/events, road content, world_builder road branch, new road_profile; subsequent final_road/road_voice tests | Four supplied exams, exact parent greeting fallback, shared height/slope API, collidable downhill, matching actors/recovery; actual production-length driving |
+| final_lab_exam | M03 root/duel/content/panel, equation PNG, M02 exam_stage; subsequent final_lab_exam test | Image answer and 25000, readable 14s duel, Tiago label, coherent negative feedback on papers/board, unchanged 13s exam |
+| final_runner_people | M04 runner_art, portraits helper, three unchanged supplied photos | Native face silhouettes, detailed role outfits, mother's supplied clothing, unchanged collision/course APIs |
+| A0 | Shared content/UI/router, supplied media processing/manifest, ending panel, tests, GPU, docs, Git/builds | Dedicated Campus loading, no player-facing disclaimers, full film with fades and drumroll, source integrity, mission regressions and actual viewports |
+
+These independent agents ran in parallel in the shared checkout. Handoffs returned ownership to A0; no agent ran GPU work or made commits. Tests and final acceptance are recorded in PROGRESS and FINAL_CONTENT_REVISION. Final target-GPU and standalone-platform limitations must be reported separately from gameplay checks.
+
+No supplied content remains pending for this revision. Next optional release tasks are not started:
+
+| Responsibility / ownership | Dependency | Acceptance |
+| --- | --- | --- |
+| A8 desktop packaging: `tools/build/`, delivery docs and ignored exports | Matching 4.7.2 export templates; Windows host for real Windows testing | Offline standalone Linux/Windows launch, full journey and supplied film outside the repository |
+| A8 target-GPU QA: benchmark tools and ignored measurements | Working NVIDIA host driver; exclusive GPU slot assigned by A0 | Actual GTX 1650 resolution/frame-time/memory evidence for all four missions, with separate composite GL cleanup investigation |
+| A0/A3 later art review: specifically assigned character/world paths | Further user visual direction | Optional 3D hero/geographic refinement; preserve all supplied content, mission contracts and final progression |
+
 ## Mission 4 — thesis discussion
 
 | Owner | Exclusive paths and contract | Acceptance |

@@ -28,7 +28,7 @@ func _run() -> void:
 	check(bool(entry.get("activated")), "Packed entrance activates and disables movement")
 	cinema.call("skip")
 	await frames(3)
-	check(ui.call("is_splash_visible"), "Pack displays its local classroom loading artwork")
+	check(ui.call("is_splash_visible") and cinema.get("_active_id") == &"splash_campus", "Pack displays the dedicated local campus loading artwork")
 	cinema.call("skip")
 	await frames(25)
 	var mission: Node = current_scene
@@ -39,6 +39,10 @@ func _run() -> void:
 	var catalog: RefCounted = mission.get("catalog") as RefCounted
 	check(bool(catalog.get("production_ready")) and (catalog.get("textures") as Dictionary).size() == 12, "All twelve portrait remaps preload from the PCK")
 	check((catalog.get("errors") as Array).is_empty(), "Pack has no missing-image or integrity diagnostics")
+	var names: Array[String] = []
+	for question: Dictionary in catalog.get("questions"):
+		names.append(str(question.display_name))
+	check(names == ["gabri", "michael", "samu"], "Pack includes the three final gang display names")
 	mission.call("_begin_attempt")
 	for index: int in range(3):
 		var session: RefCounted = mission.get("session") as RefCounted
@@ -61,6 +65,10 @@ func _run() -> void:
 	check(current_scene != null and current_scene.scene_file_path == "res://missions/m03/mission_03.tscn", "Pack reaches the playable Mission3 entry")
 	check(state.call("load_checkpoint") and (state.get("friend_ids") as Array) == ["gabri","mich","sam"] and state.get("checkpoint") == &"lab", "Exported checkpoint restores the recruited gang and laboratory")
 	var lab: Node = current_scene
+	var questions: Array = lab.get("questions")
+	check(str(questions[0].answers[1]).contains("25000") and ResourceLoader.exists(str(questions[0].answer_images["0"])), "Pack includes the supplied equation and word count")
+	var tiago: Label3D = (lab.get("rival") as Node).get_node_or_null("TiagoNameplate") as Label3D
+	check(tiago != null and tiago.text == "Tiago", "Packed rival has the Tiago nameplate")
 	var robot_trigger: Node3D = lab.get("entrance")
 	if robot_trigger == null:
 		router.call("quit_game", 1)
@@ -83,6 +91,7 @@ func _run() -> void:
 	cinema.call("skip")
 	await frames(25)
 	check(current_scene.get("companion") != null and state.get("checkpoint") == &"graduation", "Packed finale restores the follower")
+	check(ResourceLoader.exists("res://assets/content/m04/rocco.jpg") and ResourceLoader.exists("res://assets/content/m04/ferrarini.jpg") and ResourceLoader.exists("res://assets/content/m04/madre.jpg"), "Pack includes all three supplied final-runner faces")
 	var finale: Node = current_scene
 	var desk: Node3D = finale.get("desk")
 	player = finale.get("player")
@@ -101,8 +110,12 @@ func _run() -> void:
 		await physics_frame
 	check(jumped.size() == 3 and (runner.get("collected_ids") as Array).size() == 3, "Packed runner clears three figures and collects all celebration items")
 	check(int(finale.get("state")) == 2 and (state.get("completed_missions") as Array).has("m04"), "Packed pergamena completes the last mission")
-	await frames(430)
-	check(int(finale.get("state")) == 3 and state.get("mission_id") == &"complete", "Packed final placeholder reaches congratulations")
+	check(finale.get("ending").get("mode") == &"drumroll" and (finale.get("ending").get("_drumroll") as AudioStreamPlayer).stream != null, "Packed supplied film is preceded by the original drumroll")
+	var video_deadline: int = Time.get_ticks_msec() + 28000
+	while int(finale.get("state")) == 2 and Time.get_ticks_msec() < video_deadline:
+		OS.delay_msec(10)
+		await process_frame
+	check(int(finale.get("state")) == 3 and state.get("mission_id") == &"complete", "Packed supplied video reaches congratulations")
 	check(state.call("load_checkpoint") and state.get("objective_id") == &"congratulations", "Packed completed ending restores from disk")
 	var meow: AudioStreamPlayer = ui.get("_meow") as AudioStreamPlayer
 	meow.stop()

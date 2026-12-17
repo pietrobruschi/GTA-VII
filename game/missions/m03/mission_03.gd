@@ -32,6 +32,17 @@ func _ready() -> void:
 	player.teleport_to(spawn.global_position, spawn.global_rotation.y)
 	companion = _place_robot(&"companion", _marker("RobotNear"))
 	rival = _place_robot(&"rival", _marker("RobotFar"))
+	var nameplate := Label3D.new()
+	nameplate.name = "TiagoNameplate"
+	nameplate.text = "Tiago"
+	nameplate.font_size = 34
+	nameplate.pixel_size = 0.006
+	nameplate.position = Vector3(0, 1.94, 0)
+	nameplate.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	nameplate.modulate = Color("fff1cf")
+	nameplate.outline_modulate = Color("13232e")
+	nameplate.outline_size = 9
+	rival.add_child(nameplate)
 	entrance = _interactable("RobotInteraction", companion.global_position, "E / Invio · Attiva il robottino", _begin_quiz)
 	exit = _interactable("LabExit", _marker("Exit").global_position, "E / Invio · Prosegui con il robottino", _depart)
 	exit.interaction_enabled = false
@@ -130,7 +141,7 @@ func _show_question() -> void:
 	var question: Dictionary = questions[index]
 	var answers: Array[String] = []
 	answers.assign(question.answers)
-	panel.call("show_question", index, questions.size(), question.prompt, answers)
+	panel.call("show_question", index, questions.size(), question.prompt, answers, question.get("answer_images", {}))
 
 func _accept_answer(index: int) -> void:
 	if state != State.QUIZ or get_tree().paused or index < 0 or index >= 3:

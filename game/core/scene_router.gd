@@ -15,6 +15,7 @@ const SPLASH_SECONDS: float = 10.0
 const SPLASH_IMAGES: Dictionary = {
 	&"wimbledon": "res://assets/splashes/wimbledon.png",
 	&"villa": "res://assets/splashes/villa.png",
+	&"campus": "res://assets/splashes/campus.png",
 	&"politecnico": "res://assets/splashes/politecnico.png",
 	&"robot_boss": "res://assets/splashes/robot_boss.png",
 }
@@ -51,7 +52,9 @@ func quit_game(exit_code: int = 0) -> void:
 	preload_script.call("clear_cache")
 	await get_tree().process_frame
 	if DisplayServer.get_name() != "headless":
-		await RenderingServer.frame_post_draw
+		# Flush freed scene resources even if an occluded/minimized window no
+		# longer presents frames. Quitting must not await a compositor redraw.
+		RenderingServer.force_draw(false)
 	get_tree().quit(exit_code)
 
 func start_new_game() -> void:

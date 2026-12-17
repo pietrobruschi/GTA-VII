@@ -173,8 +173,8 @@ func test_inputs_and_resources() -> void:
 			check(InputMap.action_has_event(record[0], event), "%s accepts physical key %s" % [record[0], OS.get_keycode_string(code)])
 	for path: String in ["res://player/player.tscn", "res://vehicles/car.tscn", "res://missions/m01/mission_01.tscn", "res://core/piazza_arrival.tscn", "res://missions/m03/mission_03.tscn", "res://missions/m04/mission_04.tscn"]:
 		check(ResourceLoader.exists(path), "Scene resource available: " + path)
-	var quiz: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/content/quiz.json"))
-	check(quiz is Dictionary and quiz.questions.size() == 3, "Editable quiz reserves exactly three labeled placeholders")
+	var quiz: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/content/m03_quiz.json"))
+	check(quiz is Dictionary and quiz.questions.size() == 3, "Editable mission quiz contains exactly three supplied questions")
 	check(not DirAccess.dir_exists_absolute("res://references/private"), "Private raw references are outside runtime project")
 
 func test_cinematics() -> void:

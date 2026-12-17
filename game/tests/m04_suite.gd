@@ -82,7 +82,7 @@ func run_suite() -> void:
 	check(runner.get("mode") == &"running" and (runner.get("collected_ids") as Array).is_empty(), "Retry starts only this minigame with clear collection progress")
 	var obstacles: Array = runner.get("obstacles")
 	var jumped: Dictionary = {}
-	var captured_jump: bool = false
+	var captured_pickups: int = 0
 	for tick: int in range(2200):
 		if int(mission.get("state")) != 1 or runner.get("mode") != &"running":
 			break
@@ -91,9 +91,10 @@ func run_suite() -> void:
 			if not jumped.has(id) and float(runner.get("distance")) >= float(obstacle.x) - 90.0:
 				jumped[id] = true
 				await tap(KEY_SPACE)
-		if not captured_jump and (runner.get("collected_ids") as Array).size() == 1:
-			captured_jump = true
-			await picture("05_jump_and_crown")
+		var pickup_count: int = (runner.get("collected_ids") as Array).size()
+		if pickup_count > captured_pickups:
+			captured_pickups = pickup_count
+			await picture(["05_jump_and_crown", "05b_ferrarini_and_bottle", "05c_madre_and_confetti"][pickup_count - 1])
 		await get_tree().physics_frame
 	check(jumped.size() == 3, "Real jump inputs are issued for all three labeled figures")
 	check((runner.get("passed_ids") as Array).size() == 3, "Relatore, Controrelatore and Madre are all cleared")
@@ -104,14 +105,29 @@ func run_suite() -> void:
 		return
 	var ending: Control = mission.get("ending")
 	await seconds(0.8)
-	await picture("06_video_placeholder")
+	check(ending.get("mode") == &"drumroll" and (ending.get("_drumroll") as AudioStreamPlayer).playing, "Original drumroll precedes the supplied graduation video")
+	await picture("06a_drumroll")
 	UI.show_pause()
 	var elapsed: float = float(ending.get("elapsed"))
 	await frames(20)
-	check(is_equal_approx(elapsed,float(ending.get("elapsed"))), "Pause freezes the ending placeholder")
+	check(is_equal_approx(elapsed,float(ending.get("elapsed"))), "Pause freezes the finale drumroll")
 	UI.hide_pause()
-	await seconds(6.6)
-	check(int(mission.get("state")) == 3 and GameState.objective_id == &"congratulations", "Final video placeholder ends on congratulations")
+	await seconds(4.0)
+	check(ending.get("mode") == &"video" and (ending.get("video_player") as VideoStreamPlayer).is_playing(), "The supplied local video plays after the drumroll")
+	await picture("06_video_finale")
+	UI.show_pause()
+	var video_at: float = (ending.get("video_player") as VideoStreamPlayer).stream_position
+	await frames(25)
+	check(is_equal_approx(video_at, (ending.get("video_player") as VideoStreamPlayer).stream_position), "Pause freezes the supplied video playback")
+	UI.hide_pause()
+	# Video audio/decoder clocks continue in real time even when game simulation
+	# is accelerated with --fixed-fps. Await the actual natural finish signal.
+	var video_deadline: int = Time.get_ticks_msec() + 26000
+	while int(mission.get("state")) == 2 and Time.get_ticks_msec() < video_deadline:
+		if not captures:
+			OS.delay_msec(10)
+		await get_tree().process_frame
+	check(int(mission.get("state")) == 3 and GameState.objective_id == &"congratulations", "Supplied graduation video ends naturally on congratulations")
 	check(GameState.load_checkpoint() and GameState.completed_missions.has("m04") and GameState.companion_unlocked, "Completed game and companion persist in the checkpoint")
 	await picture("07_congratulations")
 	runner.emit_signal("completed")
@@ -199,7 +215,8 @@ func tap(code: int) -> void:
 func picture(id: String) -> void:
 	if not captures:
 		return
-	await RenderingServer.frame_post_draw
+	await get_tree().process_frame
+	RenderingServer.force_draw(false)
 	var output: String = ProjectSettings.globalize_path("res://../artifacts/m04")
 	DirAccess.make_dir_recursive_absolute(output)
 	var image: Image = get_viewport().get_texture().get_image()

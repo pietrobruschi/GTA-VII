@@ -1,6 +1,7 @@
 extends RefCounted
 ## Original vector illustration for the final academic courtyard sprint.
 
+const PEOPLE: Script = preload("res://ui/m04/portraits/people_portraits.gd")
 const GROUND: float = 554.0
 const INK := Color("163746")
 const CREAM := Color("fff3da")
@@ -40,8 +41,8 @@ static func draw_course(canvas: CanvasItem, distance: float, jump_height: float,
 		draw_person(canvas, Vector2(x, GROUND), 0.97, shirt, 0.0, false, id)
 		var label: String = str(obstacle.label)
 		var width: float = font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1.0, 19).x
-		canvas.draw_rect(Rect2(x - width * 0.5 - 12, GROUND - 143, width + 24, 31), INK)
-		canvas.draw_string(font, Vector2(x - width * 0.5, GROUND - 121), label, HORIZONTAL_ALIGNMENT_LEFT, -1.0, 19, CREAM)
+		canvas.draw_rect(Rect2(x - width * 0.5 - 12, GROUND - 158, width + 24, 31), INK)
+		canvas.draw_string(font, Vector2(x - width * 0.5, GROUND - 136), label, HORIZONTAL_ALIGNMENT_LEFT, -1.0, 19, CREAM)
 	for item: Dictionary in items:
 		if str(item.id) in collected:
 			continue
@@ -88,6 +89,9 @@ static func _building(canvas: CanvasItem, at: Vector2, index: int) -> void:
 		canvas.draw_line(at + Vector2(86, 45), at + Vector2(86, 109), Color("e8d9b8"), 2.0, true)
 
 static func draw_person(canvas: CanvasItem, base: Vector2, scale: float, shirt: Color, phase: float, graduate: bool, role: String = "") -> void:
+	if not graduate and role in ["relatore", "controrelatore", "madre"]:
+		PEOPLE.draw_person(canvas, base, scale, role)
+		return
 	var ink: Color = INK
 	var skin := Color("e5ba95")
 	var wave: float = sin(phase) * 10.0

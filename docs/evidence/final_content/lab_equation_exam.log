@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: Word count supplied as 25000 without placeholder
+PASS: Rival has the Tiago nameplate
+PASS: Supplied equation renders as option one
+PASS: Equation occupies the answer instead of a placeholder label
+LAYOUT: quiz=[P: (56.32, 30.0), S: (768.0, 660.0)] lastbutton=[P: (78.32, 469.0), S: (724.0, 62.0)] equation=[P: (136.32, 150.0), S: (619.0, 231.0)]
+PASS: Third answer fits below the full equation at 720p
+PASS: Supplied quiz answers still enter the duel
+PASS: Long aim stage equips the emitter before firing
+PASS: Charged emitter is visible during aim hold
+PASS: Single pulse disables Tiago after the deliberate aim
+PASS: Natural 14-second duel restores control and follower
+PASS: Finalization removes charge and holsters emitter
+PASS: Board and both exam papers carry the feedback loop
+PASS: Every loop has controller, plant, named signals and both summing inputs
+PASS: Neighbour's display name is michael with stable saved ID
+FINAL LAB/EXAM RESULT: 14 checks, 0 failures

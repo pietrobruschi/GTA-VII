@@ -1,5 +1,7 @@
 extends Node3D
-## Mission 1 has explicit, repeat-safe stages. All people are anonymous stand-ins.
+## Mission 1 has explicit, repeat-safe stages.
+
+const ROAD_PROFILE: Script = preload("res://world/road/road_profile.gd")
 
 enum State { GREETING, APPROACH_CAR, ENTERING, DRIVING, ARRIVAL, COMPLETE }
 
@@ -53,7 +55,7 @@ func _ready() -> void:
 	UI.show_hud()
 	UI.set_drive_status(0, 0, 0)
 	MissionManager.set_objective(&"greeting", "Saluta i genitori prima della partenza.")
-	UI.show_banner("01 / LA PARTENZA", "Sant'Omobono Terme · personaggi provvisori", 3.0)
+	UI.show_banner("01 / LA PARTENZA", "Sant'Omobono Terme", 3.0)
 
 
 func _load_content() -> void:
@@ -170,7 +172,7 @@ func _objective_position() -> Vector3:
 		State.APPROACH_CAR, State.ENTERING:
 			return car.global_position
 		State.DRIVING:
-			return Vector3(0, 0, _arrival_z) if on_road else Vector3(12, 0, -75)
+			return Vector3(0, ROAD_PROFILE.height_at(_arrival_z), _arrival_z) if on_road else Vector3(12, 0, -75)
 		_:
 			return car.global_position
 
@@ -181,7 +183,7 @@ func _begin_greeting(_actor: Node3D) -> void:
 	_greeting_started = true
 	_parents_interaction.interaction_enabled = false
 	player.set_control_enabled(false)
-	UI.set_subtitle(str(_content.get("greeting_speaker", "Genitori · segnaposto")), str(_content.get("greeting", "Milano ti aspetta! [Dialogo provvisorio]")))
+	UI.set_subtitle(str(_content.get("greeting_speaker", "Padre e Madre")), str(_content.get("greeting", "Buon viaggio Ric! Non dimenticarti la giacca!")))
 	UI.play_meow()
 	CinematicDirector.play(&"m01_greeting", 4.5)
 
@@ -219,7 +221,7 @@ func _begin_entering(_actor: Node3D) -> void:
 	visual.rotation.y = -PI / 2.0
 	_set_grab_pose(true)
 	UI.show_banner("FURTO D'AUTO", "", 2.2)
-	UI.set_subtitle("Conducente · personaggio fittizio", str(_content.get("driver", "Ehi! Quella è la mia macchina!")))
+	UI.set_subtitle("Conducente", str(_content.get("driver", "Ehi! Quella è la mia macchina!")))
 	_shot_camera.global_position = car.global_position + Vector3(-7.2, 3.8, 6.6)
 	_shot_camera.look_at(car.global_position + Vector3(-1.5, 1.0, 0.4))
 	_shot_camera.make_current()
@@ -291,7 +293,7 @@ func _physics_process(delta: float) -> void:
 		_last_progress = current_progress
 		drive_distance = current_progress
 	UI.set_drive_status(drive_elapsed, drive_seconds, car.speed)
-	if car.global_position.y < -5.0 or absf(car.global_position.x) > 11.0 or car.global_position.z > 40.0:
+	if car.global_position.y < ROAD_PROFILE.height_at(car.global_position.z) - 5.0 or absf(car.global_position.x) > 11.0 or car.global_position.z > 40.0:
 		recover_vehicle()
 	if drive_elapsed >= drive_seconds and drive_distance >= minimum_distance and car.global_position.z <= _arrival_z:
 		_begin_arrival()
@@ -348,7 +350,7 @@ func recover_vehicle() -> void:
 	elif state == State.DRIVING:
 		if on_road:
 			var resume_z: float = clampf(10.0 - _last_progress, -1160.0, 10.0)
-			var safe: Vector3 = road_events.call("safe_recovery_position", resume_z) if is_instance_valid(road_events) else Vector3(0, 0, resume_z)
+			var safe: Vector3 = road_events.call("safe_recovery_position", resume_z) if is_instance_valid(road_events) else Vector3(0, ROAD_PROFILE.height_at(resume_z) + 0.12, resume_z)
 			car.reset_to(safe)
 		else:
 			car.reset_to(Vector3(12, 0, clampf(car.global_position.z, -65.0, 2.0)))

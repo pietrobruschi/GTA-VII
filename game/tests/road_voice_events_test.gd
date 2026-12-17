@@ -1,6 +1,7 @@
 extends SceneTree
 ## Focused encounter checks. Manual sweep fixtures explicitly emit the existing
 ## measured-travel signal; the final cases use the car's real physics/input.
+const ROAD_PROFILE: Script = preload('res://world/road/road_profile.gd')
 var checks:int=0
 var failures:int=0
 var world:Node3D
@@ -16,6 +17,9 @@ func check(ok:bool,message:String)->void:
 func heard_event(kind:StringName,actor_id:String)->void:
 	heard.append({'kind':kind,'id':actor_id})
 func step(before:Vector3,after:Vector3,physical:bool=true,speed:float=22.0,enabled:bool=true)->void:
+	# Sweep fixture coordinates are relative to the road, including its descent.
+	before.y+=ROAD_PROFILE.height_at(before.z)
+	after.y+=ROAD_PROFILE.height_at(after.z)
 	events.set('_last_car_position',before)
 	events.set('_travel_since_check',0.0)
 	car.global_position=after
@@ -103,16 +107,9 @@ func _run()->void:
 	check(events.get('ball_hits')==1 and heard.size()==1,'Ball impact event remains once-only')
 	# Verify the same contract with actual move_and_slide travel, not only sweeps.
 	reset_passes()
-	var floor_body:=StaticBody3D.new()
-	floor_body.collision_layer=1
-	floor_body.collision_mask=0
-	floor_body.position=Vector3(0,-0.1,-600)
-	var floor_collision:=CollisionShape3D.new()
-	var floor_shape:=BoxShape3D.new()
-	floor_shape.size=Vector3(30,0.2,1250)
-	floor_collision.shape=floor_shape
-	floor_body.add_child(floor_collision)
-	world.add_child(floor_body)
+	# Use the actual graded connector instead of an unrelated flat test floor.
+	var floor_world:Node3D=load('res://world/road/road.tscn').instantiate()
+	world.add_child(floor_world)
 	root.get_node('UI').call('show_hud')
 	root.get_node('UI').call('block_gameplay_input',0)
 	await process_frame
@@ -121,7 +118,8 @@ func _run()->void:
 	for obstacle:StaticBody3D in obstacles:
 		var x:float=3.8 if obstacle.position.x<0 else -3.8
 		var before_count:int=int(events.get('exam_passes'))
-		car.call('reset_to',Vector3(x,0.12,obstacle.position.z+15))
+		var approach_z:float=obstacle.position.z+15.0
+		car.call('reset_to',Vector3(x,ROAD_PROFILE.height_at(approach_z)+0.12,approach_z))
 		car.call('set_control_enabled',true)
 		Input.action_press('move_forward')
 		for frame:int in range(160):

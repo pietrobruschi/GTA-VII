@@ -126,7 +126,6 @@ func _runner_completed() -> void:
 	GameState.objective_id = &"final_video"
 	GameState.save_checkpoint()
 	_start_ending()
-	UI.play_character_voice(&"yuppi")
 
 func _start_ending() -> void:
 	state = State.VIDEO

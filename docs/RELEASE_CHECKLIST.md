@@ -12,8 +12,8 @@
 - [x] Include attribution/control README; no raw references or generated caches in source package. Audit full engine third-party licenses when distributing standalone executables.
 - [x] M02 portrait/exam implemented and tested from the existing entrance through the laboratory transition.
 - [x] M03 quiz, staged duel and persistent companion implemented and tested through the next scene.
-- [x] M04 discussion brief implemented through the final runner, video placeholder and congratulations.
-- [ ] Replace approved personal content; freeze features; record remaining defects.
+- [x] M04 discussion brief implemented through the final runner, supplied video and congratulations.
+- [x] Integrate the supplied final personal content, remove development notices and record remaining platform/renderer limits.
 - [ ] Trailer from stable game, 30–60s, reproducible local capture, private delivery (future gate).
 
 Web is secondary after desktop validation. No first-gate trailer is required. Checklist results are recorded in PROGRESS rather than inferred from these tasks.
@@ -40,7 +40,7 @@ Production material gate:
 - [x] Tennis/volleyball: readable procedural markings, rolling encounters and real impulse-driven flight.
 - [x] Supplied Wimbledon then villa artwork: whole images, ten-second defaults, pause/hold-skip/cancel, no stale deferred scene loads.
 - [x] Focused headless regressions and native1080 GTX1650 graphical detail captures.
-- [ ] Replace four exam placeholder labels with names explicitly supplied by the user.
+- [x] Replace four exam placeholder labels with names explicitly supplied by the user; add the graded road after Analisi 1.
 
 Latest actual full-playthrough/build evidence is recorded in PROGRESS. The original missing-template/Windows limitations remain independent of these scene corrections.
 
@@ -74,7 +74,7 @@ Source/raw-asset and standalone-template limits remain documented in WINTER_AND_
 ## Mission 3 — 12 December 2026
 
 - [x] Supplied Politecnico and boss-with-robot illustrations with local provenance.
-- [x] Three supplied questions, every answer accepted, two visible thesis placeholders.
+- [x] Three supplied questions, every answer accepted, supplied equation and word count 25000.
 - [x] Near-robot interaction, keyboard/mouse quiz, repeated-input lock and pause.
 - [x] Original equipment selector, equipped pulse, robot shutdown and deterministic skip.
 - [x] Companion follows around obstacles and persists into the temporary final space.
@@ -85,8 +85,9 @@ Source/raw-asset and standalone-template limits remain documented in WINTER_AND_
 - [x] Tiered lecture theatre, commission and walkable cattedra approach with companion.
 - [x] Original paired2D runner with three named human obstacles, three celebration items and pergamena.
 - [x] Keyboard/mouse jumps, pause, collision failure, missed-object failure and direct retry.
-- [x] Final video placeholder, local Theora playback support, congratulations and runner replay.
+- [x] Supplied local Theora video, original drumroll, two-second visual/audio fades, congratulations and runner replay.
 - [x] Completed-game save/Continue and safe scene teardown.
 - [x] Real graphical captures and independent exported-pack progression checks.
-- [ ] Replace the generic obstacle figures with the user's future photos.
-- [ ] Integrate the user's final video when supplied.
+- [x] Replace generic obstacle faces with the assigned photos and reproduce the mother's supplied outfit.
+- [x] Integrate the supplied final video; verify the complete clip and natural/pause/skip behavior.
+- [x] Remove development disclaimers from player-facing screens; retain provenance and technical limits in project docs.

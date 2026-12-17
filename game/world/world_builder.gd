@@ -500,29 +500,102 @@ func _village() -> void:
 		_place_model("tree", Vector3(23, 0, 9), 0.9, 1.9)
 
 func _road() -> void:
-	_box("TerrenoConnettore", Vector3(0, -0.55, -585), Vector3(100, 1, 1260), Color("91a178"), true)
-	_box("StradaFittizia", Vector3(0, 0.005, -585), Vector3(12, 0.08, 1260), Color("414c50"))
+	# One shared grade drives collision, PBR geometry, actors and recovery.
+	# The continuous mesh avoids tiny vertical steps at the downhill joints.
+	_road_band("TerrenoConnettore", 0.0, 100.0, -0.05, 1.0, Color("91a178"), true)
+	_road_band("StradaFittizia", 0.0, 12.0, 0.045, 0.08, Color("414c50"), true)
 	for side: float in [-1.0, 1.0]:
-		_box("Banchina", Vector3(side * 8, 0.02, -585), Vector3(4, 0.08, 1260), Color("c3bda1"))
-		_box("Guardrail", Vector3(side * 10, 0.7, -585), Vector3(0.3, 1.4, 1260), Color("9eaca8"), true)
+		_road_band("Banchina", side * 8.0, 4.0, 0.06, 0.08, Color("c3bda1"))
+		_road_band("Guardrail", side * 10.0, 0.3, 1.4, 1.4, Color("9eaca8"), true)
 	for z: int in range(-1200, 40, 12):
-		_box("TrattoMezzeria", Vector3(0, 0.06, z), Vector3(0.15, 0.02, 4), Color("f3e3b7"))
+		var marking: MeshInstance3D = _box("TrattoMezzeria", Vector3(0, _road_y(z) + 0.06, z), Vector3(0.15, 0.02, 4), Color("f3e3b7"))
+		marking.rotation.x = -atan(preload("res://world/road/road_profile.gd").slope_at(z))
 	for i: int in range(28):
 		var z: float = 20 - i * 45.0
-		_tree(Vector3(-20 - (i % 3) * 4, 0, z), 1.25)
-		_tree(Vector3(22 + (i % 2) * 6, 0, z - 18), 1.45)
+		_tree(Vector3(-20 - (i % 3) * 4, _road_y(z), z), 1.25)
+		_tree(Vector3(22 + (i % 2) * 6, _road_y(z - 18), z - 18), 1.45)
 	for i: int in range(12):
-		_hill(Vector3(-75 if i % 2 == 0 else 75, -4, -i * 110), 58, 42 + (i % 3) * 10, Color("799480"))
+		_hill(Vector3(-75 if i % 2 == 0 else 75, _road_y(-i * 110) - 4.0, -i * 110), 58, 42 + (i % 3) * 10, Color("799480"))
 	for i: int in range(1, 7):
 		var z: float = -i * 170.0
-		_box("Indicazione", Vector3(7.5, 2.6, z), Vector3(3, 1.5, 0.2), Color("285f70"))
-		_label("MILANO\n↑", Vector3(7.5, 2.6, z + 0.13), 30)
-	_box("FinePercorso", Vector3(0, 1, -1214), Vector3(20, 2, 1), Color("416e52"), true)
+		_box("Indicazione", Vector3(7.5, _road_y(z) + 2.6, z), Vector3(3, 1.5, 0.2), Color("285f70"))
+		_label("MILANO\n↑", Vector3(7.5, _road_y(z) + 2.6, z + 0.13), 30)
+	_box("FinePercorso", Vector3(0, _road_y(-1214) + 1.0, -1214), Vector3(20, 2, 1), Color("416e52"), true)
 	_box("InizioPercorso", Vector3(0, 1, 43), Vector3(20, 2, 1), Color("416e52"), true)
 	_marker("PlayerSpawn", Vector3(0, 0, 10))
 	_marker("CarSpawn", Vector3(0, 0, 10))
-	_marker("Departure", Vector3(0, 0, -1100))
-	_marker("Objective", Vector3(0, 0, -1100))
+	_marker("Departure", Vector3(0, _road_y(-1100), -1100))
+	_marker("Objective", Vector3(0, _road_y(-1100), -1100))
+
+func _road_y(z: float) -> float:
+	return preload("res://world/road/road_profile.gd").height_at(z)
+
+func _road_band(label: String, center_x: float, width: float, top_offset: float, thickness: float, color: Color, solid: bool = false) -> void:
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var sample_z: Array[float] = [-1215.0, -405.0, -205.0, 45.0]
+	for z: int in range(-1215, 46, 5):
+		if not sample_z.has(float(z)):
+			sample_z.append(float(z))
+	sample_z.sort()
+	var left: float = center_x - width * 0.5
+	var right: float = center_x + width * 0.5
+	for index: int in range(sample_z.size() - 1):
+		var far_z: float = sample_z[index]
+		var near_z: float = sample_z[index + 1]
+		var far_y: float = _road_y(far_z) + top_offset
+		var near_y: float = _road_y(near_z) + top_offset
+		var a := Vector3(left, near_y, near_z)
+		var b := Vector3(right, near_y, near_z)
+		var c := Vector3(right, far_y, far_z)
+		var d := Vector3(left, far_y, far_z)
+		var drop := Vector3.DOWN * thickness
+		_road_quad(surface, [a, b, c, d], Vector3.UP)
+		_road_quad(surface, [a + drop, b + drop, c + drop, d + drop], Vector3.DOWN)
+		_road_quad(surface, [a, a + drop, d + drop, d], Vector3.LEFT)
+		_road_quad(surface, [b, b + drop, c + drop, c], Vector3.RIGHT)
+		if index == 0:
+			_road_quad(surface, [c, c + drop, d + drop, d], Vector3.FORWARD)
+		if index == sample_z.size() - 2:
+			_road_quad(surface, [a, a + drop, b + drop, b], Vector3.BACK)
+	surface.generate_tangents()
+	var mesh: ArrayMesh = surface.commit()
+	var visual := MeshInstance3D.new()
+	visual.name = label
+	visual.mesh = mesh
+	visual.material_override = _surface(label, color)
+	add_child(visual)
+	if _production:
+		_batch_meshes.append(visual)
+	if solid:
+		var body := StaticBody3D.new()
+		body.name = label + "Collision"
+		body.collision_layer = 1
+		body.collision_mask = 0
+		var collision := CollisionShape3D.new()
+		var shape: ConcavePolygonShape3D = mesh.create_trimesh_shape()
+		shape.backface_collision = true
+		collision.shape = shape
+		body.add_child(collision)
+		add_child(body)
+
+func _road_quad(surface: SurfaceTool, corners: Array[Vector3], outward: Vector3) -> void:
+	var normal: Vector3 = (corners[1] - corners[0]).cross(corners[2] - corners[0]).normalized()
+	# Godot fronts are clockwise; explicit outward normals retain PBR lighting.
+	var order: Array[int] = [0, 2, 1, 0, 3, 2]
+	if normal.dot(outward) < 0.0:
+		normal = -normal
+		order = [0, 1, 2, 0, 2, 3]
+	for index: int in order:
+		var point: Vector3 = corners[index]
+		surface.set_normal(normal)
+		if absf(normal.y) > 0.5:
+			surface.set_uv(Vector2(point.x, point.z))
+		elif absf(normal.x) > 0.5:
+			surface.set_uv(Vector2(point.z, -point.y))
+		else:
+			surface.set_uv(Vector2(point.x, -point.y))
+		surface.add_vertex(point)
 
 func _piazza() -> void:
 	_box("Piazza", Vector3(0, -0.5, -18), Vector3(180, 1, 180), Color("c9c4b2"), true)

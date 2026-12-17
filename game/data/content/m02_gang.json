@@ -5,7 +5,7 @@
   "questions": [
     {
       "id": "gabri",
-      "display_name": "Gabri",
+      "display_name": "gabri",
       "images": [
         {
           "id": "gabri_1",
@@ -43,7 +43,7 @@
     },
     {
       "id": "mich",
-      "display_name": "Mich",
+      "display_name": "michael",
       "images": [
         {
           "id": "mich_1",
@@ -81,7 +81,7 @@
     },
     {
       "id": "sam",
-      "display_name": "Sam",
+      "display_name": "samu",
       "images": [
         {
           "id": "sam_1",

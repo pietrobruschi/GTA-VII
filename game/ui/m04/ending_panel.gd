@@ -1,5 +1,5 @@
 extends Control
-## Local final video, animated placeholder and congratulations presentation.
+## Local graduation film, original drumroll and congratulations presentation.
 
 signal ending_finished
 signal replay_requested
@@ -14,6 +14,8 @@ var mode: StringName = &"closed"
 var duration: float = 6.0
 var elapsed: float = 0.0
 var video_player: VideoStreamPlayer
+var drumroll_seconds: float = 2.0
+var _drumroll: AudioStreamPlayer
 var skip_button: Button
 var replay_button: Button
 var menu_button: Button
@@ -44,6 +46,12 @@ func _ready() -> void:
 
 
 func _build_interface() -> void:
+	_drumroll = AudioStreamPlayer.new()
+	_drumroll.name = "GraduationDrumroll"
+	_drumroll.bus = &"Master"
+	if ResourceLoader.exists("res://audio/finale/drumroll.wav"):
+		_drumroll.stream = load("res://audio/finale/drumroll.wav") as AudioStream
+	add_child(_drumroll)
 	video_player = VideoStreamPlayer.new()
 	video_player.name = "FinalVideo"
 	video_player.expand = true
@@ -141,10 +149,10 @@ func _layout_video() -> void:
 	var texture: Texture2D = video_player.get_video_texture()
 	if texture != null and texture.get_width() > 0 and texture.get_height() > 0:
 		native = texture.get_size()
-	var available := Vector2(maxf(size.x - 32.0, 1.0), maxf(size.y - 160.0, 1.0))
+	var available := Vector2(maxf(size.x, 1.0), maxf(size.y, 1.0))
 	var fit: float = minf(available.x / native.x, available.y / native.y)
 	video_player.size = native * fit
-	video_player.position = Vector2((size.x - video_player.size.x) * 0.5, 24.0 + (available.y - video_player.size.y) * 0.5)
+	video_player.position = (size - video_player.size) * 0.5
 
 
 func show_ending(video_path: String = "") -> void:
@@ -153,8 +161,8 @@ func show_ending(video_path: String = "") -> void:
 	_finished = false
 	elapsed = 0.0
 	_art_time = 0.0
-	_title.text = "Video finale · segnaposto"
-	_message.text = "Il tuo video celebrativo apparirà qui.\nLa discussione è conclusa!"
+	_title.text = "LA PERGAMENA È TUA"
+	_message.text = "La discussione è conclusa. Ora si festeggia!"
 	_hint.text = "Tieni premuto Spazio per saltare"
 	_title.show()
 	_message.show()
@@ -165,15 +173,27 @@ func show_ending(video_path: String = "") -> void:
 	if not video_path.is_empty() and video_path.get_extension().to_lower() in ["ogv", "ogg"] and ResourceLoader.exists(video_path):
 		stream = load(video_path) as VideoStream
 	if stream != null:
-		mode = &"video"
-		_title.hide()
-		_message.hide()
+		mode = &"drumroll"
 		video_player.stream = stream
-		video_player.show()
-		video_player.play()
+		if _drumroll.stream != null:
+			_drumroll.play()
 	_arm_input()
 	show()
 	_layout()
+
+
+func _start_video() -> void:
+	if mode != &"drumroll" or _finished:
+		return
+	_drumroll.stop()
+	mode = &"video"
+	elapsed = 0.0
+	_title.hide()
+	_message.hide()
+	video_player.show()
+	video_player.play()
+	_layout_video()
+	queue_redraw()
 
 
 func show_congratulations(message: String) -> void:
@@ -210,7 +230,7 @@ func _confirmation_held() -> bool:
 
 
 func _input(event: InputEvent) -> void:
-	if mode not in [&"video", &"placeholder"] or not is_visible_in_tree() or get_tree().paused:
+	if mode not in [&"drumroll", &"video", &"placeholder"] or not is_visible_in_tree() or get_tree().paused:
 		return
 	var key: InputEventKey = event as InputEventKey
 	if key != null and (key.physical_keycode == KEY_SPACE or key.keycode == KEY_SPACE):
@@ -229,16 +249,20 @@ func _process(delta: float) -> void:
 			_set_buttons_enabled(true)
 			if mode == &"congratulations":
 				menu_button.grab_focus()
-			elif mode in [&"video", &"placeholder"]:
+			elif mode in [&"drumroll", &"video", &"placeholder"]:
 				skip_button.grab_focus()
-	if mode == &"placeholder":
+	if mode == &"drumroll":
+		elapsed += delta
+		if elapsed >= drumroll_seconds:
+			_start_video()
+	elif mode == &"placeholder":
 		elapsed += delta
 		if elapsed >= duration:
 			_finish_ending()
 	elif mode == &"video":
 		elapsed = video_player.stream_position
 		_layout_video()
-	if _input_armed and mode in [&"video", &"placeholder"]:
+	if _input_armed and mode in [&"drumroll", &"video", &"placeholder"]:
 		_skip_hold = _skip_hold + delta if Input.is_action_pressed("skip_cinematic") else 0.0
 		if _skip_hold >= 0.7:
 			_finish_ending()
@@ -246,7 +270,7 @@ func _process(delta: float) -> void:
 
 
 func _skip_requested() -> void:
-	if _input_armed and mode in [&"video", &"placeholder"]:
+	if _input_armed and mode in [&"drumroll", &"video", &"placeholder"]:
 		_finish_ending()
 
 
@@ -256,7 +280,7 @@ func _on_video_finished() -> void:
 
 
 func _finish_ending() -> void:
-	if _finished or mode not in [&"placeholder", &"video"]:
+	if _finished or mode not in [&"placeholder", &"drumroll", &"video"]:
 		return
 	_finished = true
 	mode = &"finished"
@@ -287,6 +311,8 @@ func _accept_final_action() -> bool:
 
 
 func _stop_video() -> void:
+	if is_instance_valid(_drumroll):
+		_drumroll.stop()
 	if is_instance_valid(video_player):
 		video_player.stop()
 		video_player.stream = null

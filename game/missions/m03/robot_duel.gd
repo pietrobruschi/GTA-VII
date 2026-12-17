@@ -1,11 +1,11 @@
 extends Node3D
 ## Single staged pulse between the two robots, timed by the shared director.
 
-const DURATION: float = 7.0
-const SELECT_AT: float = 1.15
-const EQUIP_AT: float = 3.65
-const PULSE_AT: float = 4.65
-const SHUTDOWN_AT: float = 4.8
+const DURATION: float = 14.0
+const SELECT_AT: float = 1.4
+const EQUIP_AT: float = 5.5
+const PULSE_AT: float = 8.6
+const SHUTDOWN_AT: float = 9.0
 
 var elapsed: float = 0.0
 var pulse_fired: bool = false
@@ -16,10 +16,13 @@ var _far: Node3D
 var _panel: Control
 var _camera: Camera3D
 var _beam: MeshInstance3D
+var _charge: MeshInstance3D
 var _sparks: MultiMeshInstance3D
 var _sound: AudioStreamPlayer
 var _spark_origins: Array[Vector3] = []
 var _impact: Vector3
+var _quiz_position: Vector3
+var _quiz_rotation: Quaternion
 
 func _ready() -> void:
 	_camera = Camera3D.new()
@@ -41,9 +44,15 @@ func begin(near_robot: Node3D, far_robot: Node3D, panel: Control) -> void:
 	_far = far_robot
 	_panel = panel
 	elapsed = 0.0
+	pulse_fired = false
+	_equipped = false
+	_disabled = false
+	_spark_origins.clear()
 	_near.call("set_active", true)
 	_far.call("set_active", true)
 	frame_quiz(_near)
+	_quiz_position = _camera.global_position
+	_quiz_rotation = _camera.global_basis.get_rotation_quaternion()
 	UI.set_subtitle("ROBOTTINO", "Attivazione riuscita.")
 	_play_sweep(320.0, 780.0, 0.38)
 	set_process(true)
@@ -59,26 +68,63 @@ func _process(delta: float) -> void:
 		_panel.call("close_panel")
 		_near.call("set_blaster_visible", true)
 		_near.call("aim_at", _far.global_position + Vector3.UP)
+		_make_charge()
+		UI.set_subtitle("ROBOTTINO", "Emettitore carico. Bersaglio: Tiago.")
 		_play_sweep(480.0, 850.0, 0.28)
 	if _equipped:
-		var midpoint: Vector3 = _near.global_position.lerp(_far.global_position, 0.5)
-		var drift: float = smoothstep(EQUIP_AT, DURATION, elapsed)
-		_camera.global_position = midpoint + Vector3(3.2 + drift * 0.4, 2.1, 2.6)
-		_camera.look_at(midpoint + Vector3.UP * 0.92)
+		_update_camera()
+		if not pulse_fired:
+			_charge.global_position = _near.call("muzzle_position")
+			var strength: float = smoothstep(EQUIP_AT, PULSE_AT, elapsed)
+			_charge.scale = Vector3.ONE * (0.32 + strength * 0.75 + sin(elapsed * 12.0) * 0.05)
 	if elapsed >= PULSE_AT and not pulse_fired:
 		pulse_fired = true
+		_charge.hide()
 		_impact = _far.global_position + Vector3.UP * 1.12
 		_make_pulse(_near.call("muzzle_position"), _impact)
+		UI.set_subtitle("ROBOTTINO", "Impulso!")
 		_play_sweep(850.0, 105.0, 0.42)
 	if pulse_fired:
 		var age: float = elapsed - PULSE_AT
-		_beam.visible = age < 0.24
+		_beam.visible = age < 0.38
 		_update_sparks(age)
 	if elapsed >= SHUTDOWN_AT and not _disabled:
 		_disabled = true
 		_far.call("set_disabled", true)
-		UI.set_subtitle("UNITÀ DI TEST", "Spegnimento imprevisto.")
+		UI.set_subtitle("TIAGO", "Spegnimento imprevisto…")
 		_play_sweep(290.0, 58.0, 0.56)
+	elif elapsed >= 11.5:
+		UI.set_subtitle("ROBOTTINO", "Da adesso vengo con te.")
+
+func _update_camera() -> void:
+	var midpoint: Vector3 = _near.global_position.lerp(_far.global_position, 0.5)
+	var wide: Vector3 = midpoint + Vector3(3.6, 2.1, 3.15)
+	var focus: Vector3 = midpoint + Vector3.UP * 0.97
+	var reveal: float = smoothstep(EQUIP_AT, EQUIP_AT + 1.1, elapsed)
+	_camera.global_position = _quiz_position.lerp(wide, reveal)
+	_camera.look_at(focus)
+	var wide_rotation: Quaternion = _camera.global_basis.get_rotation_quaternion()
+	_camera.global_basis = Basis(_quiz_rotation.slerp(wide_rotation, reveal))
+	# Hold both robots in one shot throughout charging, the shot and the impact.
+	# The aftermath cuts closer to Tiago, then returns to the surviving pair.
+	if elapsed >= SHUTDOWN_AT + 0.65 and elapsed < 11.5:
+		var close_blend: float = smoothstep(SHUTDOWN_AT + 0.65, SHUTDOWN_AT + 1.25, elapsed)
+		var close: Vector3 = _far.global_position + Vector3(1.7, 1.7, 2.65)
+		_camera.global_position = wide.lerp(close, close_blend)
+		_camera.look_at(focus.lerp(_far.global_position + Vector3.UP * 0.95, close_blend))
+
+func _make_charge() -> void:
+	_charge = MeshInstance3D.new()
+	_charge.name = "EmitterCharge"
+	var orb := SphereMesh.new()
+	orb.radius = 0.12
+	orb.height = 0.24
+	orb.radial_segments = 12
+	orb.rings = 6
+	_charge.mesh = orb
+	_charge.material_override = _glow(Color("82e4f0"))
+	_charge.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_charge)
 
 func apply_final_pose(near_robot: Node3D, far_robot: Node3D, panel: Control) -> void:
 	set_process(false)
@@ -88,6 +134,8 @@ func apply_final_pose(near_robot: Node3D, far_robot: Node3D, panel: Control) -> 
 	far_robot.call("set_disabled", true)
 	if is_instance_valid(_beam):
 		_beam.hide()
+	if is_instance_valid(_charge):
+		_charge.hide()
 	if is_instance_valid(_sparks):
 		_sparks.hide()
 	_sound.stop()

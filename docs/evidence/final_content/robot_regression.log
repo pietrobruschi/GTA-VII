@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: Companion settles behind a stationary target
+PASS: Companion collider stays outside the solid wall
+PASS: Companion follows the player's trail around a corner
+PASS: stop keeps the robot at its current position
+PASS: Pause freezes companion physics
+PASS: Safe catch-up finds supported space after relocation
+PASS: Disabled robot stops following
+PASS: World teardown frees the companion and its trail
+ROBOT FOLLOW RESULT: 8 checks, 0 failures

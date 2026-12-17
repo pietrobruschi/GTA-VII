@@ -1,0 +1,33 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: Graduation starts the final discussion mission
+PASS: Graduate and robot start away from the commission
+PASS: Real keyboard walking descends the aisle and reaches the cattedra
+PASS: Companion descends toward the commission with the graduate
+PASS: Companion follows uphill back to the entrance
+PASS: The central aisle remains usable after the uphill return
+PASS: Cattedra interaction opens the runner introduction
+PASS: Held opening Enter does not immediately start the runner
+PASS: Keyboard confirmation starts the paired runner
+PASS: Pause freezes runner movement and jump physics
+PASS: Not jumping hits the first human obstacle without completing the game
+PASS: Retry starts only this minigame with clear collection progress
+PASS: Real jump inputs are issued for all three labeled figures
+PASS: Relatore, Controrelatore and Madre are all cleared
+PASS: Corona, Bottiglia and Festoni are all collected
+PASS: Pergamena completes Mission4 once and starts the final video
+PASS: Original drumroll precedes the supplied graduation video
+PASS: Pause freezes the finale drumroll
+PASS: The supplied local video plays after the drumroll
+PASS: Pause freezes the supplied video playback
+PASS: Supplied graduation video ends naturally on congratulations
+PASS: Completed game and companion persist in the checkpoint
+PASS: Repeated finish signals cannot complete the game twice
+PASS: Continue or checkpoint restart restores the completed ending
+PASS: Final replay returns to the runner without replaying earlier missions
+PASS: Missing a collectible fails independently after clearing the human obstacle
+PASS: A missing object cannot complete another game
+PASS: Failure cannot trigger the final video through an extra finish event
+PASS: Retry after a missed object resets the course
+PASS: Returning to the main menu retains finished progress
+M04 RESULT: 30 assertions, 0 failures

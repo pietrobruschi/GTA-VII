@@ -8,6 +8,7 @@ signal event_occurred(text: String)
 signal encounter_completed(kind: StringName, actor_id: String)
 
 const CONTENT_PATH: String = "res://data/content/m01_road_events.json"
+const ROAD_PROFILE: Script = preload("res://world/road/road_profile.gd")
 const CAR_HALF_WIDTH: float = 0.9
 const CAR_HALF_LENGTH: float = 1.8
 const MAX_BLOOD_BURSTS: int = 4
@@ -84,11 +85,12 @@ func _build_obstacle(entry: Dictionary) -> void:
 	var obstacle := StaticBody3D.new()
 	obstacle.name = "Obstacle_" + str(entry.get("id", obstacles.size()))
 	obstacle.position = Vector3(float(entry.get("x", 0)), 0, float(entry.get("z", -180)))
+	obstacle.position.y = ROAD_PROFILE.height_at(obstacle.position.z)
 	obstacle.collision_layer = 1
 	obstacle.collision_mask = 4
 	var width: float = clampf(float(entry.get("width", 6)), 2.0, 6.0)
 	obstacle.set_meta("width", width)
-	obstacle.set_meta("exam_label", str(entry.get("label", "ESAME · SEGNAPOSTO")))
+	obstacle.set_meta("exam_label", str(entry.get("label", "Esame")))
 	obstacle.set_meta("hit", false)
 	obstacle.set_meta("encounter_id", str(entry.get("id", obstacle.name)))
 	obstacle.set_meta("passed", false)
@@ -109,9 +111,11 @@ func _build_obstacle(entry: Dictionary) -> void:
 		stripe.rotation.z = -0.5
 	var label := Label3D.new()
 	label.name = "ExamName"
-	label.text = str(entry.get("label", "ESAME")) + "\n[NOME PROVVISORIO]"
-	label.font_size = 52
+	label.text = str(entry.get("label", "Esame"))
+	label.font_size = 44
 	label.pixel_size = 0.009
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.width = width * 0.90 / label.pixel_size
 	label.position = Vector3(0, 1.4, 0.51)
 	label.outline_size = 6
 	label.modulate = Color("fff0ce")
@@ -122,7 +126,7 @@ func _build_obstacle(entry: Dictionary) -> void:
 	warning.text = "↗" if obstacle.position.x <= 0 else "↖"
 	warning.font_size = 80
 	warning.pixel_size = 0.013
-	warning.position = Vector3(_bypass_x(obstacle) - obstacle.position.x, 1.1, 15.0)
+	warning.position = Vector3(_bypass_x(obstacle) - obstacle.position.x, 1.1 + ROAD_PROFILE.height_at(obstacle.position.z + 15.0) - obstacle.position.y, 15.0)
 	warning.modulate = Color("ffe393")
 	obstacle.add_child(warning)
 
@@ -132,6 +136,7 @@ func _build_pedestrian(entry: Dictionary, index: int) -> void:
 	person.name = "CrossingPedestrian%02d" % index
 	var side: float = signf(float(entry.get("side", -1)))
 	person.position = Vector3(side * 7.3, 0.1, float(entry.get("z", -275)))
+	person.position.y += ROAD_PROFILE.height_at(person.position.z)
 	person.rotation.y = side * PI / 2.0
 	person.set_meta("hit", false)
 	add_child(person)
@@ -143,7 +148,8 @@ func _build_pedestrian(entry: Dictionary, index: int) -> void:
 	})
 	# Road markings make each crossing legible without adding collision.
 	for stripe_index: int in range(8):
-		_box(self, Vector3(0.68, 0.018, 2.6), Vector3(-5.3 + stripe_index * 1.5, 0.069, person.position.z), Color("e9e5d7"))
+		var stripe: MeshInstance3D = _box(self, Vector3(0.68, 0.018, 2.6), Vector3(-5.3 + stripe_index * 1.5, ROAD_PROFILE.height_at(person.position.z) + 0.069, person.position.z), Color("e9e5d7"))
+		stripe.rotation.x = -atan(ROAD_PROFILE.slope_at(person.position.z))
 
 
 func _ball_material(kind: String) -> StandardMaterial3D:
@@ -194,6 +200,7 @@ func _build_ball(entry: Dictionary) -> void:
 	ball.physics_material_override.bounce = 0.72
 	ball.physics_material_override.friction = 0.45
 	ball.position = Vector3(side * 7.4, radius + 0.13, float(entry.get("z", -145)))
+	ball.position.y += ROAD_PROFILE.height_at(ball.position.z)
 	ball.set_meta("kind", kind)
 	ball.set_meta("hit", false)
 	add_child(ball)
@@ -244,7 +251,7 @@ func _check_exam_passes(current_car: Vector3) -> void:
 	var delta: Vector3 = current_car - _last_car_position
 	var planar_distance: float = Vector2(delta.x, delta.z).length()
 	var physics_travel: bool = absf(planar_distance - _travel_since_check) <= 0.025
-	var on_route: bool = absf(current_car.x) < 9.0 and absf(_last_car_position.x) < 9.0 and absf(current_car.y) < 1.0 and absf(_last_car_position.y) < 1.0
+	var on_route: bool = absf(current_car.x) < 9.0 and absf(_last_car_position.x) < 9.0 and absf(current_car.y - ROAD_PROFILE.height_at(current_car.z)) < 1.0 and absf(_last_car_position.y - ROAD_PROFILE.height_at(_last_car_position.z)) < 1.0
 	var valid_path: bool = _car.control_enabled and physics_travel and on_route
 	var forward: bool = valid_path and _car.speed > 1.0 and delta.z < -0.0001
 	for obstacle: StaticBody3D in obstacles:
@@ -299,8 +306,9 @@ func _update_pedestrian(item: Dictionary, delta: float, can_hit: bool) -> void:
 		person.position += velocity * delta
 		item.fall = minf(float(item.fall) + delta * 4.0, PI * 0.5)
 		person.rotation.x = float(item.fall)
-		if person.position.y <= 0.14:
-			person.position.y = 0.14
+		var ground_y: float = ROAD_PROFILE.height_at(person.position.z) + 0.14
+		if person.position.y <= ground_y:
+			person.position.y = ground_y
 			velocity.y = 0
 			velocity.x = move_toward(velocity.x, 0, 12.0 * delta)
 			velocity.z = move_toward(velocity.z, 0, 12.0 * delta)
@@ -317,7 +325,7 @@ func _update_pedestrian(item: Dictionary, delta: float, can_hit: bool) -> void:
 	var previous: Vector3 = person.global_position
 	var target_x: float = -float(item.side) * 7.3
 	person.position.x = move_toward(person.position.x, target_x, float(item.speed) * delta)
-	person.position.y = 0.1 + absf(sin(_time * 9.0 + float(item.phase))) * 0.045
+	person.position.y = ROAD_PROFILE.height_at(person.position.z) + 0.1 + absf(sin(_time * 9.0 + float(item.phase))) * 0.045
 	for arm_name: String in ["LeftArm", "RightArm"]:
 		var arm: Node3D = person.get_node_or_null(arm_name) as Node3D
 		if arm != null:
@@ -441,7 +449,7 @@ func _update_blood(delta: float) -> void:
 		for index: int in range(positions.size()):
 			velocities[index].y -= 12.0 * delta
 			positions[index] += velocities[index] * delta
-			var floor_y: float = 0.12 - visual.position.y
+			var floor_y: float = ROAD_PROFILE.height_at(visual.position.z + positions[index].z) + 0.12 - visual.position.y
 			if positions[index].y < floor_y:
 				positions[index].y = floor_y
 				velocities[index] = Vector3.ZERO
@@ -463,4 +471,4 @@ func get_clear_lane_x(z: float) -> float:
 
 func safe_recovery_position(z: float) -> Vector3:
 	var safe_z: float = clampf(z, -1160.0, 10.0)
-	return Vector3(get_clear_lane_x(safe_z), 0.12, safe_z)
+	return Vector3(get_clear_lane_x(safe_z), ROAD_PROFILE.height_at(safe_z) + 0.12, safe_z)

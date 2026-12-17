@@ -1,0 +1,35 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+libGL error: glx: failed to create dri3 screen
+libGL error: failed to load driver: nouveau
+OpenGL API 4.6 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4 - Compatibility - Using Device: Intel - Mesa Intel(R) Graphics (ADL GT2)
+
+PASS: Main menu has no development disclaimers
+PASS: Captured 01_main_menu
+PASS: Actual parent interaction shows the supplied greeting
+PASS: Village HUD and dialogue have no development disclaimers
+PASS: Captured 02_parent_greeting
+PASS: Road exam order: Analisi 1
+PASS: Captured 03_exam_1
+PASS: Road exam order: Modellistica di Sistemi Meccanici
+PASS: Captured 03_exam_2
+PASS: Road exam order: Model Identification and Data Analysis
+PASS: Captured 03_exam_3
+PASS: Road exam order: Software Engineering
+PASS: Captured 03_exam_4
+PASS: Campus image is reserved for the university entrance
+PASS: Captured 04_campus_loading
+PASS: Captured 05_gang_question
+PASS: All gang display names match the supplied names
+PASS: Captured 06_exam_production_view
+PASS: Exam paper uses michael rather than the saved internal ID
+PASS: Captured 07_feedback_detail_fixture
+PASS: Captured 08_photo_detail_fixture
+FINAL PRESENTATION RESULT: 21 checks, 0 failures; GPU=Mesa Intel(R) Graphics (ADL GT2); renderer=gl_compatibility; viewport=(1280, 720)
+ERROR: Texture with GL ID of 111: leaked 349524 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 112: leaked 349524 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 130: leaked 349524 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 131: leaked 349524 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)

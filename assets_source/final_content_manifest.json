@@ -1,0 +1,55 @@
+{
+  "authorization": "User-supplied assets explicitly requested for this private graduation game. No external upload or public distribution. Role assignments supplied by the user.",
+  "assets": [
+    {
+      "role": "thesis_equation",
+      "path": "game/assets/content/m03/thesis_equation.png",
+      "source_filename": "Screenshot from 2026-12-16 22-22-51.png",
+      "source_sha256": "2808617afed11ec2ca21f77ac16c10c630fd0320374e3f829a6a2293fd0a400a",
+      "sha256": "2808617afed11ec2ca21f77ac16c10c630fd0320374e3f829a6a2293fd0a400a",
+      "size": 43974,
+      "license": "user-provided-private-use",
+      "processing": "Unchanged original image."
+    },
+    {
+      "role": "relatore_rocco",
+      "path": "game/assets/content/m04/rocco.jpg",
+      "source_filename": "rocco.jpg",
+      "source_sha256": "cd4a1b83376f1cb0bebc0dc7c3d079c9de9d6f40df5720c1d4fafd5ce2fe9b20",
+      "sha256": "cd4a1b83376f1cb0bebc0dc7c3d079c9de9d6f40df5720c1d4fafd5ce2fe9b20",
+      "size": 6649,
+      "license": "user-provided-private-use",
+      "processing": "Unchanged original file; face regions and silhouettes sampled by native Godot drawing only."
+    },
+    {
+      "role": "controrelatore_ferrarini",
+      "path": "game/assets/content/m04/ferrarini.jpg",
+      "source_filename": "ferrarini.jpg",
+      "source_sha256": "134910a0e0b38259d375b001e1568bc8a7ecc4c5cb49bb777931da9c6ae3a143",
+      "sha256": "134910a0e0b38259d375b001e1568bc8a7ecc4c5cb49bb777931da9c6ae3a143",
+      "size": 12869,
+      "license": "user-provided-private-use",
+      "processing": "Unchanged original file; face regions and silhouettes sampled by native Godot drawing only."
+    },
+    {
+      "role": "madre",
+      "path": "game/assets/content/m04/madre.jpg",
+      "source_filename": "photo_2026-12-16_22-33-12.jpg",
+      "source_sha256": "83c332bf47cdb0bf693f2c86f7408046223b8d6f833c168f434e4d59b85fe7b2",
+      "sha256": "83c332bf47cdb0bf693f2c86f7408046223b8d6f833c168f434e4d59b85fe7b2",
+      "size": 89792,
+      "license": "user-provided-private-use",
+      "processing": "Unchanged original file; face regions and silhouettes sampled by native Godot drawing only."
+    },
+    {
+      "role": "university_entrance",
+      "path": "game/assets/splashes/campus.png",
+      "source_filename": "Campus Life Loading Screen.png",
+      "source_sha256": "c7b2d6ec8882a5f72027b8933899427c2cc4906e269290917c206d71f35e0a54",
+      "sha256": "c7b2d6ec8882a5f72027b8933899427c2cc4906e269290917c206d71f35e0a54",
+      "size": 2379045,
+      "license": "user-provided-private-use",
+      "processing": "Unchanged original image."
+    }
+  ]
+}

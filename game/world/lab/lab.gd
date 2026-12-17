@@ -152,7 +152,7 @@ func _build_furniture() -> void:
 		_rack(Vector3(side * 6.35, 0, -14.9))
 		_block(Vector3(side * 6.3, 2.66, -15.65), Vector3(2.95, 1.03, 0.21), "graphite")
 		_block(Vector3(side * 6.3, 2.66, -15.53), Vector3(2.79, 0.87, 0.032), "screen")
-		_sign("DIAGNOSTICA" if side < 0.0 else "AREA PROTOTIPI", Vector3(side * 6.3, 2.68, -15.50), 0.20, Color("79e3cb"))
+		_sign("DIAGNOSTICA" if side < 0.0 else "AREA ROBOTICA", Vector3(side * 6.3, 2.68, -15.50), 0.20, Color("79e3cb"))
 
 
 func _workbench(at: Vector3) -> void:

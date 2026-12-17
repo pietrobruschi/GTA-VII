@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: Actual supplied film starts with the original drumroll
+PASS: Skipping the drumroll finishes exactly once
+PASS: Reopening starts the supplied video after the drumroll
+PASS: Pause holds the actual video stream position
+PASS: Cancellation during playback has no delayed completion
+PASS: An opening held confirmation cannot skip the film
+PASS: Holding Space skips the actual video exactly once
+PASS: Cancellation during drumroll never starts the film
+PASS: Congratulations menu action is guarded against repeated activation
+FINALE VIDEO RESULT: 9 checks, 0 failures

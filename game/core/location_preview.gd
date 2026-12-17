@@ -1,5 +1,5 @@
 extends Node3D
-## Safe entry points for later missions. No unimplemented mission is marked complete.
+## Optional location exploration entry, separate from the playable mission routes.
 
 @export var world_path: String
 @export var location_id: StringName = &"piazza"
@@ -21,14 +21,14 @@ func _ready() -> void:
 	GameState.save_checkpoint()
 	UI.show_hud()
 	if location_id == &"piazza":
-		MissionManager.set_objective(&"prototype_endpoint", "Piazza Leonardo · esplora il blocco. Missione 2 in sviluppo.")
-		UI.show_banner("BENVENUTO A MILANO", "Prima vertical slice completata · Missione 2 in sviluppo", 5.0)
+		MissionManager.set_objective(&"explore", "Piazza Leonardo · raggiungi l'ingresso del Politecnico.")
+		UI.show_banner("BENVENUTO A MILANO", "Piazza Leonardo da Vinci", 5.0)
 	else:
-		MissionManager.set_objective(&"robot_entry", "Il robot · Esplora il laboratorio. La prossima missione è in preparazione.")
-		UI.show_banner("03 / IL ROBOT", "Laboratorio di ricerca · Missione in preparazione", 5.0)
+		MissionManager.set_objective(&"robot_entry", "Il robot · esplora il laboratorio di ricerca.")
+		UI.show_banner("03 / IL ROBOT", "Laboratorio di ricerca", 5.0)
 	var goal := Interactable.new()
-	goal.name = "PrototypeEndpoint"
-	goal.prompt_text = "E / Invio · Stato del prototipo"
+	goal.name = "LocationObjective"
+	goal.prompt_text = "E / Invio · Esplora la destinazione"
 	goal.position = world.get_node("Markers/Objective").position
 	add_child(goal)
 	goal.interacted.connect(_show_status)
@@ -38,4 +38,4 @@ func _process(_delta: float) -> void:
 		UI.set_navigation(world.get_node("Markers/Objective").global_position, player.global_position, player.get_camera().global_rotation.y)
 
 func _show_status(_actor: Node3D) -> void:
-	UI.set_subtitle("IL ROBOT", "Sei arrivato al laboratorio. La Missione 3 è in preparazione. Esc: pausa e checkpoint.")
+	UI.set_subtitle("IL ROBOT", "Sei arrivato al laboratorio. Esplora la sala insieme al tuo robottino.")

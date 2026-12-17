@@ -1,10 +1,10 @@
 {
-  "description": "Nomi degli esami provvisori: sostituire solo con quelli forniti dall'utente.",
+  "description": "Esami forniti dall'utente, nell'ordine del percorso.",
   "obstacles": [
-    {"id": "exam_01", "label": "ESAME 01", "x": -2.0, "z": -180.0, "width": 6.0},
-    {"id": "exam_02", "label": "ESAME 02", "x": 2.0, "z": -400.0, "width": 6.0},
-    {"id": "exam_03", "label": "ESAME 03", "x": -2.0, "z": -630.0, "width": 6.0},
-    {"id": "exam_04", "label": "ESAME 04", "x": 2.0, "z": -850.0, "width": 6.0}
+    {"id": "exam_01", "label": "Analisi 1", "x": -2.0, "z": -180.0, "width": 6.0},
+    {"id": "exam_02", "label": "Modellistica di Sistemi Meccanici", "x": 2.0, "z": -400.0, "width": 6.0},
+    {"id": "exam_03", "label": "Model Identification and Data Analysis", "x": -2.0, "z": -630.0, "width": 6.0},
+    {"id": "exam_04", "label": "Software Engineering", "x": 2.0, "z": -850.0, "width": 6.0}
   ],
   "pedestrians": [
     {"z": -275.0, "side": -1.0, "speed": 2.15},

@@ -3,10 +3,13 @@
     {
       "prompt": "Quante parole ci sono nella tua tesi?",
       "answers": [
-        "[INSERIRE EQUAZIONE]",
-        "Ho verificato più volte per essere sicuro, circa [INSERIRE NUMERO]",
+        "Il numero è dato da questa equazione.",
+        "Ho verificato più volte per essere sicuro, circa 25000",
         "Più di quante ne abbia lette il relatore."
-      ]
+      ],
+      "answer_images": {
+        "0": "res://assets/content/m03/thesis_equation.png"
+      }
     },
     {
       "prompt": "Quante ore hai passato durante la magistrale a studiare con il tuo assistente digitale conosciuto come Claude?",

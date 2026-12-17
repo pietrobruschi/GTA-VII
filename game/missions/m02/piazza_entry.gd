@@ -46,4 +46,4 @@ func _enter_classroom(_actor: Node3D) -> void:
 
 func _on_cinematic_finished(id: StringName) -> void:
 	if id == &"m02_entrance_fade" and activated:
-		SceneRouter.go_to_with_splash(&"classroom", &"villa")
+		SceneRouter.go_to_with_splash(&"classroom", &"campus")

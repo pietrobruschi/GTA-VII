@@ -183,7 +183,7 @@ func show_main_menu() -> void:
 	actions.add_child(_button("×     ESCI", func() -> void: SceneRouter.quit_game()))
 	for child: Node in actions.get_children():
 		(child as Control).custom_minimum_size.y = 43
-	var footer: Label = _label("PROTOTIPO · PERSONAGGI PROVVISORI  /  ASSET CC0: POLY HAVEN + AMBIENTCG", 11, MINT)
+	var footer: Label = _label("ASSET CC0: POLY HAVEN + AMBIENTCG  /  GODOT ENGINE", 11, MINT)
 	footer.position = Vector2(74, 684)
 	_screen.add_child(footer)
 	play.grab_focus.call_deferred()
@@ -421,7 +421,7 @@ func _build_hud() -> void:
 	_banner_subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	banner_box.add_child(_banner_subtitle)
 	_banner.hide()
-	var footer: Label = _label("PROTOTIPO · CONTENUTI PROVVISORI",11,CREAM)
+	var footer: Label = _label("GRAND THESIS AUTO · GRADUATION EDITION",11,CREAM)
 	_hud.add_child(footer)
 	_anchor_rect(footer, Control.PRESET_BOTTOM_LEFT, Rect2(28,-29,340,22))
 	var pause_hint: Label = _label("ESC · PAUSA",13,CREAM)

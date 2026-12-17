@@ -43,6 +43,17 @@
       "sha256": "22b26f826800d4aa351d935b269a55dc0067664635a515ae6618291d83a476fb",
       "size": 2551477,
       "duration_seconds": 10.0
+    },
+    {
+      "role": "university_entrance",
+      "path": "game/assets/splashes/campus.png",
+      "source": "User-supplied illustration",
+      "original_filename": "Campus Life Loading Screen.png",
+      "license": "user-provided-private-use",
+      "license_note": "Included locally at the user’s request for this private game. Embedded text belongs to the illustration.",
+      "sha256": "c7b2d6ec8882a5f72027b8933899427c2cc4906e269290917c206d71f35e0a54",
+      "size": 2379045,
+      "duration_seconds": 10.0
     }
   ]
 }

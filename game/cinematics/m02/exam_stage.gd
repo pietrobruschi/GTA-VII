@@ -9,7 +9,7 @@ const EXAM_SECONDS: float = 13.0
 const EYE_POSITION := Vector3(0, 1.30, 1.95)
 const OWN_PAPER := Vector3(0, 0.827, 1.04)
 const FRIEND_PAPER := Vector3(-1.6, 0.827, 1.04)
-const QUESTION_TEXT: String = "AUTOMATICA · PROVA FITTIZIA\n\n1. G(s) = 2 / [s (s + 1)]\n   Discutere la stabilità in anello chiuso.\n\n2. Tracciare il diagramma di Bode.\n\n3. Progettare un regolatore PI.\n\nRISPOSTE:"
+const QUESTION_TEXT: String = "AUTOMATICA · PROVA SCRITTA\n\n1. G(s) = 2 / [s (s + 1)]\n   Discutere la stabilità in anello chiuso.\n\n2. Tracciare il diagramma di Bode.\n\n3. Progettare un regolatore PI."
 const ANSWER_TEXT: String = "1. 1 + K G(s) = 0\n   s² + s + 2K = 0\n   K > 0: poli nel semipiano sinistro\n\n2. |G(jω)|dB = 20 log |G(jω)|\n   fase = -90° - atan(ω)\n\n3. C(s) = Kp + Ki / s\n   T(s) = C(s)G(s) / [1 + C(s)G(s)]"
 
 var exam_camera: Camera3D
@@ -72,7 +72,7 @@ func start_exam(friend_ids: Array[String], portraits: Dictionary = {}) -> void:
 	_confused_cue = false
 	_satisfied_cue = false
 	recruited_friend_id = friend_ids[0] if not friend_ids.is_empty() else "gabri"
-	_friend_name.text = recruited_friend_id.capitalize()
+	_friend_name.text = {"gabri": "gabri", "mich": "michael", "sam": "samu"}.get(recruited_friend_id, recruited_friend_id)
 	var portrait: Texture2D = portraits.get(recruited_friend_id) as Texture2D
 	_friend_portrait_material.albedo_texture = portrait
 	_friend_portrait.visible = portrait != null
@@ -434,13 +434,79 @@ func _line(a: Vector3, b: Vector3, thickness: float, color: Color) -> void:
 	_tube("ChalkStroke", a, b, thickness, _plain(color))
 
 
+func _feedback_loop(at: Vector3, scale_value: float, color: Color, on_paper: bool = false) -> Node3D:
+	# One drawing serves the chalkboard and both papers. Local +Y is the top
+	# of the diagram; rotating the entire drawing lays it flat on a desk.
+	var diagram := Node3D.new()
+	diagram.name = "BoardNegativeFeedback"
+	if on_paper:
+		diagram.name = "PaperNegativeFeedbackFriend" if at.x < -0.8 else "PaperNegativeFeedbackOwn"
+	diagram.position = at
+	diagram.scale = Vector3.ONE * scale_value
+	if on_paper:
+		diagram.rotation.x = -PI / 2.0
+	add_child(diagram)
+	var ink: StandardMaterial3D = _plain(color)
+	var paths: Array[PackedVector2Array] = [
+		PackedVector2Array([Vector2(-3.0, 0), Vector2(-2.44, 0)]),
+		PackedVector2Array([Vector2(-2.16, 0), Vector2(-1.62, 0)]),
+		PackedVector2Array([Vector2(-0.72, 0), Vector2(-0.05, 0)]),
+		PackedVector2Array([Vector2(1.05, 0), Vector2(2.42, 0)]),
+		PackedVector2Array([Vector2(1.66, 0), Vector2(1.66, -0.75), Vector2(-2.3, -0.75), Vector2(-2.3, -0.14)]),
+	]
+	for path: PackedVector2Array in paths:
+		for i: int in range(path.size() - 1):
+			_diagram_line(diagram, path[i], path[i + 1], ink)
+		_diagram_arrow(diagram, path[path.size() - 2], path[path.size() - 1], ink)
+	for frame: Rect2 in [Rect2(-1.62, -0.22, 0.90, 0.44), Rect2(-0.05, -0.22, 1.10, 0.44)]:
+		var corners := PackedVector2Array([frame.position, frame.position + Vector2(frame.size.x, 0), frame.end, frame.position + Vector2(0, frame.size.y), frame.position])
+		for i: int in range(4):
+			_diagram_line(diagram, corners[i], corners[i + 1], ink)
+	for i: int in range(24):
+		var a := Vector2(-2.3, 0) + Vector2.from_angle(float(i) * TAU / 24.0) * 0.14
+		var b := Vector2(-2.3, 0) + Vector2.from_angle(float(i + 1) * TAU / 24.0) * 0.14
+		_diagram_line(diagram, a, b, ink)
+	var labels: Dictionary = {
+		"r(s)": Vector2(-2.84, 0.23), "e(s)": Vector2(-1.92, 0.23),
+		"C(s)": Vector2(-1.17, 0), "u(s)": Vector2(-0.39, 0.23),
+		"G(s)": Vector2(0.5, 0), "y(s)": Vector2(2.13, 0.23),
+		"+": Vector2(-2.63, -0.01), "−": Vector2(-2.52, -0.35),
+		"RETROAZIONE UNITARIA": Vector2(-0.35, -1.02),
+	}
+	for words: String in labels:
+		var position2d: Vector2 = labels[words]
+		var label := Label3D.new()
+		label.text = words
+		label.position = Vector3(position2d.x, position2d.y, 0.016)
+		label.font_size = 34 if words.length() < 7 else 25
+		label.pixel_size = 0.0058
+		label.modulate = color
+		label.outline_size = 0
+		label.shaded = true
+		diagram.add_child(label)
+	diagram.set_meta("topology", "r -> (+,-) -> C(s) -> G(s) -> y; y -> negative input")
+	return diagram
+
+
+func _diagram_line(diagram: Node3D, a: Vector2, b: Vector2, ink: Material) -> void:
+	_tube("FeedbackStroke", Vector3(a.x, a.y, 0), Vector3(b.x, b.y, 0), 0.009, ink, diagram)
+
+
+func _diagram_arrow(diagram: Node3D, a: Vector2, b: Vector2, ink: Material) -> void:
+	var direction: Vector2 = (b - a).normalized()
+	var side := Vector2(-direction.y, direction.x)
+	_diagram_line(diagram, b - direction * 0.12 + side * 0.055, b, ink)
+	_diagram_line(diagram, b - direction * 0.12 - side * 0.055, b, ink)
+
+
 func _build_board() -> void:
 	_box("BlackboardWoodFrame", Vector3(0, 2.45, -6.00), Vector3(8.7, 2.35, 0.14), _surface("wood", Color("695b46")), true)
 	_box("BlackboardWritingSurface", Vector3(0, 2.45, -5.91), Vector3(8.45, 2.12, 0.045), _plain(Color("173b38"), 0.98), true)
 	_box("ChalkTray", Vector3(0, 1.31, -5.78), Vector3(8.5, 0.09, 0.23), _plain(Color("b7bdb7"), 0.5, 0.5), true)
 	_label("AUTOMATICA  /  L'ULTIMO ESAME", Vector3(-0.35, 3.22, -5.869), 52, 0.0031)
-	var equation: Label3D = _label("G(s) = 2 / [s(s+1)]\nT(s) = C(s)G(s) / [1 + C(s)G(s)]\nRe{poli} < 0  →  stabilità", Vector3(-2.2, 2.46, -5.865), 36, 0.0026)
+	var equation: Label3D = _label("G(s) = 2 / [s(s+1)]\nT(s) = C(s)G(s) / [1 + C(s)G(s)]", Vector3(-2.0, 2.80, -5.865), 36, 0.0026)
 	equation.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_feedback_loop(Vector3(-1.50, 2.18, -5.84), 0.72, Color("e6c97b"))
 	_label("BODE", Vector3(2.72, 2.82, -5.865), 30, 0.0025)
 	var chalk := Color("d5dfc7")
 	_line(Vector3(1.4, 1.78, -5.85), Vector3(3.75, 1.78, -5.85), 0.008, chalk)
@@ -454,7 +520,7 @@ func _build_board() -> void:
 	_label("ω [rad/s]", Vector3(3.35, 1.62, -5.86), 23, 0.002)
 	# Academic notice and a quiet door sign are original, generic decoration.
 	var poster: MeshInstance3D = _box("ControlLabPoster", Vector3(7.36, 2.42, 0.5), Vector3(0.035, 1.5, 1.05), _plain(Color("e6dfc9")))
-	var notice: Label3D = _label("SISTEMI\nE CONTROLLI\n\nr → C → G → y\n       ↑_______|", Vector3(7.32, 2.42, 0.5), 34, 0.0024)
+	var notice: Label3D = _label("SISTEMI\nE CONTROLLI\n\nAnello chiuso\ne(s) = r(s) − y(s)\n\nC(s) · G(s)\n───────────\n1 + C(s)G(s)", Vector3(7.32, 2.42, 0.5), 30, 0.0024)
 	notice.rotation.y = -PI / 2.0
 	notice.modulate = Color("264951")
 	poster.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -525,11 +591,14 @@ func _build_exam_objects() -> void:
 	var paper: StandardMaterial3D = _plain(Color("eeeadd"), 0.94)
 	for position: Vector3 in [OWN_PAPER, FRIEND_PAPER]:
 		_box("ExaminationSheet", position, Vector3(0.43, 0.006, 0.55), paper, true)
-	_paper_text(QUESTION_TEXT, OWN_PAPER + Vector3(-0.184, 0.005, -0.235), 25, 0.00049)
-	_answers = _paper_text("", OWN_PAPER + Vector3(-0.183, 0.007, -0.008), 25, 0.00047)
+	for position: Vector3 in [OWN_PAPER, FRIEND_PAPER]:
+		_paper_text(QUESTION_TEXT, position + Vector3(-0.184, 0.005, -0.235), 23, 0.00045)
+		_feedback_loop(position + Vector3(0.014, 0.008, -0.034), 0.060, Color("203c4d"), true)
+		_paper_text("RISPOSTE:", position + Vector3(-0.183, 0.008, 0.046), 23, 0.00045)
+	_answers = _paper_text("", OWN_PAPER + Vector3(-0.183, 0.009, 0.072), 22, 0.00039)
 	_answers.name = "ProgressiveOwnAnswers"
-	_paper_text(QUESTION_TEXT + "\n" + ANSWER_TEXT, FRIEND_PAPER + Vector3(-0.183, 0.005, -0.235), 22, 0.00043)
-	_friend_name = _paper_text("Gabri", FRIEND_PAPER + Vector3(0.09, 0.008, 0.218), 25, 0.0005)
+	_paper_text(ANSWER_TEXT, FRIEND_PAPER + Vector3(-0.183, 0.009, 0.072), 22, 0.00039)
+	_friend_name = _paper_text("gabri", FRIEND_PAPER + Vector3(0.09, 0.008, 0.244), 23, 0.00045)
 	_friend_name.name = "RecruitedNeighbourName"
 	_friend_portrait_material = _plain(Color.WHITE).duplicate() as StandardMaterial3D
 	_friend_portrait_material.cull_mode = BaseMaterial3D.CULL_DISABLED

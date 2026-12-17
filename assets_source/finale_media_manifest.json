@@ -1,0 +1,33 @@
+{
+  "license": "user-provided-private-use",
+  "authorization": "User explicitly supplied this local video for the game's final sequence; no upload or public distribution.",
+  "source_filename": "WhatsApp Video 2026-12-16 at 22.11.33.mp4",
+  "source_sha256": "7eb648c2125ee8b3f12fd591e5b99af8c857e632c4b1d0072f483758ea318a2a",
+  "source_size": 5101706,
+  "source_duration_seconds": 19.646667,
+  "output_duration_seconds": 19.665854,
+  "settings": {
+    "video_codec": "libtheora",
+    "audio_codec": "libvorbis",
+    "resolution": "1280x720",
+    "fps": 30,
+    "fade_seconds": 2.0,
+    "drumroll_seconds": 2.0,
+    "recipe_version": 1
+  },
+  "processing": "Original clip retained in full; 30fps Theora/Vorbis derivative with two-second visual and audio fades at both ends. Original two-second synthesized snare roll is played before the clip by the pausable ending panel.",
+  "files": [
+    {
+      "path": "game/assets/video/finale.ogv",
+      "sha256": "658440f4a946b7879a4104027edc2e204e0ed80a810942a55667b56796d560db",
+      "size": 13475438,
+      "license": "user-provided-private-use"
+    },
+    {
+      "path": "game/audio/finale/drumroll.wav",
+      "sha256": "40533b89a08952a8b37e3651a1eeb070d522e37e748e3520e39939c163dcf483",
+      "size": 176444,
+      "license": "original-project-audio"
+    }
+  ]
+}

@@ -1,0 +1,492 @@
+{
+  "brief": "Final supplied-content revision, user files16December2026",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "procedures": {
+    "import": {
+      "exit_code": 0,
+      "checks": null,
+      "failures": null,
+      "shutdown_diagnostics": []
+    },
+    "m01_regression": {
+      "exit_code": 0,
+      "checks": 126,
+      "failures": 0,
+      "shutdown_diagnostics": []
+    },
+    "m02_regression": {
+      "exit_code": 0,
+      "checks": 145,
+      "failures": 0,
+      "shutdown_diagnostics": []
+    },
+    "m03_headless": {
+      "exit_code": 0,
+      "checks": 29,
+      "failures": 0,
+      "shutdown_diagnostics": []
+    },
+    "m03_graphical": {
+      "exit_code": 0,
+      "checks": 36,
+      "failures": 0,
+      "shutdown_diagnostics": []
+    },
+    "m04_headless": {
+      "exit_code": 0,
+      "checks": 30,
+      "failures": 0,
+      "shutdown_diagnostics": []
+    },
+    "m04_graphical": {
+      "exit_code": 0,
+      "checks": 34,
+      "failures": 0,
+      "shutdown_diagnostics": []
+    },
+    "road_grade": {
+      "exit_code": 0,
+      "checks": 34,
+      "failures": 0,
+      "shutdown_diagnostics": []
+    },
+    "road_voice": {
+      "exit_code": 0,
+      "checks": 23,
+      "failures": 0,
+      "shutdown_diagnostics": []
+    },
+    "lab_equation_exam": {
+      "exit_code": 0,
+      "checks": 14,
+      "failures": 0,
+      "shutdown_diagnostics": []
+    },
+    "exam_stage": {
+      "exit_code": 0,
+      "checks": 22,
+      "failures": 0,
+      "shutdown_diagnostics": []
+    },
+    "robot_regression": {
+      "exit_code": 0,
+      "checks": 8,
+      "failures": 0,
+      "shutdown_diagnostics": []
+    },
+    "finale_controls": {
+      "exit_code": 0,
+      "checks": 9,
+      "failures": 0,
+      "shutdown_diagnostics": []
+    },
+    "presentation_headless": {
+      "exit_code": 0,
+      "checks": 10,
+      "failures": 0,
+      "shutdown_diagnostics": []
+    },
+    "presentation_graphical": {
+      "exit_code": 0,
+      "checks": 21,
+      "failures": 0,
+      "shutdown_diagnostics": [
+        "ERROR: Texture with GL ID of 111: leaked 349524 bytes.",
+        "ERROR: Texture with GL ID of 112: leaked 349524 bytes.",
+        "ERROR: Texture with GL ID of 130: leaked 349524 bytes.",
+        "ERROR: Texture with GL ID of 131: leaked 349524 bytes."
+      ]
+    },
+    "pack_export": {
+      "exit_code": 0,
+      "checks": null,
+      "failures": null,
+      "shutdown_diagnostics": []
+    },
+    "pack_runtime": {
+      "exit_code": 0,
+      "checks": 29,
+      "failures": 0,
+      "shutdown_diagnostics": []
+    }
+  },
+  "graphics": {
+    "gpu": "Mesa Intel(R) Graphics (ADL GT2)",
+    "driver": "Mesa23.2.1",
+    "renderer": "OpenGL Compatibility",
+    "viewport": [
+      1280,
+      720
+    ],
+    "fps_claim": null,
+    "nvidia_driver_available": false,
+    "scope": "M03 and M04 graphical playthrough logs clean apart from the startup fallback-driver probe. Supplemental composite presentation has4texture-cleanup diagnostics on shutdown; not a clean-shutdown claim for that composite."
+  },
+  "road": {
+    "production_seconds": 50.016667,
+    "distance_metres": 1062.104004,
+    "downhill_frames": 557,
+    "maximum_floor_error_metres": 0.06899,
+    "lowest_car_y": -3.995771,
+    "reset_discontinuities": 0,
+    "exam_passes": 4,
+    "obstacle_hits": 0
+  },
+  "media": {
+    "assets_verified": 7,
+    "video_frames_decoded": 589,
+    "video_seconds": 19.665854,
+    "video_resolution": [
+      1280,
+      720
+    ],
+    "video_fps": 30,
+    "fade_seconds": 2,
+    "first_frame_luminance": 0,
+    "last_frame_luminance": 0,
+    "drumroll_seconds": 2,
+    "drumroll_peak": 24500,
+    "source_video_verified": true
+  },
+  "screenshots": [
+    {
+      "path": "artifacts/final_release/captures/01_main_menu.png",
+      "size": 61414,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "08624dfd811292811b369d637b3ec552c4ca2c01dcbcf2fc056a5c03845bdb98",
+      "scope": "Positioned-road/overhead-diagram/enlarged-photo QA fixture or release-screen evidence"
+    },
+    {
+      "path": "artifacts/final_release/captures/02_parent_greeting.png",
+      "size": 1155967,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "30ed28045844d28d8aa8c27cd7fd98d074393598aba300bb04d3418d7b505fce",
+      "scope": "Positioned-road/overhead-diagram/enlarged-photo QA fixture or release-screen evidence"
+    },
+    {
+      "path": "artifacts/final_release/captures/03_exam_1.png",
+      "size": 1054817,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "112c817e38376c14e4644702c90be04d33d4c38b36e87b728efca4352d05f6a4",
+      "scope": "Positioned-road/overhead-diagram/enlarged-photo QA fixture or release-screen evidence"
+    },
+    {
+      "path": "artifacts/final_release/captures/03_exam_2.png",
+      "size": 1098301,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "88b946e24557a6a7c7903d5a65bbbedd0b582416a250b63b9ee5edd6aadc58b1",
+      "scope": "Positioned-road/overhead-diagram/enlarged-photo QA fixture or release-screen evidence"
+    },
+    {
+      "path": "artifacts/final_release/captures/03_exam_3.png",
+      "size": 1069580,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "601ef8ce1336ebcf18f77360ee73aebb5cd555bada70fe9797a4227ff1ab8198",
+      "scope": "Positioned-road/overhead-diagram/enlarged-photo QA fixture or release-screen evidence"
+    },
+    {
+      "path": "artifacts/final_release/captures/03_exam_4.png",
+      "size": 1071257,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "f9de3b17f3b98d068c3e76c5d5758dd4b3ef4936239ced1047a220c057032fcc",
+      "scope": "Positioned-road/overhead-diagram/enlarged-photo QA fixture or release-screen evidence"
+    },
+    {
+      "path": "artifacts/final_release/captures/04_campus_loading.png",
+      "size": 1544062,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "1125b09abc12cedb751d18b2e4007400e25b4a7b40dacbab6026c70bac2e1815",
+      "scope": "Positioned-road/overhead-diagram/enlarged-photo QA fixture or release-screen evidence"
+    },
+    {
+      "path": "artifacts/final_release/captures/05_gang_question.png",
+      "size": 584196,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "400b2a8fcb6f93816c8da15cfec0a6f10e4adef9d4ad1d56979f7dd0345ab6e1",
+      "scope": "Positioned-road/overhead-diagram/enlarged-photo QA fixture or release-screen evidence"
+    },
+    {
+      "path": "artifacts/final_release/captures/06_exam_production_view.png",
+      "size": 790441,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "58831fe03fe2066d782ece49e2ee595e1d526d8364e5a26a470b23b96d72dffb",
+      "scope": "Positioned-road/overhead-diagram/enlarged-photo QA fixture or release-screen evidence"
+    },
+    {
+      "path": "artifacts/final_release/captures/07_feedback_detail_fixture.png",
+      "size": 774755,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "aa775203271386007449b93bd0f2ef01db54b8d5d47944e945082bfb2a358f68",
+      "scope": "Positioned-road/overhead-diagram/enlarged-photo QA fixture or release-screen evidence"
+    },
+    {
+      "path": "artifacts/final_release/captures/08_photo_detail_fixture.png",
+      "size": 119014,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "f16e6075fafe3eeafbc9ede62e211bcb2426b2fc20541458e777b50a2ce20c47",
+      "scope": "Positioned-road/overhead-diagram/enlarged-photo QA fixture or release-screen evidence"
+    },
+    {
+      "path": "artifacts/m03/01_politecnico.png",
+      "size": 1570777,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "5e6158bd26ef8c2d484e1bffad87ddcc8c2cb287e87e90fa35fbcacee2f4ec2f",
+      "scope": "Actual mission integration viewport"
+    },
+    {
+      "path": "artifacts/m03/02_lab.png",
+      "size": 719925,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "26169fb5584bfc297c1607a1a1c5ddb0ed206bfc4975750d12ab0838dfdf5a53",
+      "scope": "Actual mission integration viewport"
+    },
+    {
+      "path": "artifacts/m03/03_quiz.png",
+      "size": 307874,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "e06e891fd146cf408a1818c426240ca46fe23a5e1bcc3239bda4f5a713ea2e79",
+      "scope": "Actual mission integration viewport"
+    },
+    {
+      "path": "artifacts/m03/03b_question_claude.png",
+      "size": 361282,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "cd823bc95e5e7fa56337e9f0647197d28978d5c4439bc1335536d19bdc81830b",
+      "scope": "Actual mission integration viewport"
+    },
+    {
+      "path": "artifacts/m03/03c_question_grades.png",
+      "size": 344216,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "88eed226aef77f3d68d594cda9c22ed681102b230ebb90cc8d7c03d7b0a25fb0",
+      "scope": "Actual mission integration viewport"
+    },
+    {
+      "path": "artifacts/m03/04_scanner.png",
+      "size": 491872,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "3d0253f49df22b469f1437c407027d8680dae166ba68d7177bf18ecc4d90c1c4",
+      "scope": "Actual mission integration viewport"
+    },
+    {
+      "path": "artifacts/m03/04b_aim.png",
+      "size": 657389,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "79aa77fa12aeb179d312150976e091f856a597672aa711248e0c05fb49d27e32",
+      "scope": "Actual mission integration viewport"
+    },
+    {
+      "path": "artifacts/m03/05_pulse.png",
+      "size": 636150,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "ad04908ffbb960cf8cb9b6c8e0a8019f2b2680458316878de909f3ec7b6aca03",
+      "scope": "Actual mission integration viewport"
+    },
+    {
+      "path": "artifacts/m03/05b_tiago_shutdown.png",
+      "size": 703255,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "ac9e410f5e945478f7b931aec6d754ac4f734eaf051816577e930b36fe51af85",
+      "scope": "Actual mission integration viewport"
+    },
+    {
+      "path": "artifacts/m03/06_companion.png",
+      "size": 663502,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "012fb05630d8de2447f3ffc714a688e49a05129316d43a688b39b680b4e8c38e",
+      "scope": "Actual mission integration viewport"
+    },
+    {
+      "path": "artifacts/m03/07_boss.png",
+      "size": 1322220,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "0da0e3319b0d5a1dd0fff5f1a7541415c0f9b8e2686e12046ebda2fcfc2bf781",
+      "scope": "Actual mission integration viewport"
+    },
+    {
+      "path": "artifacts/m03/08_graduation.png",
+      "size": 507987,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "d52c3db36b096ef27307fe561236ce3bc9780278c1544feed86e632c6faaf815",
+      "scope": "Actual mission integration viewport"
+    },
+    {
+      "path": "artifacts/m04/01_lecture_theatre.png",
+      "size": 770165,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "1949c85404a555d43e4e2a367d1e5f008d6f103139d518ca3d446a56e5a340e1",
+      "scope": "Actual mission integration viewport"
+    },
+    {
+      "path": "artifacts/m04/02_commission.png",
+      "size": 843230,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "e6955d7856c97c97edaa2ff3c92fee7e653bbe2fd266eb1499d0c3fc46a8487f",
+      "scope": "Actual mission integration viewport"
+    },
+    {
+      "path": "artifacts/m04/03_runner_intro.png",
+      "size": 73963,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "81461d20d37c5bc1d853eeac118177bb52fb2772a356bde4cbd8df44268139dd",
+      "scope": "Actual mission integration viewport"
+    },
+    {
+      "path": "artifacts/m04/04_retry.png",
+      "size": 65471,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "c7af5c7a3062e60ddd9f728cc55b23ebb73a5f10b1f25949c910f8fee47e0c20",
+      "scope": "Actual mission integration viewport"
+    },
+    {
+      "path": "artifacts/m04/05_jump_and_crown.png",
+      "size": 61876,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "2eae57ab7b385590beeff49318e132d73c003b8428b6451258b0ca58c7f43dca",
+      "scope": "Actual mission integration viewport"
+    },
+    {
+      "path": "artifacts/m04/05b_ferrarini_and_bottle.png",
+      "size": 63863,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "422d2a772e03240f7d3197409af73e90ede774a006717fefc49086d9cda6ee6c",
+      "scope": "Actual mission integration viewport"
+    },
+    {
+      "path": "artifacts/m04/05c_madre_and_confetti.png",
+      "size": 57682,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "e4b0e12137f2f05af28d68b022b054917bfa1b3c45d8e84363fc2353efa99c4b",
+      "scope": "Actual mission integration viewport"
+    },
+    {
+      "path": "artifacts/m04/06a_drumroll.png",
+      "size": 71002,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "c9ec6ac48424a7d18d67016ba753374981d88caa12e1e833fcb92d0f45cd02eb",
+      "scope": "Actual mission integration viewport"
+    },
+    {
+      "path": "artifacts/m04/06_video_finale.png",
+      "size": 662652,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "384a6450ba552c32a34d482b358441dfd89aae22c1fec3928d4e5ec1f5cc3869",
+      "scope": "Actual mission integration viewport"
+    },
+    {
+      "path": "artifacts/m04/07_congratulations.png",
+      "size": 78781,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "7a9b77810aa8ef1c5e9ebb97a00838580dfeae2eb9bc63a4466622021dc59c04",
+      "scope": "Actual mission integration viewport"
+    }
+  ],
+  "project_config_preserved_sha256": "832fe994f6097fefaf57a743bcea28bde5fc274baec0499aa2e96e519858be62",
+  "pack_scope": "Matching installed engine+PCK+external harness in /tmp, no repository --path;29checks through M02–M04 and the real clip natural finish.",
+  "limitations": [
+    "Host NVIDIA driver unavailable; no fresh target-GPU performance result.",
+    "Standalone export templates absent; actual Windows execution not verified.",
+    "Supplemental composite QA logs4GLtexture-cleanup diagnostics on process exit; M03/M04 playthroughs are clean."
+  ],
+  "pending_requested_content": [],
+  "logs": "ANSI colors and trailing whitespace removed; original local logs remain under artifacts/final_release/logs."
+}

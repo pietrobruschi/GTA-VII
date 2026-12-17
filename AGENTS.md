@@ -1,5 +1,15 @@
 # Grand Thesis Auto — persistent agent instructions
 
+## Final supplied-content revision — 16 December brief
+
+The latest user request supplies the remaining equation, three final-runner references, Campus entrance illustration and final video. Remove player-facing development disclaimers. Greeting: “Buon viaggio Ric! Non dimenticarti la giacca!”. Road exams in order: Analisi 1, Modellistica di Sistemi Meccanici, Model Identification and Data Analysis, Software Engineering. A shared road profile provides a gentle four-metre descent after the first exam; geometry, event actors and recovery must use its height. Keep the 50-second production journey.
+
+Gang display names are gabri, michael, samu; stable save/asset IDs gabri/mich/sam remain unchanged. Mission 3 uses the supplied equation image and 25000; all answers advance. The duel lasts 14 seconds, visibly charges/aims/fires, names the target Tiago and restores the follower once on natural finish/skip. The exam drawing is a coherent negative-feedback controller/plant loop; its existing 13-second timing is unchanged.
+
+Runner figures use the explicitly assigned local photos: Rocco as Relatore, Ferrarini as Controrelatore, and the supplied mother photo with its outfit. Source images stay byte-identical; native Godot face silhouettes and original body drawings do the rendering. No external upload or generated likeness. The Campus illustration is exclusive to the Piazza→classroom transition; the villa still introduces Piazza. The final film is the supplied full local clip, with two-second visual/audio fades at both ends, preceded by an original two-second drumroll. It ends on congratulations. Originals stay outside Git; included runtime assets and derivatives have private-use provenance/hashes.
+
+Actual parallel ownership: final_road owned M01/road profile and then its focused tests; final_lab_exam owned M03/quiz panel/exam drawing and then its focused test; final_runner_people owned M04 art/portraits. Ownership has returned to A0. A0 owns final media preparation, shared UI/content/routes, all graphical execution, integration, docs, packaging and Git. Preserve the existing project.godot byte-for-byte and exclude it from the commit. Earlier placeholder instructions below are historical and superseded by this supplied content.
+
 ## Mission 4 — final discussion brief
 
 The current user brief replaces the temporary graduation space. A tiered lecture theatre contains an accessible route from the graduate and companion to the commission's desk. Its interaction starts an original 2D runner with the red-hoodie graduate and robot jumping together. Clear exactly three generic people labeled Relatore, Controrelatore, Madre and collect Corona, Bottiglia, Festoni, then reach the pergamena. Failures retry this minigame. The final video uses a labeled placeholder until supplied, then congratulations end the game.

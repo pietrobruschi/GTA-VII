@@ -1,0 +1,38 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: Analisi 1 remains on the level road
+PASS: Smooth descent reaches 2m at midpoint and 4m below start
+PASS: Entry/exit are smooth and maximum grade is 3 percent
+PASS: Obstacle matches road height: Analisi 1
+PASS: Obstacle matches road height: Modellistica di Sistemi Meccanici
+PASS: Obstacle matches road height: Model Identification and Data Analysis
+PASS: Obstacle matches road height: Software Engineering
+PASS: All four names retain the requested order
+PASS: Continuous road collision at z=-180.0
+PASS: Continuous road collision at z=-205.0
+PASS: Continuous road collision at z=-230.0
+PASS: Continuous road collision at z=-305.0
+PASS: Continuous road collision at z=-380.0
+PASS: Continuous road collision at z=-405.0
+PASS: Continuous road collision at z=-850.0
+PASS: Continuous road collision at z=-1100.0
+PASS: Crossing person starts on the grade
+PASS: Crossing person starts on the grade
+PASS: Crossing person starts on the grade
+PASS: Crossing person starts on the grade
+PASS: Ball starts above the graded surface
+PASS: Ball starts above the graded surface
+PASS: Ball starts above the graded surface
+PASS: Ball starts above the graded surface
+PASS: Ball starts above the graded surface
+PASS: Ball starts above the graded surface
+PASS: Actual car physics traverses the 200m descent without losing road contact
+PASS: Actual movement descends four metres without fall-reset jumps
+PASS: Real forward keyboard-equivalent driving passes all four exams once without collision
+PASS: Production 50s journey finishes after the downhill
+PASS: Recovery keeps grade elevation and progress at z=-305.0
+PASS: Recovery keeps grade elevation and progress at z=-400.0
+PASS: Recovery keeps grade elevation and progress at z=-630.0
+PASS: Recovery keeps grade elevation and progress at z=-850.0
+ROAD METRICS: downhill_frames=557 max_floor_error=0.068990 lowest_y=-3.995771 discontinuities=0 drive_seconds=50.016667 distance=1062.104004
+FINAL ROAD RESULT: 34 checks, 0 failures

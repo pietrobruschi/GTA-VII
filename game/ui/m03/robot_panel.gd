@@ -22,6 +22,8 @@ var _question: Label
 var _hint: Label
 var _progress: ProgressBar
 var _answer_labels: Array[Label] = []
+var _answer_images: Array[TextureRect] = []
+var _has_answer_image: bool = false
 var _number_labels: Array[Label] = []
 var _markers: Array[Label] = []
 var _scanner: Control
@@ -141,6 +143,15 @@ func _build_quiz() -> void:
 		answer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		line.add_child(answer)
 		_answer_labels.append(answer)
+		var illustration := TextureRect.new()
+		illustration.name = "AnswerIllustration%d" % (index + 1)
+		illustration.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		illustration.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		illustration.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		illustration.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		illustration.hide()
+		line.add_child(illustration)
+		_answer_images.append(illustration)
 		var marker := _label("", 22, GOLD, true)
 		marker.custom_minimum_size.x = 19
 		line.add_child(marker)
@@ -175,6 +186,11 @@ func _box(fill: Color, border: Color, radius: int, width: int) -> StyleBoxFlat:
 func _fit_answers() -> void:
 	for index: int in range(buttons.size()):
 		var height: float = maxf(62.0, _answer_labels[index].get_minimum_size().y + 22.0)
+		var illustration: TextureRect = _answer_images[index]
+		if illustration.visible and illustration.texture != null:
+			var ratio: float = float(illustration.texture.get_height()) / maxf(float(illustration.texture.get_width()), 1.0)
+			illustration.custom_minimum_size.y = maxf(90.0, (_quiz.size.x - 144.0) * ratio)
+			height = illustration.custom_minimum_size.y + 22.0
 		buttons[index].custom_minimum_size.y = height
 
 
@@ -182,7 +198,7 @@ func _layout() -> void:
 	var compact: bool = size.x < 860 or size.y < 560
 	var margin: float = clampf(size.x * 0.044, 18.0, 72.0)
 	var width: float = minf(800, size.x - margin * 2.0) if compact else minf(800, size.x * 0.60)
-	var height: float = minf(size.y - 36.0, 409.0 if compact else 460.0)
+	var height: float = minf(size.y - 36.0, 660.0 if _has_answer_image else (409.0 if compact else 460.0))
 	_quiz.position = Vector2((size.x - width) * 0.5 if compact else margin, (size.y - height) * 0.5)
 	_quiz.size = Vector2(width, height)
 	_question.add_theme_font_size_override("font_size", 24 if compact else 29)
@@ -191,7 +207,7 @@ func _layout() -> void:
 	_fit_answers.call_deferred()
 
 
-func show_question(index: int, total: int, question: String, answers: Array[String]) -> void:
+func show_question(index: int, total: int, question: String, answers: Array[String], answer_images: Dictionary = {}) -> void:
 	mode = &"question"
 	input_enabled = false
 	_arming = true
@@ -204,11 +220,19 @@ func show_question(index: int, total: int, question: String, answers: Array[Stri
 	_question.text = question
 	_hint.text = "↑ ↓ / W S   Scegli     ·     Invio   Conferma     ·     1–3   Risposta diretta"
 	_hint.add_theme_color_override("font_color", MINT)
+	_has_answer_image = false
 	for row: int in range(buttons.size()):
 		buttons[row].visible = row < _choice_count
 		buttons[row].disabled = true
 		_answer_labels[row].text = answers[row] if row < _choice_count else ""
+		var image_path: String = str(answer_images.get(str(row), ""))
+		var image: Texture2D = load(image_path) as Texture2D if image_path.begins_with("res://") and ResourceLoader.exists(image_path) else null
+		_answer_images[row].texture = image
+		_answer_images[row].visible = image != null and row < _choice_count
+		_answer_labels[row].visible = image == null
+		_has_answer_image = _has_answer_image or _answer_images[row].visible
 	_select(0, false)
+	_layout()
 	_fit_answers.call_deferred()
 
 

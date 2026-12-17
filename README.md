@@ -1,8 +1,8 @@
 # Grand Thesis Auto — Graduation Edition
 
-Private Godot graduation parody. The primary specification is [CODEX_MASTER_PROMPT.md](CODEX_MASTER_PROMPT.md); agent contracts are in [AGENTS.md](AGENTS.md). Mission 1 now uses acquired CC0 PBR environment materials, HDRI and prepared models. Mission 1 now also includes recognizable procedural parent details, a church and labeled Resegone, an explicit cartoon car theft, exam obstacles, crossing pedestrians and hittable sports balls. The supplied illustrations provide 10-second transitions. Characters/car and geographic geometry remain stylized and provisional. Mission 2 is playable through recognition of Gabri/Mich/Sam, WASTED/retry, the first-person last exam and the Mission 3 laboratory entry. Mission 3 adds the robotics lab, three questions and a persistent robot companion. Mission 4 contains the tiered lecture theatre, a final paired 2D runner and the graduation ending. The original playable milestone is preserved at `c884a50`; production integration is on `codex/graphics-overhaul`.
+Private Godot graduation parody. The primary specification is [CODEX_MASTER_PROMPT.md](CODEX_MASTER_PROMPT.md); agent contracts are in [AGENTS.md](AGENTS.md). Mission 1 now uses acquired CC0 PBR environment materials, HDRI and prepared models. Mission 1 now also includes recognizable procedural parent details, a church and labeled Resegone, an explicit cartoon car theft, exam obstacles, crossing pedestrians and hittable sports balls. The supplied illustrations provide 10-second transitions. Characters/car and geographic geometry remain stylized and provisional. Mission 2 is playable through recognition of gabri/michael/samu, WASTED/retry, the first-person last exam and the Mission 3 laboratory entry. Mission 3 adds the robotics lab, three questions and a persistent robot companion. Mission 4 contains the tiered lecture theatre, a final paired 2D runner and the graduation ending. The original playable milestone is preserved at `c884a50`; production integration is on `codex/graphics-overhaul`.
 
-Latest revision, 13 December: Mission 4 completes the playable story with the thesis discussion, paired runner, saved ending and congratulations. The three human figures and final video remain placeholders for the user's forthcoming files. See [the final mission report](docs/MISSION_04_IMPLEMENTATION.md).
+Latest supplied-content revision: the four road exams have their final names and a gentle descent follows Analisi 1. The gang is gabri, michael and samu. Mission 3 includes the supplied equation, 25000 words and a clearer 14-second duel with Tiago. The final runner uses Rocco, Ferrarini and the mother's supplied faces/outfit. The complete supplied graduation film follows an original two-second drumroll, with two-second fades at both ends. Player-facing development disclaimers are removed. See [the final content report](docs/FINAL_CONTENT_REVISION.md).
 
 The initial village also has falling snow and ground/road accumulation. The three supplied recordings are integrated locally: recurring miao during exploration/driving, alternating miao/yuppi for passed road exams and ball hits, repeated meows for pedestrian impacts, yuppi for correct portraits and repeated meows for WASTED. Voice playback pauses with the game and queues close events. See [winter/audio implementation and tests](docs/WINTER_AND_VOICE.md).
 
@@ -38,7 +38,7 @@ $GodotExe = "C:\Tools\Godot\Godot_v4.7.2-stable_win64.exe"
 & $GodotExe --path game
 ```
 
-Choose **Gioca**, read the controls and view the Wimbledon transition (10 seconds, hold Space to skip). Greet the parents, approach the car and interact to start the staged theft. Drive to the village exit, then follow the fictional connector to Milan. The default journey needs 50 seconds of forward driving and actual distance; the car remains under player control. Steer around the exam barriers, watch the crossings and try hitting the rolling tennis/volleyball balls. R recovers into a clear bypass lane without losing progress. The villa illustration appears for 10 seconds before Piazza Leo. At Piazza Leo, reach the Politecnico entrance and press E/Enter. Mission 2 loads the classroom: identify Gabri, Mich and Sam among four independently shuffled portraits each. Wrong choices trigger WASTED and reset only the attempt. Recruit all three, watch or skip the 13-second first-person examination, then reach the laboratory. The Politecnico shirt illustration introduces the lab. Walk to the nearest robot and press E or Enter. Any answer advances each of the three questions. After the staged duel, walk to the marked exit with the companion. The boss-and-robot illustration leads to the thesis discussion. Walk down the lecture theatre aisle with the robot to the commission desk and interact. Jump over Relatore, Controrelatore and Madre, collect Corona, Bottiglia and Festoni, then reach the pergamena. The video placeholder and congratulations finish the game.
+Choose **Gioca**, read the controls and view the Wimbledon transition (10 seconds, hold Space to skip). Greet the parents, approach the car and interact to start the staged theft. Drive to the village exit, then follow the fictional connector to Milan. The default journey needs 50 seconds of forward driving and actual distance; the car remains under player control. Steer around the exam barriers, watch the crossings and try hitting the rolling tennis/volleyball balls. R recovers into a clear bypass lane without losing progress. The villa illustration appears for 10 seconds before Piazza Leo. At Piazza Leo, reach the Politecnico entrance and press E/Enter. Mission 2 loads the classroom: identify gabri, michael and samu among four independently shuffled portraits each. Wrong choices trigger WASTED and reset only the attempt. Recruit all three, watch or skip the 13-second first-person examination, then reach the laboratory. The Politecnico shirt illustration introduces the lab. Walk to the nearest robot and press E or Enter. Any answer advances each of the three questions. After the staged duel, walk to the marked exit with the companion. The boss-and-robot illustration leads to the thesis discussion. Walk down the lecture theatre aisle with the robot to the commission desk and interact. Jump over Relatore, Controrelatore and Madre, collect Corona, Bottiglia and Festoni, then reach the pergamena. The supplied graduation film and congratulations finish the game.
 
 | Action | Keys |
 | --- | --- |
@@ -53,7 +53,7 @@ Choose **Gioca**, read the controls and view the Wimbledon transition (10 second
 | Portrait selection | Arrows / WASD, Enter, number keys 1–4, or mouse |
 | Final runner jump | Space / Up / W / left click |
 
-All menus support keyboard focus. Progress and settings stay in the local Godot `user://` folder. Checkpoint restart safely replays the current mission boundary. Raw reference photographs/video stay outside Git. The twelve explicitly supplied Mission 2 portraits and four splash illustrations are included as approved private-game assets, unchanged. Procedural people and location geometry remain stylized; unprovided content stays labeled.
+All menus support keyboard focus. Progress and settings stay in the local Godot `user://` folder. Checkpoint restart safely replays the current mission boundary. Raw reference photographs/video stay outside Git. The twelve explicitly supplied Mission 2 portraits and five splash illustrations are included as approved private-game assets, unchanged. Procedural people and location geometry remain stylized; unprovided content stays labeled.
 
 Verification:
 
@@ -76,7 +76,7 @@ GTA_LOCAL_STATE_DIR=/tmp/gta-revision bash tools/qa/revision_m01.sh headless
 GTA_LOCAL_STATE_DIR=/tmp/gta-revision-capture bash tools/run_nvidia.sh --rendering-method forward_plus --rendering-driver vulkan --script res://tests/revision_m01_test.gd -- --revision-capture
 ```
 
-The second command captures 12 real native-1080p viewports in `artifacts/revision_m01/`. Its report explicitly identifies staged impact/camera fixtures. Full keyboard playthrough screenshots remain under `artifacts/screenshots/`. Edit exam placeholder names only in `game/data/content/m01_road_events.json`; the supplied illustrations and their hashes are listed separately in `assets_source/splash_manifest.json`.
+The second command captures 12 real native-1080p viewports in `artifacts/revision_m01/`. Its report explicitly identifies staged impact/camera fixtures. Full keyboard playthrough screenshots remain under `artifacts/screenshots/`. The supplied exam names are editable in `game/data/content/m01_road_events.json`; the supplied illustrations and their hashes are listed separately in `assets_source/splash_manifest.json`.
 
 The fixed-FPS headless runner advances the full 50 seconds of gameplay simulation quickly; it is not a performance measurement. It checks real physics and key events, wrong/corrupt save input, repeated interactions, camera/world collision, pause, skip, recovery, restart and the complete Mission 1 transition. Mission 2 has its own integration suite below. On Windows the same smoke command works with `& $GodotExe`.
 
@@ -95,7 +95,7 @@ GTA_LOCAL_STATE_DIR=/tmp/gta-m02-capture bash tools/run_nvidia.sh --rendering-me
 
 Real screenshots and measured frame reports are in `artifacts/m02/`; the entrance's last-metres spawn is an explicit QA fixture. Normal attempts, feedback, exam and transitions use production timings. The optional `bash tools/qa/m02.sh movie` records a real in-engine AVI at fixed30 simulation; it is a recording mode, not a performance benchmark. See [the Mission 2 implementation report](docs/MISSION_02_IMPLEMENTATION.md) for reproduction, test scope and limitations.
 
-Mission 4 can be tested directly with the commands below. The final video is currently a six-second animated placeholder. Set its future local Theora video path and edit congratulations in `game/data/content/m04_finale.json`. The three human obstacles use generic drawings awaiting the supplied photos.
+Mission 4 can be tested directly with the commands below. The supplied final video is included as local Theora/Vorbis, with its original sound and a short drumroll before playback. `game/data/content/m04_finale.json` holds its path and congratulations text. The three human obstacles use the explicitly assigned photos and original body drawings; the mother's outfit follows her photo.
 
 ```bash
 bash tools/godot.sh -- --dev-scene=graduation
@@ -111,7 +111,18 @@ bash tools/godot.sh -- --dev-scene=lab
 GTA_LOCAL_STATE_DIR=/tmp/gta-m03-check bash tools/godot.sh --headless --fixed-fps 60 --script res://tests/m03_test.gd
 ```
 
-The equation and thesis word count are editable placeholders in `game/data/content/m03_quiz.json`. Quiz controls include arrows, WASD, Enter, 1–3 and mouse. Hold Space to skip the duel or a loading illustration.
+The supplied equation and thesis word count (25000) are configured in `game/data/content/m03_quiz.json`. Quiz controls include arrows, WASD, Enter, 1–3 and mouse. Hold Space to skip the duel or a loading illustration.
+
+Reproduce and verify the final supplied media locally (FFmpeg and Python standard library):
+
+```bash
+python3 tools/media/prepare_finale.py --source '/path/to/supplied-final-video.mp4'
+python3 tools/media/verify_release_content.py
+GTA_LOCAL_STATE_DIR=/tmp/gta-final-road bash tools/godot.sh --headless --fixed-fps 60 --script res://tests/final_road_test.gd
+GTA_LOCAL_STATE_DIR=/tmp/gta-final-lab bash tools/godot.sh --headless --fixed-fps 60 --script res://tests/final_lab_exam_test.gd
+```
+
+The preparation script verifies its cache and avoids redundant encoding. Source video remains outside Git; derivatives and provenance are included. The final-video integration test waits for real audio/decoder completion even with accelerated game simulation. Current graphical captures under `artifacts/final_release/captures`, `artifacts/m03` and `artifacts/m04` identify enlarged photo/diagram and positioned-road QA fixtures separately from ordinary gameplay.
 
 Reproduce or verify the production assets (Python standard library; Blender **5.3.0** only for model regeneration):
 

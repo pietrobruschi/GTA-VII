@@ -2,20 +2,20 @@
   "title": "Grand Thesis Auto",
   "subtitle": "Graduation Edition",
   "language": "it",
-  "build_label": "PROTOTIPO · CONTENUTI PROVVISORI",
+  "build_label": "GRADUATION EDITION",
   "recipient_name": null,
   "release_date": "2026-12-15",
   "m01": {
     "title": "La Partenza",
-    "greeting_speaker": "Padre e Madre · dialogo provvisorio",
-    "greeting": "È il giorno della partenza. Milano ti aspetta! [Dialogo provvisorio]",
+    "greeting_speaker": "Padre e Madre",
+    "greeting": "Buon viaggio Ric! Non dimenticarti la giacca!",
     "driver": "Ehi! Quella è la mia macchina!",
     "drive_seconds": 50.0,
     "minimum_distance_metres": 800.0
   },
   "credits": [
-    "Prototipo originale — grafica procedurale e audio sintetico",
+    "Grand Thesis Auto — Graduation Edition",
     "Godot Engine — MIT",
-    "Geografia: blocchi stilizzati non verificati"
+    "Materiali CC0 — Poly Haven e ambientCG"
   ]
 }

@@ -245,7 +245,7 @@ func test_entrance() -> void:
 	var start: float = _game_time
 	while not UI.is_splash_visible() and _game_time - start < 2.0:
 		await get_tree().process_frame
-	check(UI.is_splash_visible() and SceneRouter.transitioning, "University entrance displays an existing customized loading screen")
+	check(UI.is_splash_visible() and SceneRouter.transitioning and CinematicDirector.get("_active_id") == &"splash_campus", "University entrance displays the dedicated Campus loading screen")
 	await capture("00_entrance_loading", "Actual entrance loading transition", true)
 	key(KEY_SPACE, true)
 	await seconds(0.85)
