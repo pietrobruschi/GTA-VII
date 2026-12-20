@@ -1,0 +1,41 @@
+GRAND THESIS AUTO — AVVISO SUI CONTENUTI PERSONALI (v1.0.0)
+
+Questa copia è destinata alla distribuzione privata del gioco richiesta
+dall’utente. La presenza dei file nell’archivio non attribuisce al
+destinatario un diritto autonomo di pubblicarli, modificarli per altri
+usi o caricarli su servizi pubblici. Non si presume che i marchi, le
+persone ritratte e i contenuti dei filmati siano autorizzati per una
+distribuzione pubblica. Prima di pubblicare una release GitHub o
+ridistribuire pubblicamente, ottenere i permessi necessari.
+
+Contenuti forniti dall’utente inclusi nell’eseguibile:
+  assets/content/Sunset City Hero Montage.png
+  assets/content/m03/thesis_equation.png
+  assets/content/m04/ferrarini.jpg
+  assets/content/m04/madre.jpg
+  assets/content/m04/rocco.jpg
+  assets/minigames/gang_recognition/gabri/gabri1_ritagliata.png
+  assets/minigames/gang_recognition/gabri/gabri2.png
+  assets/minigames/gang_recognition/gabri/gabri3.png
+  assets/minigames/gang_recognition/gabri/gabri4.png
+  assets/minigames/gang_recognition/mich/mich1_ritagliata.png
+  assets/minigames/gang_recognition/mich/mich2.png
+  assets/minigames/gang_recognition/mich/mich3.png
+  assets/minigames/gang_recognition/mich/mich4.png
+  assets/minigames/gang_recognition/sam/sam1.jpeg
+  assets/minigames/gang_recognition/sam/sam2.png
+  assets/minigames/gang_recognition/sam/sam3.png
+  assets/minigames/gang_recognition/sam/sam4.png
+  assets/splashes/campus.png
+  assets/splashes/politecnico.png
+  assets/splashes/robot_boss.png
+  assets/splashes/villa.png
+  assets/splashes/wimbledon.png
+  assets/video/finale.ogv
+  audio/voice/miao.wav
+  audio/voice/multi_miao.wav
+  audio/voice/yuppi.wav
+
+Gli originali personali restano fuori dal pacchetto quando
+esiste un derivato runtime. Nessun caricamento in rete è
+necessario per usare il gioco.

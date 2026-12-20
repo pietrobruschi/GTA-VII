@@ -1,0 +1,19 @@
+{
+  "tag_name": "v1.0.0",
+  "target_commitish": "codex/graphics-overhaul",
+  "name": "Grand Thesis Auto — Graduation Edition v1.0.0",
+  "body_file": "docs/releases/v1.0.0.md",
+  "draft": true,
+  "prerelease": false,
+  "generate_release_notes": false,
+  "assets": [
+    "dist/GrandThesisAuto-Windows-x86_64.zip",
+    "dist/GrandThesisAuto-Linux-x86_64.zip",
+    "dist/README.txt",
+    "dist/SHA256SUMS.txt"
+  ],
+  "publish": false,
+  "upload": false,
+  "private_content_requires_owner_approval": true,
+  "notes": "Local preparation only. Do not execute a remote release command, change repository visibility, or upload personal media without explicit authorization."
+}

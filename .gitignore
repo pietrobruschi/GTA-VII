@@ -1,6 +1,7 @@
 .godot/
 exports/
 builds/
+dist/
 artifacts/
 __pycache__/
 *.pyc

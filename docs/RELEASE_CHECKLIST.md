@@ -1,5 +1,18 @@
 # Release and acceptance gates
 
+## Standalone v1.0.0 (distribution)
+
+- [x] Matching Godot 4.7.2 official Linux/Windows release templates; embedded-PCK x86_64 exports.
+- [x] Linux and Windows ZIPs generated with Italian README, rights notices and SHA-256 sums; ZIP CRC and extracted executable hashes pass.
+- [x] Exact extracted Linux shipping executable starts outside the repository with isolated user data; headless 120-frame smoke exits zero.
+- [x] Exact extracted Linux shipping executable renders the menu, instructions and Wimbledon splash on GTX 1650 Max-Q Forward+/Vulkan with external X11 keyboard input; process exits zero.
+- [x] Separate official release-template Linux QA export completes all four missions, minigames, natural film, checkpoint/Continue and packed resource probes (61/0).
+- [x] Exact Linux/Windows shipping PCKs contain identical 317 files; QA/test code absent from both.
+- [ ] Native Windows execution and full playthrough on a Windows PC; currently only PE/PCK static inspection on Linux.
+- [ ] Explicit owner authorization and rights clearance before any public upload or GitHub Release publication.
+
+## Historical gameplay acceptance
+
 - [x] Import: no parser/resource errors.
 - [x] Smoke runner exits zero only if all assertions pass (122/0 latest Mission1 regression; wall-clock watchdog).
 - [x] Keyboard menu -> instructions -> village -> greeting -> car -> controllable drive -> arrival -> Piazza.
@@ -8,7 +21,7 @@
 - [x] Floor, world barriers and collision camera visually inspected.
 - [x] Checkpoint reload; corrupt/missing saves safe; no network/personal reference dependency.
 - [x] Real rendered screenshots and actual test hardware/results recorded (134/0 latest Mission1 graphical regression; Mission2 below).
-- [ ] Desktop templates match exact engine; Linux and Windows exported artifacts run offline outside repository.
+- [x] Desktop templates match exact engine; Linux shipping export runs offline outside repository. Windows export is generated but awaits native Windows execution.
 - [x] Include attribution/control README; no raw references or generated caches in source package. Audit full engine third-party licenses when distributing standalone executables.
 - [x] M02 portrait/exam implemented and tested from the existing entrance through the laboratory transition.
 - [x] M03 quiz, staged duel and persistent companion implemented and tested through the next scene.

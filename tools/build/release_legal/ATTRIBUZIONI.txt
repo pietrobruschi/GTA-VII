@@ -1,0 +1,68 @@
+GRAND THESIS AUTO — CREDITI E LICENZE DEGLI ASSET (v1.0.0)
+
+Materiali PBR, modelli e illuminazione ambientale provengono dalle
+risorse CC0 qui elencate. Attribuzione volontaria; i creatori non
+patrocinano né approvano il gioco. Le versioni runtime possono essere
+ridimensionate, compresse o ottimizzate.
+
+urban_prop: Painted Wooden Bench [polyhaven]
+  Creatori: Kirill Sannikov (All)
+  Fonte: https://polyhaven.com/a/painted_wooden_bench
+  Licenza: CC0 1.0 — https://polyhaven.com/license
+
+tree: Fir Sapling [polyhaven]
+  Creatori: Rob Tuytel (photography), Rico Cilliers (modeling)
+  Fonte: https://polyhaven.com/a/fir_sapling
+  Licenza: CC0 1.0 — https://polyhaven.com/license
+
+asphalt: Asphalt 04 [polyhaven]
+  Creatori: Jenelle van Heerden (Processing), Sergej Majboroda (Photography)
+  Fonte: https://polyhaven.com/a/asphalt_04
+  Licenza: CC0 1.0 — https://polyhaven.com/license
+
+concrete: Concrete 049 [ambientcg]
+  Creatori: Lennart Demes (ambientCG creator)
+  Fonte: https://ambientcg.com/a/Concrete049
+  Licenza: CC0 1.0 — https://docs.ambientcg.com/license/
+
+plaster: Beige Wall 001 [polyhaven]
+  Creatori: Dimitrios Savva (Photography), Rico Cilliers (Processing)
+  Fonte: https://polyhaven.com/a/beige_wall_001
+  Licenza: CC0 1.0 — https://polyhaven.com/license
+
+terracotta: Clay Roof Tiles 02 [polyhaven]
+  Creatori: Amal Kumar (All)
+  Fonte: https://polyhaven.com/a/clay_roof_tiles_02
+  Licenza: CC0 1.0 — https://polyhaven.com/license
+
+stone: Stone Wall [polyhaven]
+  Creatori: Dario Barresi (Processing), Charlotte Baglioni (Photography)
+  Fonte: https://polyhaven.com/a/stone_wall
+  Licenza: CC0 1.0 — https://polyhaven.com/license
+
+grass: Grass Ground [polyhaven]
+  Creatori: Charlotte Baglioni (All)
+  Fonte: https://polyhaven.com/a/grass_ground
+  Licenza: CC0 1.0 — https://polyhaven.com/license
+
+wood: Brown Planks 03 [polyhaven]
+  Creatori: Rob Tuytel (All)
+  Fonte: https://polyhaven.com/a/brown_planks_03
+  Licenza: CC0 1.0 — https://polyhaven.com/license
+
+metal: Metal Plate [polyhaven]
+  Creatori: Rob Tuytel (All)
+  Fonte: https://polyhaven.com/a/metal_plate
+  Licenza: CC0 1.0 — https://polyhaven.com/license
+
+outdoor: Kloofendal 48d Partly Cloudy (Pure Sky) [polyhaven]
+  Creatori: Greg Zaal (Original), Jarod Guest (Sky edits)
+  Fonte: https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+  Licenza: CC0 1.0 — https://polyhaven.com/license
+
+Godot Engine 4.7.2: licenza MIT e avvisi delle librerie/componenti
+integrati nei file GODOT_LICENSE.txt e GODOT_THIRD_PARTY_NOTICES.txt.
+I font di fallback sono incorporati nel motore e coperti dai relativi
+avvisi. Audio originale del progetto: effetti Missione 2 e rullo di
+tamburi; non sono dichiarati CC0. Fotografie, voce, illustrazioni e
+filmato dell’utente: consultare USO_PRIVATO.txt.

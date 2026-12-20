@@ -1,5 +1,9 @@
 # Implementation evidence
 
+## Standalone v1.0.0 distribution — 19–20 December
+
+Matching official Godot 4.7.2 release templates generated embedded-PCK Linux and Windows x86_64 executables and the required four-file `dist/` package. Source audit: 161 runtime files, no missing/LFS/absolute-runtime-path issue, 10 focused checks passed. Both shipping PCKs contain the same 317 files and hashes. The instrumented QA-only Linux release export passed 61 checks across the complete natural-duration game, film, audio starts and save/Continue; its 315 shared media/code files match the shipping pack byte-for-byte, and QA code is absent from shipping. The exact Linux ZIP executable started from `/tmp` with isolated user data and exited zero after 120 headless frames; a separate native Vulkan/GTX 1650 Max-Q run of the same executable opened menu, instructions and Wimbledon with external X11 keys and captured all three. The archives pass CRC and SHA-256 checks. Native Windows execution remains untested. See `DISTRIBUTION_RELEASE_REPORT.md` for evidence, dependencies and private-content limits. No public release or upload was made.
+
 ## Final supplied-content revision — accepted
 
 Implemented the user's complete 16 December change list after checkpoint `a676ed3` on `codex/graphics-overhaul`. Three actual parallel agents handled road/profile, laboratory/exam drawing and supplied-photo runner art. A0 reviewed the handoffs, integrated media/UI/routes and serialized graphical execution. No external upload or publishing occurred. The user's existing `project.godot` remains byte-identical with SHA256 `832fe994f6097fefaf57a743bcea28bde5fc274baec0499aa2e96e519858be62`, excluded from the implementation commit.

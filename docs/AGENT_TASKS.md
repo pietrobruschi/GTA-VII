@@ -1,5 +1,16 @@
 # Agent task board — integration gate G0/G1
 
+## Standalone v1.0.0 release ownership
+
+| Owner | Exclusive paths and dependencies | Deliverable / acceptance |
+| --- | --- | --- |
+| release_audit | `tools/build/audit_distribution.py`, its focused test and `docs/DISTRIBUTION_AUDIT.md`; source and exported-inventory schemas | Read-only dependency/absolute-path/LFS/GLB audit; strict logical resource comparison; 10 focused tests passed |
+| release_qa | `tools/qa/standalone_release_test.gd`, `standalone_inventory.gd`; QA-only staged autoload; depends on A0's shipping export | Full natural-duration release-template Linux playthrough and packed resource proof, no QA code in shipping; 61 checks passed headlessly |
+| release_licenses | `tools/build/release_legal/engine/`; depends on matching installed Godot | Extract engine MIT and third-party notices from actual engine license APIs; A0 integrates source/private notices |
+| A0 | Export/package scripts, staged presets, exact PCK probes/comparison, private/source notices, release metadata/docs/Git | Both ZIPs and checksums, extracted Linux startup, honest Windows limit, no gameplay edits or public upload |
+
+The original user `project.godot`, `export_presets.cfg` and new Windows icon remain outside release commits; their bytes are included in the isolated build input snapshot. Release QA scripts are never shipped.
+
 ## Final supplied-content revision
 
 | Actual owner | Exclusive files, dependency and interface | Deliverable / acceptance |

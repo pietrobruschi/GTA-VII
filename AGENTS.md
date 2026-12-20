@@ -1,5 +1,29 @@
 # Grand Thesis Auto — persistent agent instructions
 
+## Standalone distribution milestone — 19 December brief
+
+The playable game is complete and playtested. This milestone changes only build,
+packaging, audit, QA and release documentation. Preserve every gameplay script,
+scene, visual/audio asset, cinematic and graphics setting byte-for-byte. The
+current user edits to `game/project.godot`, `game/export_presets.cfg` and the
+untracked `Sunset City Hero Montage.png` plus `.import` are inputs to the frozen
+release but remain outside implementation commits. Build from an isolated copy;
+never export over the user's existing `GrandThesisAuto_release` directory.
+
+Use the installed exact Godot 4.7.2 official export templates for embedded-PCK
+Linux and Windows x86_64 builds. Audit source and actual packed resources, execute
+the extracted Linux release with isolated user data, and distinguish Windows
+generation/static inspection from native Windows execution. QA autoload scripts
+belong only in a separate test export, never in the shipping binaries. Package
+Italian launch/help and engine/CC0/private-content notices. Prepare `v1.0.0`
+release metadata locally; do not upload any personal content, publish a release,
+or change repository visibility without explicit authorization.
+
+Release ownership: A0 owns `tools/build/release.py`, preset staging, package
+integration, Git and final report. `release_audit` owned source/packed audits and
+`docs/DISTRIBUTION_AUDIT.md`; `release_qa` owned the standalone QA scripts;
+`release_licenses` supplied engine notices. A0 reviews and integrates all work.
+
 ## Final supplied-content revision — 16 December brief
 
 The latest user request supplies the remaining equation, three final-runner references, Campus entrance illustration and final video. Remove player-facing development disclaimers. Greeting: “Buon viaggio Ric! Non dimenticarti la giacca!”. Road exams in order: Analisi 1, Modellistica di Sistemi Meccanici, Model Identification and Data Analysis, Software Engineering. A shared road profile provides a gentle four-metre descent after the first exam; geometry, event actors and recovery must use its height. Keep the 50-second production journey.
