@@ -1,5 +1,18 @@
 # Grand Thesis Auto — persistent agent instructions
 
+## Private GitHub publication — authorized final release
+
+The user explicitly authorized publishing `v1.0.0` and its four existing archives
+to the **private** GitHub repository after the standalone distribution audit.
+Verify privacy before every remote write. Commit the four previously uncommitted
+build inputs (`project.godot`, `export_presets.cfg`, Windows icon and `.import`)
+without changing their bytes; the earlier instruction to leave them outside an
+implementation commit is superseded for the final source commit. Preserve all
+gameplay and packaged binaries. No force push, tag/release replacement, Git LFS
+for archives, public visibility change or build regeneration. Verify remote tag,
+release and asset hashes before claiming publication complete. Native Windows
+execution remains untested and must be disclosed.
+
 ## Standalone distribution milestone — 19 December brief
 
 The playable game is complete and playtested. This milestone changes only build,
